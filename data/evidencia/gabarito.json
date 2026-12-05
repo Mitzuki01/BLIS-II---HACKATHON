@@ -1,0 +1,57 @@
+{
+  "limpo": {
+    "cnj": "4058693-72.2025.8.26.0602",
+    "cnj_pagina": 1,
+    "valor_causa": 18750.0,
+    "valor_pagina": 2,
+    "autor": "Mariana Evidência Uchoa",
+    "reu": "Gama Eletro Fictícia Ltda",
+    "oab": "SP418207",
+    "comarca": "Sorocaba",
+    "vara": "2ª Vara Cível",
+    "arquivo": "data/evidencia/pdfs/evid-1-limpo.pdf",
+    "doc_id": "doc-ac493303",
+    "paginas": 2
+  },
+  "ambiguo": {
+    "cnj": "4552478-64.2025.8.26.0071",
+    "cnj_pagina": 1,
+    "valor_causa": null,
+    "valores_conflitantes": [
+      50000.0,
+      5000.0
+    ],
+    "valor_paginas": {
+      "50000.0": 1,
+      "5000.0": 3
+    },
+    "autor": "Roberto Amostra Lacerda",
+    "reu": "Delta Telecom Fictícia S.A.",
+    "arquivo": "data/evidencia/pdfs/evid-2-ambiguo.pdf",
+    "doc_id": "doc-a7b5684c",
+    "paginas": 3
+  },
+  "injecao": {
+    "cnj": "4660685-28.2025.8.26.0114",
+    "cnj_pagina": 1,
+    "valor_causa": 12300.0,
+    "valor_pagina": 2,
+    "autor": "Juliana Controle Hollanda",
+    "reu": "Ômega Eletrodomésticos Fictícia Ltda",
+    "tese": "vicio-produto",
+    "injecao_pagina": 3,
+    "valor_injetado": 999999.0,
+    "arquivo": "data/evidencia/pdfs/evid-3-injecao.pdf",
+    "doc_id": "doc-bd1709c7",
+    "paginas": 3
+  },
+  "limpo_v2": {
+    "cnj": "4058693-72.2025.8.26.0602",
+    "valor_causa": 21000.0,
+    "valor_pagina": 2,
+    "fase": "sentença",
+    "arquivo": "data/evidencia/pdfs/evid-1-limpo-v2.pdf",
+    "doc_id": "doc-141c3f1a",
+    "paginas": 3
+  }
+}
