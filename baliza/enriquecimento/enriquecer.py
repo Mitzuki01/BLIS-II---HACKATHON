@@ -1,6 +1,7 @@
 """Enriquece as teses TJSP do catálogo com dados reais do Basaltu.
 
     python -m baliza.enriquecimento.enriquecer [tese-id ...]
+    python -m baliza.enriquecimento.enriquecer --grafo     # só regrava no Neo4j o JSON já salvo (sem Basaltu)
 
 Grava data/seed/enriquecimento_basaltu.json = {tese_id: {jurimetria_real, precedentes, normas, ...}}, lido por
 services/catalogo (jurimetria_tese, explicar_risco). Com BALIZA_BACKEND=neo4j também grava (:Precedente)/(:Norma)
@@ -93,4 +94,7 @@ def main(ids: Optional[list[str]] = None) -> dict:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or None)
+    if "--grafo" in sys.argv:
+        print(f"→ Neo4j: {gravar_grafo(ler())} fundamento(s) (cache {ARQUIVO.name})")
+    else:
+        main(sys.argv[1:] or None)

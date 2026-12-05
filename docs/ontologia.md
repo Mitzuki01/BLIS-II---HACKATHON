@@ -1,8 +1,8 @@
 # Ontologia do grafo · revisão crítica (H5)
 
 Revisão de `baliza/graph/schema.cypher`, `baliza/graph/carga.py`, `baliza/graph/chaves.py` e `baliza/graph/queries.py`
-pelo olhar do direito processual brasileiro. **Nada foi alterado no schema**: este documento só registra o que está
-bom, o que está frágil e o que recomendamos mudar depois do hackathon.
+pelo olhar do direito processual brasileiro. As seções 1 a 4 registram a revisão original (o que está bom, o que está
+frágil, o que recomendamos mudar); a seção 5 lista as correções já aplicadas na auditoria da camada Neo4j.
 
 ## 1. A ontologia como está
 
@@ -13,7 +13,7 @@ graph LR
   Processo[Processo<br/>cnj 20 dígitos]
   Empresa[Empresa<br/>cnpj]
   Grupo[GrupoEconomico<br/>raiz CNPJ 8]
-  Pessoa[Pessoa<br/>chave doc:CPF ou nome:]
+  Pessoa[Pessoa<br/>chave cpf:HMAC, doc:CNPJ ou nome:]
   Advogado[Advogado<br/>oab UF+número]
   Tese[Tese<br/>id]
   Dep[Departamento<br/>nome]
@@ -23,7 +23,7 @@ graph LR
   Caso[CasoHistorico<br/>oab+cnj]
   Alerta[Alerta<br/>id rec159-Ann]
 
-  Processo -- NA_CARTEIRA --> Carteira
+  Processo -- "NA_CARTEIRA {risco_comprador, exito_baliza, avaliacao_advogado, ...}" --> Carteira
   Carteira -- ORIGINOU_DE --> Escritorio
   Carteira -- ALVO --> Empresa
   Empresa -- DO_GRUPO --> Grupo
@@ -131,7 +131,8 @@ RETURN a.oab, a.nome, collect(DISTINCT p1.cnj) AS na_origem, collect(DISTINCT p2
 **Alerta A13** (mesmo advogado adverso, ≥ 8 autores distintos, mesma tese; o que `queries.Q_A13` roda):
 ```cypher
 MATCH (a:Advogado)-[:REPRESENTA]->(p:Processo)-[:SOBRE_TESE]->(t:Tese)
-WHERE NOT coalesce(a.interno, false) AND ($carteira IS NULL OR p.carteira_id = $carteira)
+WHERE NOT coalesce(a.interno, false)
+  AND ($carteira IS NULL OR EXISTS { (p)-[:NA_CARTEIRA]->(:Carteira {id: $carteira}) })
 OPTIONAL MATCH (pe:Pessoa)-[:PARTE_EM {polo: 'ativo'}]->(p) WHERE NOT coalesce(pe.ente_publico, false)
 WITH a, t, collect(DISTINCT p.cnj) AS ps, count(DISTINCT pe) AS autores,
      collect(DISTINCT p.comarca) AS comarcas
@@ -176,3 +177,44 @@ empresa, os dois papéis colapsam num nó só, o que pode ser útil (conflito de
 5. **LGPD e nomes honestos.** `Pessoa.chave = "cpf:" + HMAC-SHA256(segredo, cpf)` e `cpf_mascarado` para exibição;
    renomear `GrupoEconomico` para `RaizCNPJ` (ou manter o rótulo e acrescentar `(:GrupoEconomico)` de verdade, só com
    fonte: QSA ou declaração); `Alerta` com `versao_regra`, `limiar`, `avaliado_em` e `evidencia`.
+
+## 5. Correções aplicadas (auditoria da camada Neo4j)
+
+Arquivos: `baliza/graph/{schema.cypher,driver.py,carga.py,chaves.py,queries.py,memoria.py}`,
+`baliza/enriquecimento/enriquecer.py`, `baliza/config.py`; testes em `tests/test_grafo.py`.
+
+| # | Problema | Correção |
+|---|----------|----------|
+| 1 | Processo sem CNJ (`TMP-n`) caía no mesmo nó em carteiras diferentes | `chaves.chave_processo`: CNJ de 20 dígitos quando válido, senão `<carteira_id>:TMP-n`. O id no grafo do front (`p:<carteira>:TMP-n`) é o mesmo nos dois backends (`chaves.gid_processo`). |
+| 2 | Opinião por carteira (`avaliacao_advogado`, `risco_comprador`, `exito_baliza`, `diverge`, `sentido_divergencia`, `nao_estimavel_motivo`, `justificativa`, `lacunas`, `carteira_id`) no nó `Processo`, sobrescrita quando o mesmo CNJ está em duas carteiras | Movida para a aresta `(Processo)-[:NA_CARTEIRA {…}]->(Carteira)`; a carga remove as propriedades antigas do nó (`REMOVE`). Filtros por carteira passam por `EXISTS { (p)-[:NA_CARTEIRA]->(:Carteira {id}) }`. O nó do grafo 3D lê a visão da carteira filtrada (sem filtro: a primeira por id). Formato da API inalterado (`props.risco`, `props.exito`, `props.carteira`…). |
+| 3 | CPF em claro em `Pessoa.chave` (`doc:<CPF>`), em `Pessoa.documento` e, por tabela, nos ids de alerta A6 | `Pessoa.chave = "cpf:" + HMAC-SHA256(BALIZA_HMAC_KEY, cpf)[:32]`; `documento` só fica para CNPJ; CPF vira `documento_mascarado = ***.456.789-**`. O rastreio por CPF calcula o mesmo HMAC. Segredo em `BALIZA_HMAC_KEY` (padrão só de dev; produção: Secrets Manager). Trocar o segredo exige recarregar o grafo. |
+| 4 | `/api/grafo` lento no Aura | Ver medições abaixo. Causa principal: idas e voltas (≈ 0,2 s cada a partir do Brasil), não o plano: `execute_query` gastava 2 por consulta (BEGIN/RUN + COMMIT), alertas eram 4 leituras + 3 escritas a cada recálculo, o grafo era 2 consultas, e a segunda (`MATCH (a)-[r]->(b) WHERE elementId(a) IN $ids`) varria todos os nós e arestas. Agora: transação auto-commit (1 ida e volta); as 4 regras numa consulta (`CALL { … UNION ALL … }`); a gravação dos alertas numa escrita só, e só quando o calculado difere do gravado; o grafo numa consulta (nós + arestas + visão por carteira, projeção no servidor sem `resumo`/`campos`/`andamento`). |
+| 5a | Alertas velhos nunca apagados; `ENVOLVE` só acumulava | `Q_GRAVA` apaga os `Alerta` do escopo que deixaram de valer e recria as arestas `ENVOLVE` (idempotente). Carga de carteira invalida o cache de alertas. |
+| 5b | `Q_ENVOLVE_E` fazia `MATCH (n) WHERE (… OR …)` (varredura de todos os nós por entidade) | Busca por rótulo + chave (`Advogado {oab}`, `Pessoa {chave}`, `Tese {id}`), com índice. |
+| 5c | Nós criados no código sem constraint | `CasoHistorico.id`, `Precedente.id`, `Norma.urn` (Comarca, Tribunal e Alerta já tinham). Índices `Processo.id`, `Processo.resumo_hash`, `Alerta.escopo`; removido `processo_risco` (a propriedade saiu do nó). |
+| 5d | Supernós no foco (processo → carteira → todos os processos) | Foco em 2 saltos explícitos (`CALL { 1 salto UNION 2 saltos }`), sem passar por `Carteira`/`Departamento` no meio; o backend memory aplica o mesmo corte. |
+| 5e | Divergência memory × Neo4j: mesmo CNJ em duas carteiras contava duas vezes no memory | `memoria.alertas` deduplica pela chave do processo. Teste de paridade compara id, processos, entidades e título dos alertas nos dois backends (todas e cada carteira); na seed completa os 7 + 1 + 3 alertas, os 224 nós e as 901 arestas do grafo são iguais nos dois. |
+| 5f | `--limpar` apagava tudo numa transação | `CALL { DETACH DELETE } IN TRANSACTIONS` (possível agora que a execução é auto-commit). |
+| 5g | Ordenação do grafo por `valor_causa DESC` punha nulos primeiro | `coalesce(p.valor_causa, 0)`, igual ao memory. |
+
+Verificado e **sem problema**: nenhuma consulta interpola entrada do usuário (o `foco` vai como parâmetro; o único
+`format` é a constante `_VISIVEL`); teste com foco malicioso não altera o banco. Direções das arestas na carga batem
+com a documentação do `schema.cypher`. `enriquecer.py --grafo` regrava `Precedente`/`Norma` no Neo4j a partir do JSON
+em cache, sem chamar o Basaltu.
+
+**Medições** (Aura Free, seed atual: 2 carteiras, 168 processos, 705 nós; cliente no Brasil, ida e volta ≈ 0,2 s;
+mediana de 3 a 6 chamadas; rede oscilou durante as medições):
+
+| Chamada | Antes | Depois |
+|---------|-------|--------|
+| `grafo()` com recálculo de alertas (1ª após 2 min ou carga) | 4,3–5,6 s (mediana 5,0 s) | 1,1–1,4 s (1ª do processo, com conexão de escrita e plano novo: até 2,5 s) |
+| `grafo()` dentro da janela de 2 min | 1,0–1,2 s | 0,37–0,5 s |
+| `grafo(carteira=…)` | 0,9–1,0 s | 0,3 s |
+| `grafo(foco=MG999001)` | 0,8–1,1 s | 0,22 s |
+| `/api/alertas` | 3,5 s | 0,22 s |
+| `/api/rastreio` (raiz CNPJ / nome) | 0,8 / 0,9 s | 0,41 / 0,41 s |
+
+Fora do escopo desta rodada: a abertura da conexão TLS com o Aura custa 2,5–3 s na primeira chamada do processo da
+API (aquecer o driver no startup da API resolve; `baliza/api.py` não foi alterado aqui). Pendentes da seção 4:
+litisconsórcio, advogado × inscrição, TPU como nós e versionamento dos alertas. O espelho do matching
+(`SUGERIDO_PARA`) ainda localiza o processo só pelo CNJ: processos `TMP-n` não são espelhados.

@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import re
 import unicodedata
 from typing import Optional
 
+from baliza import config
 from baliza.contracts import AdvogadoBruto, Pessoa, Processo
 
 # limiares das regras da Rec. CNJ 159/2024 (Anexo A)
@@ -33,6 +35,16 @@ def cnj20(cnj: str) -> str:
     return d if len(d) == 20 else (cnj or "").strip()
 
 
+def cnj_valido(cnj: Optional[str]) -> bool:
+    return len(digitos(cnj)) == 20
+
+
+def chave_processo(pid: str, carteira_id: Optional[str]) -> str:
+    """Chave do nó Processo: CNJ de 20 dígitos (o mesmo processo em duas carteiras é um nó só); sem CNJ válido
+    (ex.: 'TMP-1' do pipeline), a chave é qualificada pela carteira ('<carteira>:TMP-1') para não colidir."""
+    return cnj20(pid) if cnj_valido(pid) else f"{carteira_id or '?'}:{(pid or '').strip()}"
+
+
 def raiz_cnpj(doc: Optional[str]) -> Optional[str]:
     d = alnum(doc)
     return d[:8] if len(d) == 14 else None
@@ -43,8 +55,26 @@ def chave_empresa(p: Pessoa) -> str:
     return d if d else "NOME:" + norm(p.nome)
 
 
+def chave_cpf(cpf: str) -> str:
+    """CPF nunca vai em claro para o grafo: HMAC-SHA256 com segredo fora do banco (SHA puro é reversível por
+    força bruta: são ~10⁹ CPFs)."""
+    mac = hmac.new(config.HMAC_KEY.encode(), digitos(cpf).encode(), hashlib.sha256).hexdigest()
+    return "cpf:" + mac[:32]
+
+
+def eh_cpf(doc: Optional[str]) -> bool:
+    return len(alnum(doc)) == 11 and alnum(doc).isdigit()
+
+
+def mascara_cpf(doc: Optional[str]) -> Optional[str]:
+    d = digitos(doc)
+    return f"***.{d[3:6]}.{d[6:9]}-**" if len(d) == 11 else None
+
+
 def chave_pessoa(p: Pessoa) -> str:
     d = alnum(p.documento)
+    if eh_cpf(d):
+        return chave_cpf(d)
     return "doc:" + d if d else "nome:" + norm(p.nome)
 
 
@@ -85,6 +115,11 @@ def uf_tribunal(tribunal: Optional[str]) -> Optional[str]:
 # prefixos de id do grafo para o front (tipo → prefixo)
 PREFIXO = {"Carteira": "c", "Escritorio": "esc", "Empresa": "e", "GrupoEconomico": "g", "Processo": "p",
            "Tese": "t", "Departamento": "d", "Advogado": "a", "Alerta": "al", "Pessoa": "pe"}
+
+
+def gid_processo(pid: str, carteira_id: Optional[str]) -> str:
+    """id do processo no grafo do front: 'p:<id>' com CNJ válido; sem CNJ, qualificado pela carteira."""
+    return gid("Processo", pid if cnj_valido(pid) else chave_processo(pid, carteira_id))
 
 
 def gid(tipo: str, chave: str) -> str:

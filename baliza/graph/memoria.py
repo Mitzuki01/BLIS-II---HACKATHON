@@ -48,7 +48,8 @@ def grafo(carteira: Optional[str] = None, foco: Optional[str] = None, limite: in
         if c.empresa_alvo:
             ar(ic, empresa(c.empresa_alvo), "ALVO")
         for p in sorted(c.processos, key=lambda p: -(p.valor_causa or 0))[:limite]:
-            ip = no("Processo", p.id, p.id, risco=p.risco_comprador, valor_causa=p.valor_causa, exito=p.exito_baliza,
+            ip = K.gid_processo(p.id, c.id)
+            no("Processo", ip.split(":", 1)[1], p.id, risco=p.risco_comprador, valor_causa=p.valor_causa, exito=p.exito_baliza,
                     diverge=p.diverge, tese=p.tese, departamento=p.departamento, comarca=p.comarca, carteira=c.id)
             ar(ip, ic, "NA_CARTEIRA")
             if p.empresa:
@@ -77,14 +78,22 @@ def grafo(carteira: Optional[str] = None, foco: Optional[str] = None, limite: in
     return g
 
 
+_HUBS = {"Carteira", "Departamento"}
+
+
 def _vizinhanca(g: Grafo, foco: str, saltos: int = 2) -> Grafo:
     f, fd = K.norm(foco), K.digitos(foco)
     alvo = {n.id for n in g.nos
             if n.id == foco or n.id.split(":", 1)[1] == foco or f and f in K.norm(n.rotulo)
             or (n.tipo == "Processo" and len(fd) == 20 and K.digitos(n.id) == fd)}
-    viz = set(alvo)
-    for _ in range(saltos):
-        viz |= {a.destino for a in g.arestas if a.origem in viz} | {a.origem for a in g.arestas if a.destino in viz}
+    tipo = {n.id: n.tipo for n in g.nos}
+    viz, fronteira = set(alvo), set(alvo)
+    for salto in range(saltos):
+        # hubs (carteira, departamento) não servem de passagem: mesmo corte do Neo4j (queries._HUB)
+        exp = fronteira if salto == 0 else {i for i in fronteira if tipo.get(i) not in _HUBS}
+        novos = ({a.destino for a in g.arestas if a.origem in exp} | {a.origem for a in g.arestas if a.destino in exp}) - viz
+        viz |= novos
+        fronteira = novos
     return Grafo(nos=[n for n in g.nos if n.id in viz],
                  arestas=[a for a in g.arestas if a.origem in viz and a.destino in viz])
 
@@ -128,7 +137,12 @@ def rastrear(consulta: str) -> list[dict]:
 
 # ---------------------------------------------------------------- alertas Rec. CNJ 159/2024
 def alertas(carteira: Optional[str] = None) -> list[Alerta]:
-    ps = [p for c in _carteiras(carteira) for p in c.processos]
+    # o mesmo CNJ em duas carteiras é um processo só (como o nó único do Neo4j): conta uma vez
+    vistos: dict[str, Processo] = {}
+    for c in _carteiras(carteira):
+        for p in c.processos:
+            vistos.setdefault(K.chave_processo(p.id, c.id), p)
+    ps = list(vistos.values())
     escopo = carteira or "todas"
     out: list[Alerta] = []
 

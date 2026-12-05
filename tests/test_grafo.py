@@ -137,3 +137,96 @@ def test_neo4j_grafo(neo4j_local):
     assert any(n["id"] == "a:MG999001" for n in f["nos"]) and len(f["nos"]) < len(g["nos"])
     c = catalogo.grafo(carteira="alfa-mini").dados
     assert not any(n["tipo"] == "Processo" and n["props"]["carteira"] == "beta-mini" for n in c["nos"])
+
+
+# ---------------------------------------------------------------- correções da auditoria Neo4j (docs/ontologia.md §5)
+CPF = "123.456.789-09"
+CNJ_COMUM = "0001234-56.2024.8.26.0100"
+
+
+def _carteiras_sinteticas():
+    from baliza.contracts import Carteira, Pessoa, Processo
+
+    def proc(cid, pid, risco, aval):
+        return Processo(id=pid, carteira_id=cid, tese="T-AUD", tribunal="TJSP", comarca="São Paulo", valor_causa=1000.0,
+                        risco_comprador=risco, avaliacao_advogado=aval, exito_baliza=50,
+                        parte_contraria=Pessoa(nome="Fulano Auditoria", documento=CPF))
+    return [Carteira(id=cid, nome=cid, processos=[proc(cid, "TMP-1", risco, aval), proc(cid, CNJ_COMUM, risco, aval)])
+            for cid, risco, aval in (("aud-x", "alto", "provável"), ("aud-y", "baixo", "remota"))]
+
+
+def test_chaves_processo_e_cpf(monkeypatch):
+    from baliza.contracts import Pessoa
+    from baliza.graph import chaves as K
+
+    assert K.chave_processo(CNJ_COMUM, "x") == "00012345620248260100"
+    assert K.chave_processo("TMP-1", "x") != K.chave_processo("TMP-1", "y") == "y:TMP-1"
+    ch = K.chave_pessoa(Pessoa(nome="F", documento=CPF))
+    assert ch.startswith("cpf:") and "12345678909" not in ch and ch == K.chave_cpf("12345678909")
+    monkeypatch.setattr(config, "HMAC_KEY", "outro-segredo")
+    assert K.chave_pessoa(Pessoa(nome="F", documento=CPF)) != ch  # HMAC: depende do segredo
+    assert K.chave_pessoa(Pessoa(nome="E", documento="11.222.333/0001-81")) == "doc:11222333000181"  # CNPJ fica
+
+
+def test_neo4j_paridade_alertas_memory(neo4j_local):
+    from baliza.graph import memoria, queries
+
+    for carteira in (None, "alfa-mini", "beta-mini"):
+        neo = [(a.id, a.processos, a.entidades, a.titulo) for a in queries.alertas(carteira)]
+        mem = [(a.id, a.processos, a.entidades, a.titulo) for a in memoria.alertas(carteira)]
+        assert neo == mem, carteira
+
+
+def test_neo4j_alerta_velho_apagado(neo4j_local):
+    from baliza.graph import queries
+    from baliza.graph.driver import run
+
+    run("MERGE (a:Alerta {id: 'rec159-A6:todas:velho:x'}) SET a.escopo = 'todas'")
+    queries.invalidar_alertas()
+    ids = {a.id for a in queries.alertas()}
+    assert run("MATCH (a:Alerta {id: 'rec159-A6:todas:velho:x'}) RETURN count(a) AS n")[0]["n"] == 0
+    assert {r["id"] for r in run("MATCH (a:Alerta {escopo: 'todas'}) RETURN a.id AS id")} == ids
+
+
+def test_neo4j_foco_parametrizado(neo4j_local):
+    from baliza.graph.driver import run
+
+    antes = run("MATCH (n) RETURN count(n) AS n")[0]["n"]
+    for foco in ["x'}) DETACH DELETE s //", "p:`x`) MATCH (n) DETACH DELETE n //", "Carteira:x"]:
+        catalogo.grafo(foco=foco)
+    assert run("MATCH (n) RETURN count(n) AS n")[0]["n"] == antes
+
+
+def test_neo4j_colisao_visao_por_carteira_e_cpf(neo4j_local):
+    from baliza.graph import carga, queries
+    from baliza.graph.driver import run
+
+    try:
+        for c in _carteiras_sinteticas():
+            carga.carregar_carteira(c)
+        # TMP-1 de carteiras diferentes: dois nós; o mesmo CNJ: um nó só, com a visão de cada carteira na aresta
+        tmp = run("MATCH (p:Processo {id: 'TMP-1'})-[:NA_CARTEIRA]->(c) RETURN p.cnj AS k, c.id AS c ORDER BY k")
+        assert tmp == [{"k": "aud-x:TMP-1", "c": "aud-x"}, {"k": "aud-y:TMP-1", "c": "aud-y"}]
+        visoes = run("MATCH (p:Processo {cnj: $k})-[na:NA_CARTEIRA]->(c) RETURN c.id AS c, na.risco_comprador AS r, "
+                     "na.avaliacao_advogado AS a, p.risco_comprador AS no_no ORDER BY c", k="00012345620248260100")
+        assert visoes == [{"c": "aud-x", "r": "alto", "a": "provável", "no_no": None},
+                          {"c": "aud-y", "r": "baixo", "a": "remota", "no_no": None}]
+        for cid, risco in (("aud-x", "alto"), ("aud-y", "baixo")):
+            g = queries.grafo(carteira=cid)
+            ps = {n.id: n.props for n in g.nos if n.tipo == "Processo"}
+            assert ps[f"p:{CNJ_COMUM}"]["risco"] == risco and ps[f"p:{CNJ_COMUM}"]["carteira"] == cid
+            assert f"p:{cid}:TMP-1" in ps
+        # CPF nunca em claro no grafo
+        pes = run("MATCH (pe:Pessoa {nome: 'Fulano Auditoria'}) RETURN pe.chave AS ch, pe.documento AS d, "
+                  "pe.documento_mascarado AS m")
+        assert len(pes) == 1 and pes[0]["ch"].startswith("cpf:") and pes[0]["d"] is None
+        assert pes[0]["m"] == "***.456.789-**"
+        tudo = str(run("MATCH (n) RETURN properties(n) AS p")) + str(run("MATCH ()-[r]->() RETURN properties(r) AS p"))
+        assert "12345678909" not in tudo and CPF not in tudo
+        r = catalogo.rastrear_entidade(CPF).dados
+        assert r and r[0]["tipo"] == "Pessoa" and {c["id"] for c in r[0]["carteiras"]} == {"aud-x", "aud-y"}
+    finally:
+        run("MATCH (c:Carteira) WHERE c.id IN ['aud-x', 'aud-y'] OPTIONAL MATCH (p:Processo)-[:NA_CARTEIRA]->(c) "
+            "DETACH DELETE p, c")
+        run("MATCH (n) WHERE (n:Pessoa AND n.nome = 'Fulano Auditoria') OR (n:Tese AND n.id = 'T-AUD') DETACH DELETE n")
+        queries.invalidar_alertas()
