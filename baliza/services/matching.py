@@ -165,7 +165,7 @@ def perfil(adv: Advogado) -> PerfilAdvogado:
 # ---------------------------------------------------------------- matching
 def _pts(h: float) -> str:
     v = round(h * 100)
-    return f"{abs(v)} pts {'acima' if v >= 0 else 'abaixo'} do esperado"
+    return f"{abs(v)} p.p. {'acima' if v >= 0 else 'abaixo'} do esperado"
 
 
 def pontuar(processo: Processo, adv: Advogado, nomes_tese: Optional[dict[str, str]] = None) -> Match:
@@ -183,7 +183,7 @@ def pontuar(processo: Processo, adv: Advogado, nomes_tese: Optional[dict[str, st
     no_depto = bool(depto and depto in adv.departamentos)
     if no_depto:
         score += BONUS_DEPARTAMENTO
-    partes = [f"Vence {_pts(h)} em {rotulo} (n={n})" if n else f"Sem histórico em {rotulo}"]
+    partes = [f"Resultado {_pts(h)} em {rotulo} ({n} casos)" if n else f"Sem histórico em {rotulo}"]
     if not no_depto and depto:
         partes.append(f"fora do departamento {depto}")
     partes.append(f"carga {cg}/{cap}")

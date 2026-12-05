@@ -251,7 +251,7 @@ def test_avisos_de_conflito_aparecem_no_processo(client):
     assert av and "R$ 50.000,00" in av[0] and "R$ 5.000,00" in av[0] and "revisar" in av[0]
     assert av[0] in d["avisos"]
     assert p["campos"]["valor_causa"]["confianca"] < 0.8
-    assert any(l.startswith("valor_causa: conflito") for l in d["lacunas"])
+    assert any(l.startswith("Valor da causa: conflito") for l in d["lacunas"])
 
 
 def test_upload_rejeita_formato(client):

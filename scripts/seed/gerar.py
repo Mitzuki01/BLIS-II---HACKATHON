@@ -152,14 +152,28 @@ def campos_de(p: Processo, linha: int) -> tuple[dict[str, Campo], list[str]]:
                                             fonte=f"planilha#L{linha}",
                                             trecho=f"Prognóstico do escritório: {p.avaliacao_advogado}")
     else:
-        lac.append("avaliacao_advogado: coluna de prognóstico vazia na planilha")
-    if p.exito_baliza is None:
-        lac.append("estimativa: sem jurimetria suficiente para estimar")
+        lac.append("Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha")
+    # não estimável: o motivo já vem em nao_estimavel_motivo (não repetir como lacuna)
     if random.random() < 0.12:
-        lac.append(f"documento ilegível: {ini}#p{random.randint(3, 6)} com OCR abaixo de 0,6")
+        lac.append(f"Documento ilegível: {ini}#p{random.randint(3, 6)} (OCR com confiança abaixo de 60%)")
     if random.random() < 0.08:
-        lac.append("contestação ausente no pacote recebido")
+        lac.append("Contestação ausente no pacote recebido")
     return c, lac
+
+
+def justificar(exito: int | None, t: Tese | None) -> str | None:
+    """Justificativa do êxito a partir de dados conferíveis da própria seed: jurimetria da tese e o ponto contra."""
+    if exito is None or t is None:
+        return None
+    partes = []
+    if t.jurimetria:
+        j = t.jurimetria
+        partes.append(f"Jurimetria da tese: {j.procedente}% procedentes, {j.parcial}% parciais e "
+                      f"{j.improcedente}% improcedentes em {j.casos} casos.")
+    if t.contra:
+        partes.append(f"Pesa contra a empresa: {t.contra[0][0].lower()}{t.contra[0][1:]}")
+    partes.append("Dados fictícios (demonstração).")
+    return " ".join(partes)
 
 
 def distribuir(processos: list[Processo], pool: list[tuple[str, str]]) -> None:
@@ -190,8 +204,10 @@ def carteira_a(ux: dict) -> Carteira:
             risco_comprador=risco if risco in ("alto", "medio", "baixo") else risco_por_exito(p.get("exito_baliza")),
         ))
     distribuir(procs, ADV_ADVERSOS_A)
+    teses = {t["id"]: Tese(**t) for t in ux["teses"]}
     for i, p in enumerate(procs):
         p.campos, p.lacunas = campos_de(p, i + 2)
+        p.justificativa = justificar(p.exito_baliza, teses.get(p.tese or ""))
     return Carteira(
         id=c["id"], nome=c["nome"], perfil=c["perfil"], escritorio_origem=Escritorio(nome="Moura & Teles Advogados"),
         empresa_alvo=ALFA, recebida_em=c.get("recebida_em"), data_corte=c.get("data_corte"),
@@ -241,7 +257,7 @@ def processo_b(seq: int, tese: Tese, autor: str, comarca: str, resumo: str | Non
         resumo=resumo or tese.resumo, avaliacao_advogado=aval, exito_baliza=exito, risco_comprador=risco,
         diverge=diverge, sentido_divergencia=("mais risco" if aval == "Remota" else "menos risco") if diverge else None,
         documentos=["Petição inicial", "Contestação"] if len(and_) > 2 else ["Petição inicial"], andamento=and_,
-        justificativa="Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+        justificativa=justificar(exito, tese),
     )
 
 
