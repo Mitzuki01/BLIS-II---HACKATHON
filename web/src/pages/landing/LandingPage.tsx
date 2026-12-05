@@ -1,4 +1,292 @@
-// Placeholder: será implementado pelo subagent da tela "landing".
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { Marca } from '../../components/AppShell'
+import { EASE, T, cascata, suave, surgir } from '../../lib/motion'
+import { fmtBRLCurto, fmtInt } from '../../lib/format'
+import Constelacao from './Constelacao'
+import ComoFunciona from './ComoFunciona'
+import ChatMcp from './ChatMcp'
+import { Contador, NumeroVivo } from './Numeros'
+import './landing.css'
+
+const rolarPara = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
 export default function LandingPage() {
-  return <div style={{ padding: 40 }} className="serif">LandingPage</div>
+  return (
+    <div className="lp">
+      <Cabecalho />
+      <Hero />
+      <FaixaNumeros />
+      <Perda />
+      <section id="como" className="lp-como moldura lp-moldura">
+        <div className="lp-wrap">
+          <Titulo eb="Como funciona" t={<>Quatro etapas, <em>cada uma com rastro.</em></>} />
+          <ComoFunciona />
+        </div>
+      </section>
+      <Mcp />
+      <Jurimetria />
+      <Rodape />
+    </div>
+  )
+}
+
+function Cabecalho() {
+  const { scrollY } = useScroll()
+  const [cheio, setCheio] = useState(false)
+  useMotionValueEvent(scrollY, 'change', y => setCheio(y > 32))
+  return (
+    <header className={`lp-head${cheio ? ' cheio' : ''}`}>
+      <div className="lp-wrap">
+        <Link to="/" aria-label="Baliza" style={{ textDecoration: 'none' }}><Marca /></Link>
+        <nav>
+          <a href="#como" onClick={e => { e.preventDefault(); rolarPara('como') }}>Como funciona</a>
+          <a href="#mcp" onClick={e => { e.preventDefault(); rolarPara('mcp') }}>Chat de IA</a>
+          <a href="#jurimetria" onClick={e => { e.preventDefault(); rolarPara('jurimetria') }}>Jurimetria</a>
+        </nav>
+        <Link to="/app" className="lp-btn linha peq">Abrir a demonstração <span className="seta">→</span></Link>
+      </div>
+    </header>
+  )
+}
+
+function Hero() {
+  const reduzir = useReducedMotion()
+  const sobe = (i: number) => ({ initial: reduzir ? false : { y: '105%' }, animate: { y: 0 }, transition: { duration: T.camera, ease: EASE, delay: 0.15 + i * 0.12 } })
+  return (
+    <section className="lp-hero moldura">
+      <div className="ceu"><Constelacao /></div>
+      <div className="lp-wrap">
+        <div className="grade">
+          <div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento', 0.05)} style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <span className="eyebrow" style={{ color: 'var(--gelo-3)' }}>Due diligence de contencioso · M&amp;A e migração de carteira</span>
+            </motion.div>
+            <h1>
+              <span className="mask"><motion.span style={{ display: 'block' }} {...sobe(0)}>A carteira inteira,</motion.span></span>
+              <span className="mask"><motion.em style={{ display: 'block' }} {...sobe(1)}>com a fonte de cada número.</motion.em></span>
+            </h1>
+            <motion.p className="sub" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={suave('lento', 0.6)}>
+              Segunda opinião sobre a carteira de processos da empresa-alvo, antes do signing. Cada processo lido, classificado e ligado ao documento e à página de onde veio.
+            </motion.p>
+            <motion.div className="ctas" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={suave('lento', 0.75)}>
+              <Link to="/app" className="lp-btn champ">Abrir a carteira de exemplo <span className="seta">→</span></Link>
+              <button className="lp-btn linha" onClick={() => rolarPara('mcp')}>Conectar ao meu chat de IA</button>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+      <motion.div className="legenda eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento', 1.1)} style={{ fontSize: 10 }}>
+        <span><i style={{ background: 'var(--raE)' }} />Risco alto</span>
+        <span><i style={{ background: 'var(--rmE)' }} />Risco médio</span>
+        <span><i style={{ background: 'var(--rbE)' }} />Risco baixo</span>
+        <span className="lp-selo" style={{ padding: '4px 8px' }}>Dados fictícios na demonstração</span>
+      </motion.div>
+    </section>
+  )
+}
+
+function Titulo({ eb, t, lead }: { eb: string; t: React.ReactNode; lead?: string }) {
+  return (
+    <motion.div variants={cascata} initial="oculto" whileInView="visivel" viewport={{ once: true, amount: 0.4 }}>
+      <motion.div variants={surgir} custom={0} className="eyebrow lp-eb">{eb}</motion.div>
+      <motion.h2 variants={surgir} custom={1} className="lp-tit">{t}</motion.h2>
+      {lead && <motion.p variants={surgir} custom={2} className="lp-lead">{lead}</motion.p>}
+    </motion.div>
+  )
+}
+
+const NUMEROS: { v: React.ReactNode; rot: string; fonte: string }[] = [
+  { v: <><Contador valor={75.5} casas={1} /><small>mi</small></>, rot: 'processos pendentes na Justiça brasileira', fonte: 'CNJ · pendentes no fim de 2025' },
+  { v: <><Contador valor={3} atraso={0.1} /><small>a</small> <Contador valor={7} atraso={0.1} /><small>m</small></>, rot: 'tempo médio de tramitação dos processos pendentes', fonte: 'CNJ · tempo médio dos pendentes' },
+  { v: <><small style={{ marginLeft: 0, marginRight: 6 }}>R$</small><Contador valor={146.5} casas={1} atraso={0.2} /><small>bi</small></>, rot: 'despesa total do Poder Judiciário em um ano', fonte: 'CNJ · Justiça em Números · 2024' },
+  { v: <><small style={{ marginLeft: 0, marginRight: 6 }}>R$</small><Contador valor={330.4} casas={1} atraso={0.3} /><small>bi</small></>, rot: 'em precatórios a pagar pelo poder público', fonte: 'CNJ · estoque de precatórios' },
+]
+
+function FaixaNumeros() {
+  return (
+    <section className="lp-num" aria-label="O contencioso brasileiro em números">
+      <motion.div className="lp-wrap grade" variants={cascata} initial="oculto" whileInView="visivel" viewport={{ once: true, amount: 0.3 }}>
+        {NUMEROS.map((n, i) => (
+          <motion.div key={i} className="item" variants={surgir} custom={i}>
+            <div className="valor">{n.v}</div>
+            <p className="rot">{n.rot}</p>
+            <div className="fonte">fonte: {n.fonte}</div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+// slider em escala log: 100 a 50.000 processos
+const MIN = 100, MAX = 50000
+const deSlider = (s: number) => { const n = MIN * Math.pow(MAX / MIN, s / 1000); const passo = n < 1000 ? 10 : n < 10000 ? 100 : 500; return Math.round(n / passo) * passo }
+const paraSlider = (n: number) => Math.round(1000 * Math.log(n / MIN) / Math.log(MAX / MIN))
+
+function Perda() {
+  const [s, setS] = useState(() => paraSlider(5000))
+  const n = deSlider(s)
+  const hMin = n * 1, hMax = n * 3
+  const cMin = hMin * 194, cMax = hMax * 765
+  const fInt = useCallback((v: number) => fmtInt(Math.round(v)), [])
+  const fBRL = useCallback((v: number) => fmtBRLCurto(v), [])
+  const visivel = ['Classificação de cada processo como remota, possível ou provável (CPC 25), feita à mão pelo escritório que defende a empresa.', 'Provisão no balanço decidida sobre essa classificação.', 'Escrow, holdback e indenização no SPA calibrados pelo mesmo número.']
+  const invisivel: [string, boolean][] = [
+    ['De 1 a 3 horas de triagem por processo: 5.000 processos são 5 a 15 mil horas de equipe.', true],
+    ['Urgências escondidas na carteira herdada: prazo correndo, penhora, audiência marcada.', true],
+    ['Caso difícil entregue ao advogado errado, que perde o que outro ganharia.', true],
+  ]
+  return (
+    <section className="lp-perda">
+      <div className="lp-wrap">
+        <Titulo eb="Onde o valor escapa" t={<>Perda visível <em>× perda invisível</em></>} lead="A parte visível entra no preço. A invisível consome a equipe e aparece depois do closing." />
+        <div className="cols">
+          <Coluna eb="Visível · entra no preço" titulo="O que já se discute no deal" itens={visivel.map(t => [t, false])} />
+          <Coluna eb="Invisível · fica na operação" titulo="O que ninguém mede" itens={invisivel} />
+        </div>
+        <motion.div className="lp-calc" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={suave('lento')}>
+          <div>
+            <label className="eyebrow lbl" htmlFor="lp-n">Processos na carteira</label>
+            <div className="big"><NumeroVivo valor={n} f={fInt} /><small>processos</small></div>
+            <input id="lp-n" className="lp-range" type="range" min={0} max={1000} value={s} onChange={e => setS(+e.target.value)}
+              style={{ ['--p' as string]: `${s / 10}%` }} aria-valuetext={`${fmtInt(n)} processos`} />
+            <div className="nota" style={{ display: 'flex', justifyContent: 'space-between' }}><span>100</span><span>50.000</span></div>
+          </div>
+          <div>
+            <span className="eyebrow lbl">Horas de triagem <span className="lp-premissa" style={{ color: 'var(--rmE)', borderColor: 'rgba(210,190,140,.4)' }}>premissa</span></span>
+            <div className="big"><NumeroVivo valor={hMin} f={fInt} /> <small style={{ marginLeft: 0 }}>a</small> <NumeroVivo valor={hMax} f={fInt} /></div>
+            <div className="nota">1 a 3 h por processo</div>
+          </div>
+          <div>
+            <span className="eyebrow lbl">Custo da triagem <span className="lp-premissa" style={{ color: 'var(--rmE)', borderColor: 'rgba(210,190,140,.4)' }}>premissa</span></span>
+            <div className="big" style={{ fontSize: 'clamp(28px, 2.8vw, 42px)' }}><NumeroVivo valor={cMin} f={fBRL} /> <small style={{ marginLeft: 0 }}>a</small> <NumeroVivo valor={cMax} f={fBRL} /></div>
+            <div className="nota">R$ 194 a R$ 765 por hora de equipe</div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function Coluna({ eb, titulo, itens }: { eb: string; titulo: string; itens: [string, boolean][] }) {
+  return (
+    <motion.div className="col" variants={cascata} initial="oculto" whileInView="visivel" viewport={{ once: true, amount: 0.3 }}>
+      <motion.div variants={surgir} className="eyebrow lp-eb">{eb}</motion.div>
+      <motion.h3 variants={surgir} custom={1}>{titulo}</motion.h3>
+      <ul>
+        {itens.map(([t, premissa], i) => (
+          <motion.li key={i} variants={surgir} custom={i + 2}>
+            <span className="n">{String(i + 1).padStart(2, '0')}</span>
+            <span>{t}{premissa && <span className="lp-premissa">premissa</span>}</span>
+          </motion.li>
+        ))}
+      </ul>
+    </motion.div>
+  )
+}
+
+function Mcp() {
+  const url = useMemo(() => `${typeof location !== 'undefined' ? location.origin : ''}/mcp/?k=demo-ana`, [])
+  const [copiado, setCopiado] = useState(false)
+  const copiar = async () => {
+    try { await navigator.clipboard.writeText(url) } catch {
+      const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove()
+    }
+    setCopiado(true); setTimeout(() => setCopiado(false), 1800)
+  }
+  return (
+    <section id="mcp" className="lp-mcp">
+      <div className="lp-wrap grade">
+        <div>
+          <Titulo eb="Conector MCP" t={<>A carteira, <em>no chat de IA do escritório.</em></>}
+            lead="O mesmo que a plataforma mostra, pelo protocolo MCP: buscar processos, explicar o risco, ver a jurimetria da tese, conferir citações e responder aos matches. Cada resposta volta com a fonte." />
+          <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={suave('lento', 0.2)}>
+            <div className="lp-url">
+              <code>{url}</code>
+              <button onClick={copiar} aria-live="polite">{copiado ? 'Copiado' : 'Copiar'}</button>
+            </div>
+            <ol className="lp-passos-mcp">
+              <li>Copiar a URL do conector de demonstração.</li>
+              <li>No chat de IA, adicionar um conector personalizado e colar a URL.</li>
+              <li>Perguntar pela carteira, em português.</li>
+            </ol>
+            <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 16 }}>demo: token na URL · produção: OAuth 2.1</div>
+          </motion.div>
+        </div>
+        <ChatMcp />
+      </div>
+    </section>
+  )
+}
+
+const JURI = [
+  { tema: 'Negativação indevida', n: 92462, p: [26, 37, 37] },
+  { tema: 'Tarifa de cadastro', n: 11031, p: [10, 35, 54] },
+]
+const CORES_J = ['var(--a900)', 'var(--ameixa)', 'var(--gelo)']
+const ROT_J = ['Procedente', 'Parcial', 'Improcedente']
+
+function Jurimetria() {
+  return (
+    <section id="jurimetria" className="lp-juri">
+      <div className="lp-wrap">
+        <Titulo eb="Jurimetria real" t={<>Pesquisa por tese, <em>decisão por processo.</em></>}
+          lead="A jurimetria é consultada uma vez por tese, sobre sentenças reais do TJSP, e aplicada a cada processo que a tese reúne." />
+        <div className="cartao">
+          {JURI.map((j, i) => <LinhaJuri key={j.tema} j={j} i={i} />)}
+          <div className="pe">
+            <div className="lp-leg">{ROT_J.map((r, k) => <span key={r}><i style={{ background: CORES_J[k], border: k === 2 ? '1px solid var(--linha)' : undefined }} />{r}</span>)}</div>
+            <span className="lp-selo claro mono" style={{ fontSize: 11 }}>fonte: Basaltu · tjsp_sentence_analyze</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function LinhaJuri({ j, i }: { j: typeof JURI[number]; i: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const visto = useInView(ref, { once: true, amount: 0.6 })
+  const reduzir = useReducedMotion()
+  return (
+    <div className="linha" ref={ref}>
+      <div>
+        <div className="tema">{j.tema}</div>
+        <div className="meta">TJSP · sentenças de 1º grau</div>
+      </div>
+      <div className="n"><Contador valor={j.n} atraso={i * 0.1} /><small>sentenças</small></div>
+      <div className="lp-barra" role="img" aria-label={ROT_J.map((r, k) => `${r} ${j.p[k]}%`).join(', ')}>
+        {j.p.map((v, k) => (
+          <motion.div key={k} initial={reduzir ? false : { width: 0 }} animate={{ width: visto || reduzir ? `${v}%` : 0 }}
+            transition={{ duration: T.camera, ease: EASE, delay: 0.15 + i * 0.12 + k * 0.08 }}
+            style={{ background: CORES_J[k], color: k === 2 ? 'var(--a900)' : 'var(--porc)' }}>
+            {v}%
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Rodape() {
+  return (
+    <footer className="lp-pe moldura">
+      <div className="lp-wrap">
+        <div className="topo">
+          <div>
+            <Marca />
+            <p className="frase">Cada percentual <em>com a fonte ao lado.</em></p>
+          </div>
+          <Link to="/app" className="lp-btn champ">Abrir a carteira de exemplo <span className="seta">→</span></Link>
+        </div>
+        <div className="base eyebrow" style={{ fontSize: 10 }}>
+          <span>BLIS II · 2026</span>
+          <span className="lp-selo" style={{ padding: '4px 8px' }}>Dados fictícios na demonstração</span>
+          <span>Estimativa de êxito, sem promessa de resultado</span>
+        </div>
+      </div>
+    </footer>
+  )
 }
