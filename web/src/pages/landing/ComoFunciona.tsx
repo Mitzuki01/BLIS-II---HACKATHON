@@ -5,20 +5,20 @@ import { EASE, suave, surgir } from '../../lib/motion'
 
 const PASSOS = [
   {
-    t: <>Ingestão, <em>do jeito que a carteira chega</em></>,
-    p: 'Planilha do escritório, zip de pastas digitalizadas, PDF solto, consulta ao Basaltu e ao DataJud pelo número CNJ. Cada arquivo entra com hash e data de recebimento; nada é reescrito na origem.',
+    t: <>A carteira entra <em>como chegou</em></>,
+    p: 'Planilha do escritório anterior, zip com os autos, PDF avulso ou consulta pelo número CNJ ao DataJud e ao Basaltu. O arquivo original fica guardado para conferência.',
   },
   {
-    t: <>Leitura com <em>confiança por campo</em></>,
-    p: 'Regra primeiro, OCR quando o texto não existe, IA só quando a confiança fica baixa. Cada campo guarda a origem e a fonte no formato documento#página, para conferir em um clique.',
+    t: <>Cada campo <em>com a página de origem</em></>,
+    p: 'Valor da causa, parte contrária, fase e tese são extraídos por regra; documento digitalizado passa por OCR; a IA entra só nos campos abaixo de 80% de confiança. Cada campo leva o documento e a página de onde saiu.',
   },
   {
-    t: <>Ontologia <em>em grafo</em></>,
-    p: 'Processos, partes, teses e escritórios num grafo Neo4j. A mesma empresa aparece em carteiras de escritórios diferentes; padrões de ajuizamento entram como sinais da Recomendação CNJ 159/2024.',
+    t: <>Cruzamento <em>entre carteiras</em></>,
+    p: 'Processos, partes, advogados e teses ficam ligados entre si. A mesma empresa aparece nas carteiras de escritórios diferentes, e padrões de ajuizamento viram alertas pelos itens 6, 7, 13 e 16 do Anexo A da Recomendação CNJ 159/2024: indício para revisão, não prova.',
   },
   {
-    t: <>Matching por <em>ganhabilidade</em></>,
-    p: 'Cada processo vai para quem tem mais chance de ganhá-lo, com peso maior para o caso difícil. O match é sugestão: o advogado aceita ou recusa, e a recusa fica registrada.',
+    t: <>Advogado sugerido <em>pelo histórico na tese</em></>,
+    p: 'O processo é sugerido a quem, no histórico de casos encerrados, vence acima do esperado naquela tese, descontada a carga atual. É sugestão: o advogado aceita ou recusa, e a recusa fica registrada.',
   },
 ]
 
@@ -73,10 +73,10 @@ const Linha = ({ i, children, style }: { i: number; children: React.ReactNode; s
 
 function VIngestao() {
   const fontes = [
-    ['carteira-alfa.xlsx', '4.812 linhas', 'Planilha'],
-    ['pastas-digitalizadas.zip', '1.204 PDFs', 'Zip'],
-    ['inicial-1641163.pdf', '38 páginas', 'PDF'],
-    ['Basaltu · DataJud', 'consulta por CNJ', 'API'],
+    ['carteira-alfa.xlsx', '128 processos', 'Planilha'],
+    ['autos-alfa.zip', '359 documentos', 'Zip'],
+    ['peticao-inicial.pdf', 'arquivo avulso', 'PDF'],
+    ['DataJud · Basaltu', 'consulta por CNJ', 'API'],
   ]
   return (
     <div>
@@ -89,7 +89,7 @@ function VIngestao() {
       ))}
       <Linha i={5} style={{ marginTop: 26, display: 'flex', alignItems: 'center', gap: 14 }}>
         <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.665, ease: EASE, delay: 0.3 }} style={{ flex: 1, height: 1, background: 'var(--champ)', transformOrigin: 'left' }} />
-        <span style={{ border: '1px solid rgba(210,190,140,.5)', padding: '10px 14px', color: 'var(--porc)', fontSize: 14 }}>Fila de leitura · <span className="mono">5.000</span> processos</span>
+        <span style={{ border: '1px solid rgba(210,190,140,.5)', padding: '10px 14px', color: 'var(--porc)', fontSize: 14 }}>Fila de leitura · <span className="mono">128</span> processos</span>
       </Linha>
     </div>
   )
@@ -97,10 +97,10 @@ function VIngestao() {
 
 function VLeitura() {
   const campos = [
-    ['Valor da causa', 'R$ 1.434.900,00', 'Regra', 'inicial.pdf#p.2', 98],
-    ['Parte contrária', 'União · Fazenda Nacional', 'Texto do PDF', 'inicial.pdf#p.1', 96],
-    ['Fase', 'Recurso no tribunal', 'OCR', 'andamentos.pdf#p.7', 81],
-    ['Tese', 'ICMS na base do PIS/Cofins', 'IA', 'inicial.pdf#p.4', 64],
+    ['Parte contrária', 'A. C. I.', 'Texto do PDF', 'inicial, p. 1', 96],
+    ['Departamento', 'Trabalhista', 'Regra', 'planilha, linha 82', 92],
+    ['Valor da causa', 'R$ 407.300,00', 'OCR', 'inicial, p. 1', 72],
+    ['Tese', 'Horas extras · cargo de confiança', 'IA', 'inicial, p. 3', 60],
   ] as const
   return (
     <div>
@@ -111,7 +111,7 @@ function VLeitura() {
             <span style={{ border: '1px solid var(--linhaE)', padding: '4px 9px', color: k === 2 ? 'var(--champ)' : undefined }}>{x}</span>
           </span>
         ))}
-        <span style={{ color: 'var(--gelo-3)', marginLeft: 6 }}>IA só abaixo de 70%</span>
+        <span style={{ color: 'var(--gelo-3)', marginLeft: 6 }}>IA só abaixo de 80%</span>
       </div>
       {campos.map(([c, v, o, f, conf], k) => (
         <Linha key={c} i={k} style={{ padding: '13px 0', borderTop: '1px solid var(--linhaE)' }}>
@@ -123,9 +123,9 @@ function VLeitura() {
             <span style={{ color: 'var(--porc)', fontSize: 15 }}>{v}</span>
             <span style={{ height: 2, background: 'var(--linhaE)', position: 'relative' }}>
               <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: conf / 100 }} transition={{ duration: 0.665, ease: EASE, delay: 0.15 + k * 0.06 }}
-                style={{ position: 'absolute', inset: 0, background: conf < 70 ? 'var(--rmE)' : 'var(--gelo)', transformOrigin: 'left' }} />
+                style={{ position: 'absolute', inset: 0, background: conf < 80 ? 'var(--rmE)' : 'var(--gelo)', transformOrigin: 'left' }} />
             </span>
-            <span style={{ ...mono, color: conf < 70 ? 'var(--rmE)' : 'var(--gelo-2)', textAlign: 'right' }}>{conf}%</span>
+            <span style={{ ...mono, color: conf < 80 ? 'var(--rmE)' : 'var(--gelo-2)', textAlign: 'right' }}>{conf}%</span>
           </div>
         </Linha>
       ))}
@@ -160,27 +160,28 @@ function VGrafo() {
       </svg>
       <Linha i={3} style={{ marginTop: 14, display: 'flex', gap: 12, alignItems: 'center', borderTop: '1px solid var(--linhaE)', paddingTop: 16 }}>
         <span className="eyebrow" style={{ color: 'var(--raE)', border: '1px solid rgba(224,122,106,.45)', padding: '4px 8px', fontSize: 10 }}>Sinal</span>
-        <span style={{ fontSize: 14, color: 'var(--gelo)' }}>14 iniciais com o mesmo texto, mesmo advogado, comarcas diferentes</span>
+        <span style={{ fontSize: 14, color: 'var(--gelo)' }}>12 autores, mesmo advogado, mesmo texto na inicial, 8 comarcas</span>
       </Linha>
-      <Linha i={4} style={{ ...mono, color: 'var(--gelo-3)', marginTop: 8, fontSize: 11 }}>fonte: Rec. CNJ 159/2024 · padrão a revisar, não conclusão</Linha>
+      <Linha i={4} style={{ ...mono, color: 'var(--gelo-3)', marginTop: 8, fontSize: 11 }}>Rec. CNJ 159/2024, Anexo A, itens 7 e 13 · indício, não prova</Linha>
     </div>
   )
 }
 
 function VMatch() {
   const advs = [
-    ['Ana R.', 'OAB/SP 100.001', 78, 'Tributário · 41 casos da tese'],
-    ['Bruno T.', 'OAB/SP 100.002', 61, 'Tributário · 12 casos da tese'],
-    ['Carla M.', 'OAB/SP 100.007', 42, 'Cível · 3 casos da tese'],
+    // sugerir_advogados("1461293-57.2025.5.02.0063") sobre o seed fictício, em ordem de sugestão
+    ['Ana Lima', 'OAB/SP 100.001', 16, '14 casos na tese · carga 0/30'],
+    ['Bruno Sato', 'OAB/SP 100.002', 17, '6 casos na tese · fora do departamento'],
+    ['Carla Mendes', 'OAB/SP 100.003', 5, '8 casos na tese · carga 0/37'],
   ] as const
   return (
     <div>
       <Linha i={0} style={{ border: '1px solid var(--linhaE)', padding: '14px 16px', marginBottom: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <span style={{ ...mono, color: 'var(--porc)', fontSize: 13 }}>1641163-83.2024.4.03.6100</span>
+          <span style={{ ...mono, color: 'var(--porc)', fontSize: 13 }}>1461293-57.2025.5.02.0063</span>
           <span className="eyebrow" style={{ color: 'var(--raE)', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 6 }}><i style={{ width: 6, height: 6, background: 'var(--raE)', display: 'inline-block' }} />Risco alto</span>
         </div>
-        <div style={{ fontSize: 14, color: 'var(--gelo-2)', marginTop: 6 }}>ICMS na base do PIS/Cofins · caso difícil, peso maior</div>
+        <div style={{ fontSize: 14, color: 'var(--gelo-2)', marginTop: 6 }}>Horas extras · cargo de confiança · êxito estimado 16%</div>
       </Linha>
       {advs.map(([n, o, g, x], k) => (
         <Linha key={n} i={k + 1} style={{ display: 'grid', gridTemplateColumns: '1fr 120px 40px', gap: 14, alignItems: 'center', padding: '13px 0', borderTop: '1px solid var(--linhaE)' }}>
@@ -189,13 +190,13 @@ function VMatch() {
             <div style={{ fontSize: 12.5, color: 'var(--gelo-3)', marginTop: 3 }}>{x}</div>
           </div>
           <span style={{ height: 2, background: 'var(--linhaE)', position: 'relative' }}>
-            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: g / 100 }} transition={{ duration: 0.665, ease: EASE, delay: 0.2 + k * 0.06 }}
+            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: g / 20 }} transition={{ duration: 0.665, ease: EASE, delay: 0.2 + k * 0.06 }}
               style={{ position: 'absolute', inset: 0, background: k === 0 ? 'var(--champ)' : 'var(--gelo-2)', transformOrigin: 'left' }} />
           </span>
-          <span style={{ ...mono, color: k === 0 ? 'var(--champ)' : 'var(--gelo-2)', textAlign: 'right' }}>{g}%</span>
+          <span style={{ ...mono, color: k === 0 ? 'var(--champ)' : 'var(--gelo-2)', textAlign: 'right' }}>+{g}</span>
         </Linha>
       ))}
-      <Linha i={5} style={{ ...mono, fontSize: 11, color: 'var(--gelo-3)', marginTop: 14 }}>ganhabilidade estimada · sugestão, aceite pendente</Linha>
+      <Linha i={5} style={{ ...mono, fontSize: 11, color: 'var(--gelo-3)', marginTop: 14 }}>pontos acima do esperado na tese · sugestão, aceite pendente</Linha>
     </div>
   )
 }
