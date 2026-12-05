@@ -7,7 +7,11 @@ import { fmtBRLCurto, fmtInt } from '../../lib/format'
 import { EASE, suave, surgir } from '../../lib/motion'
 import Grafo3D, { type Foco } from './Grafo3D'
 import Painel from './Painel'
-import { cnjDe } from './tipos'
+import { CATS_OCULTAS_PADRAO, cnjDe } from './tipos'
+
+type Cena = 'geral' | 'rastreio' | 'litigancia' | 'alto'
+const CENAS: [Cena, string][] = [['geral', 'Visão geral'], ['rastreio', 'Rastreio entre carteiras'], ['litigancia', 'Litigância abusiva'], ['alto', 'Risco alto']]
+const FAIXA = 148
 
 interface Resumo { processos: number; alto: number; valor: number; valorAlto: number; divergencias: number }
 
@@ -48,7 +52,9 @@ export default function GrafoPage() {
   const [foco, setFoco] = useState<Foco | null>(null)
   const [resetN, setResetN] = useState(0)
   const [aberto, setAberto] = useState(true)
-  useEffect(() => { setFoco(null) }, [carteira])
+  const [catsOcultas, setCatsOcultas] = useState<Set<string>>(new Set(CATS_OCULTAS_PADRAO))
+  const [cena, setCena] = useState<Cena>('geral')
+  useEffect(() => { setFoco(null); setCena('geral') }, [carteira])
 
   const nos = dados?.nos ?? []
   const arestas = dados?.arestas ?? []
@@ -82,8 +88,44 @@ export default function GrafoPage() {
     if (alvo) focarNo(alvo.id)
     else focarConjunto(r.processos.map(p => `p:${p}`))
   }
-  const verTudo = () => { setFoco(null); setResetN(n => n + 1) }
+  const verTudo = () => { setFoco(null); setCena('geral'); setResetN(n => n + 1) }
   const alternar = (t: string) => setOcultos(s => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); return n })
+  const alternarCat = (t: string) => setCatsOcultas(s => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); return n })
+
+  // cenas da demo: cada uma move a câmera (1240ms) e aplica o destaque
+  const cenas = useMemo(() => {
+    const viz = (id: string) => [...(adj.get(id) ?? [])]
+    const tipo = new Map(nos.map(n => [n.id, n.tipo]))
+    // rastreio: o grupo econômico que aparece em mais de uma carteira (empresa → processos → carteira)
+    const carteiraDe = (p: string) => viz(p).find(v => tipo.get(v) === 'Carteira')
+    let rastreio: Set<string> | null = null
+    let melhor = 0
+    nos.filter(n => n.tipo === 'GrupoEconomico').forEach(g => {
+      const emps = viz(g.id).filter(v => tipo.get(v) === 'Empresa')
+      const procs = emps.flatMap(e => viz(e).filter(v => tipo.get(v) === 'Processo'))
+      const carts = new Set(procs.map(carteiraDe).filter(Boolean) as string[])
+      if (carts.size > melhor) {
+        melhor = carts.size
+        // empresa minoritária (a "surpresa" na outra carteira) entra com seus processos
+        const porEmp = emps.map(e => ({ e, ps: viz(e).filter(v => tipo.get(v) === 'Processo') })).sort((a, b) => a.ps.length - b.ps.length)
+        const extra = carts.size > 1 && porEmp.length > 1 ? porEmp[0].ps : []
+        const escrit = [...carts].flatMap(c => viz(c).filter(v => tipo.get(v) === 'Escritorio'))
+        rastreio = new Set([g.id, ...emps, ...carts, ...escrit, ...extra])
+      }
+    })
+    const a13 = nos.find(n => n.tipo === 'Alerta' && String(n.props?.regra ?? '').endsWith('A13'))
+    const lit = a13 ? new Set([a13.id, ...viz(a13.id), ...(a13.props?.entidades ?? []).flatMap((e: string) => [e, ...viz(e).filter(v => tipo.get(v) === 'Alerta')])]) : null
+    const alto = new Set(nos.filter(n => n.tipo === 'Processo' && n.props?.risco === 'alto').map(n => n.id))
+    return { rastreio: rastreio as Set<string> | null, lit, litId: a13?.id, alto }
+  }, [nos, adj])
+
+  const irCena = (c: Cena) => {
+    setCena(c)
+    if (c === 'geral') { setFoco(null); setResetN(n => n + 1) }
+    if (c === 'rastreio' && cenas.rastreio) setFoco({ ids: cenas.rastreio })
+    if (c === 'litigancia' && cenas.lit) setFoco({ id: cenas.litId, ids: cenas.lit })
+    if (c === 'alto') { setFoco({ ids: cenas.alto, voo: false }); setResetN(n => n + 1) }
+  }
 
   const pctAlto = resumo && resumo.valor ? Math.round((resumo.valorAlto / resumo.valor) * 100) : 0
   const nAlertas = alertas?.length ?? 0
@@ -94,37 +136,58 @@ export default function GrafoPage() {
       {/* palco 3D */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento')} style={{ position: 'absolute', inset: 0 }}>
         {nos.length > 0 && (
-          <Grafo3D nos={nos} arestas={arestas} adj={adj} ocultos={ocultos} foco={foco} resetN={resetN} reduz={reduz} onClicar={onClicar} desloc={{ x: aberto ? 20 : -80, y: -110 }} />
+          <Grafo3D nos={nos} arestas={arestas} adj={adj} ocultos={ocultos} catsOcultas={catsOcultas} foco={foco} resetN={resetN} reduz={reduz} onClicar={onClicar}
+            desloc={{ x: aberto ? LARG / 2 : 0, y: -FAIXA / 2 }} />
         )}
       </motion.div>
 
-      {/* vinheta editorial para o texto respirar sobre o grafo */}
-      <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(180deg, rgba(28,14,27,.72) 0%, rgba(28,14,27,0) 34%), linear-gradient(0deg, rgba(28,14,27,.6) 0%, rgba(28,14,27,0) 22%)' }} />
+      {/* vinheta inferior para o rodapé respirar */}
+      <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(0deg, rgba(28,14,27,.6) 0%, rgba(28,14,27,0) 18%)' }} />
 
-      {/* título e indicadores */}
-      <div style={{ position: 'absolute', top: 40, left: 48, right: aberto ? LARG + 48 : 96, pointerEvents: 'none', transition: 'right var(--t-lento) var(--ease)' }}>
-        <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" className="eyebrow" style={{ color: 'var(--champ)' }}>
-          Grafo da carteira · {carteira ? 'carteira selecionada' : 'todas as carteiras'}
-        </motion.div>
-        <AnimatePresence mode="wait">
-          <motion.h1 key={`${carteira}-${resumo?.processos}`} variants={surgir} custom={1} initial="oculto" animate="visivel" exit={{ opacity: 0, transition: suave('rapido') }}
-            className="serif" style={{ fontSize: 'clamp(34px, 3.6vw, 52px)', lineHeight: 1.04, letterSpacing: '-.01em', color: 'var(--porc)', margin: '14px 0 0', maxWidth: 640, fontWeight: 400 }}>
-            {resumo ? <>{fmtInt(resumo.processos)} processos lidos, <em style={{ color: 'var(--gelo)' }}>{fmtInt(resumo.alto)} pedem atenção.</em></> : <span style={{ color: 'var(--gelo-3)' }}>Lendo a carteira…</span>}
-          </motion.h1>
-        </AnimatePresence>
-        <div style={{ display: 'flex', gap: 0, marginTop: 30, flexWrap: 'wrap' }}>
-          {[
-            { r: 'Valor da causa · referência', v: <Contador valor={resumo?.valor ?? 0} fmt={fmtBRLCurto} /> },
-            { r: 'Do valor em risco alto', v: <><Contador valor={pctAlto} />%</> },
-            { r: 'Divergências · pauta de revisão', v: <Contador valor={resumo?.divergencias ?? 0} /> },
-            { r: 'Alertas Rec. CNJ 159', v: <Contador valor={nAlertas} />, cor: nAlertas ? '#E07A6A' : undefined },
-          ].map((k, i) => (
-            <motion.div key={k.r} variants={surgir} custom={i + 2} initial="oculto" animate="visivel"
-              style={{ padding: i ? '0 28px' : '0 28px 0 0', borderLeft: i ? '1px solid var(--linhaE)' : 0, minWidth: 150 }}>
-              <div className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10 }}>{k.r}</div>
-              <div className="serif" style={{ fontSize: 32, color: k.cor ?? 'var(--porc)', marginTop: 6, fontVariantNumeric: 'tabular-nums' }}>{k.v}</div>
+      {/* faixa de título, indicadores e cenas: veludo translúcido, não cobre os nós */}
+      <div style={{ position: 'absolute', top: 0, left: 0, right: aberto ? LARG : 0, height: FAIXA, padding: '22px 40px 0', background: 'linear-gradient(180deg, rgba(28,14,27,.94) 0%, rgba(28,14,27,.82) 78%, rgba(28,14,27,0) 100%)', transition: 'right var(--t-lento) var(--ease)', zIndex: 2 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
+          <div style={{ minWidth: 0 }}>
+            <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" className="eyebrow" style={{ color: 'var(--champ)', fontSize: 10 }}>
+              Grafo da carteira · {carteira ? 'carteira selecionada' : 'todas as carteiras'}
             </motion.div>
-          ))}
+            <AnimatePresence mode="wait">
+              <motion.h1 key={`${carteira}-${resumo?.processos}`} variants={surgir} custom={1} initial="oculto" animate="visivel" exit={{ opacity: 0, transition: suave('rapido') }}
+                className="serif" style={{ fontSize: 'clamp(24px, 2.2vw, 32px)', lineHeight: 1.08, letterSpacing: '-.01em', color: 'var(--porc)', margin: '8px 0 0', fontWeight: 400, whiteSpace: 'nowrap' }}>
+                {resumo ? <>{fmtInt(resumo.processos)} processos lidos, <em style={{ color: 'var(--gelo)' }}>{fmtInt(resumo.alto)} pedem atenção.</em></> : <span style={{ color: 'var(--gelo-3)' }}>Lendo a carteira…</span>}
+              </motion.h1>
+            </AnimatePresence>
+          </div>
+          <div style={{ display: 'flex', gap: 0 }}>
+            {[
+              { r: 'Valor da causa · ref.', v: <Contador valor={resumo?.valor ?? 0} fmt={fmtBRLCurto} /> },
+              { r: 'Em risco alto', v: <><Contador valor={pctAlto} />%</> },
+              { r: 'Divergências', v: <Contador valor={resumo?.divergencias ?? 0} /> },
+              { r: 'Alertas CNJ 159', v: <Contador valor={nAlertas} />, cor: nAlertas ? '#E07A6A' : undefined },
+            ].map((k, i) => (
+              <motion.div key={k.r} variants={surgir} custom={i + 2} initial="oculto" animate="visivel"
+                style={{ padding: '0 18px', borderLeft: i ? '1px solid var(--linhaE)' : 0 }}>
+                <div className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, whiteSpace: 'nowrap' }}>{k.r}</div>
+                <div className="serif" style={{ fontSize: 24, color: k.cor ?? 'var(--porc)', marginTop: 4, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{k.v}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+        {/* cenas da história */}
+        <div role="tablist" aria-label="Cenas" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center' }}>
+          <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, marginRight: 6 }}>Cenas</span>
+          {CENAS.map(([c, rot], i) => {
+            const on = cena === c
+            const indisponivel = (c === 'rastreio' && !cenas.rastreio) || (c === 'litigancia' && !cenas.lit) || (c === 'alto' && !cenas.alto.size)
+            return (
+              <motion.button key={c} role="tab" aria-selected={on} disabled={indisponivel} onClick={() => irCena(c)}
+                variants={surgir} custom={i + 4} initial="oculto" animate="visivel" whileHover={indisponivel ? undefined : { y: -2 }}
+                style={{ position: 'relative', background: 'transparent', border: `1px solid ${on ? 'rgba(210,190,140,.7)' : 'var(--linhaE)'}`, color: on ? '#1C0E1B' : indisponivel ? 'var(--gelo-3)' : 'var(--gelo)', padding: '7px 14px', fontSize: 12.5, opacity: indisponivel ? 0.5 : 1, transition: 'color var(--t-rapido) var(--ease), border-color var(--t-rapido) var(--ease)' }}>
+                {on && <motion.span layoutId="cena-ativa" transition={reduz ? { duration: 0 } : suave('base')} style={{ position: 'absolute', inset: 0, background: 'var(--champ)', zIndex: 0 }} />}
+                <span style={{ position: 'relative', zIndex: 1 }}>{rot}</span>
+              </motion.button>
+            )
+          })}
         </div>
       </div>
 
@@ -160,7 +223,7 @@ export default function GrafoPage() {
           style={{ position: 'absolute', left: -37, top: 24, width: 36, height: 36, background: 'rgba(28,14,27,.78)', border: '1px solid var(--linhaE)', borderRight: 0, color: 'var(--champ)', display: 'grid', placeItems: 'center' }}>
           <motion.span animate={{ rotate: aberto ? 0 : 180 }} transition={suave('base')} style={{ display: 'inline-block', fontSize: 14 }}>→</motion.span>
         </button>
-        <Painel contagem={contagem} ocultos={ocultos} alternar={alternar} alertas={alertas ?? []} focoId={foco?.id} onAlerta={onAlerta} onRastro={onRastro} />
+        <Painel contagem={contagem} ocultos={ocultos} alternar={alternar} catsOcultas={catsOcultas} alternarCat={alternarCat} alertas={alertas ?? []} focoId={foco?.id} onAlerta={onAlerta} onRastro={onRastro} />
       </motion.aside>
     </div>
   )

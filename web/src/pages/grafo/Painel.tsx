@@ -3,7 +3,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { api } from '../../lib/api'
 import { fmtInt } from '../../lib/format'
 import { mola, suave, surgir } from '../../lib/motion'
-import { TIPOS, type Forma } from './tipos'
+import { CATS, TIPOS, type Forma } from './tipos'
 
 export function Glifo({ forma, cor, vazado = false, t = 14 }: { forma: Forma; cor: string; vazado?: boolean; t?: number }) {
   const p = { fill: vazado ? 'none' : cor, stroke: cor, strokeWidth: 1.4 }
@@ -29,8 +29,9 @@ const Secao = ({ titulo, extra, children, i }: { titulo: string; extra?: React.R
 
 interface Rastro { tipo: string; entidade: string; nomes?: string[]; carteiras: { id: string; nome: string; escritorio?: string | null }[]; processos: string[] }
 
-export default function Painel({ contagem, ocultos, alternar, alertas, focoId, onAlerta, onRastro }: {
+export default function Painel({ contagem, ocultos, alternar, catsOcultas, alternarCat, alertas, focoId, onAlerta, onRastro }: {
   contagem: Record<string, number>; ocultos: Set<string>; alternar: (t: string) => void
+  catsOcultas: Set<string>; alternarCat: (c: string) => void
   alertas: any[]; focoId?: string; onAlerta: (a: any) => void; onRastro: (r: Rastro) => void
 }) {
   const [q, setQ] = useState('')
@@ -79,6 +80,21 @@ export default function Painel({ contagem, ocultos, alternar, alertas, focoId, o
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Glifo forma="anel" cor="#D8C8D6" t={10} />Não estimável</span>
           <span style={{ gridColumn: '1 / -1', color: 'var(--gelo-3)', fontSize: 11.5 }}>Tamanho do processo ∝ log do valor da causa (referência).</span>
         </div>
+        <div className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10, margin: '18px 0 6px' }}>Ligações</div>
+        {Object.entries(CATS).map(([c, cfg]) => {
+          const on = !catsOcultas.has(c)
+          return (
+            <motion.button key={c} onClick={() => alternarCat(c)} whileHover={{ x: 3 }} transition={suave('rapido')} aria-pressed={on}
+              style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', background: 'none', border: 0, padding: '6px 0', color: on ? 'var(--gelo)' : 'var(--gelo-3)', textAlign: 'left', fontSize: 12.5, transition: 'color var(--t-rapido) var(--ease)' }}>
+              <span aria-hidden style={{ width: 18, height: 0, borderTop: `2px solid rgba(${cfg.rgb},${on ? 0.9 : 0.3})`, flex: 'none' }} />
+              <span style={{ flex: 1 }}>{cfg.rotulo}</span>
+              <span style={{ display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start', width: 28, height: 14, padding: 2, border: `1px solid ${on ? 'rgba(210,190,140,.6)' : 'var(--linhaE)'}` }}>
+                <motion.span layout transition={mola} style={{ width: 8, height: 8, background: on ? 'var(--champ)' : 'var(--gelo-3)' }} />
+              </span>
+            </motion.button>
+          )
+        })}
+        <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'var(--gelo-3)', lineHeight: 1.45 }}>Passe o mouse num nó para acender as ligações dele, mesmo as ocultas.</p>
       </Secao>
 
       <Secao titulo="Alertas · Rec. CNJ 159" i={1} extra={<span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)' }}>{fmtInt(alertas.length)}</span>}>

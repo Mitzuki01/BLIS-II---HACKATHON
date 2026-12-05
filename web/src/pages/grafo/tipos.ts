@@ -6,11 +6,11 @@ export type Forma = 'esfera' | 'octaedro' | 'cubo' | 'tetraedro' | 'anel'
 export interface TipoCfg { rotulo: string; plural: string; cor: string; forma: Forma; ordem: number; raio: number }
 
 export const TIPOS: Record<string, TipoCfg> = {
-  Carteira: { rotulo: 'Carteira', plural: 'Carteiras', cor: '#9A6789', forma: 'esfera', ordem: 0, raio: 13 },
-  Escritorio: { rotulo: 'Escritório', plural: 'Escritórios', cor: '#9A6789', forma: 'esfera', ordem: 1, raio: 11 },
-  Empresa: { rotulo: 'Empresa', plural: 'Empresas', cor: '#F4F1F3', forma: 'cubo', ordem: 2, raio: 7 },
-  GrupoEconomico: { rotulo: 'Grupo econômico', plural: 'Grupos econômicos', cor: '#F4F1F3', forma: 'cubo', ordem: 3, raio: 8 },
-  Departamento: { rotulo: 'Departamento', plural: 'Departamentos', cor: '#D8C8D6', forma: 'esfera', ordem: 4, raio: 9 },
+  Carteira: { rotulo: 'Carteira', plural: 'Carteiras', cor: '#9A6789', forma: 'esfera', ordem: 0, raio: 8 },
+  Escritorio: { rotulo: 'Escritório', plural: 'Escritórios', cor: '#9A6789', forma: 'esfera', ordem: 1, raio: 5.5 },
+  Empresa: { rotulo: 'Empresa', plural: 'Empresas', cor: '#F4F1F3', forma: 'cubo', ordem: 2, raio: 5.5 },
+  GrupoEconomico: { rotulo: 'Grupo econômico', plural: 'Grupos econômicos', cor: '#F4F1F3', forma: 'cubo', ordem: 3, raio: 6.5 },
+  Departamento: { rotulo: 'Departamento', plural: 'Departamentos', cor: '#D8C8D6', forma: 'esfera', ordem: 4, raio: 5 },
   Tese: { rotulo: 'Tese', plural: 'Teses', cor: '#D2BE8C', forma: 'octaedro', ordem: 5, raio: 6 },
   Advogado: { rotulo: 'Advogado', plural: 'Advogados', cor: '#D8C8D6', forma: 'tetraedro', ordem: 6, raio: 5 },
   Processo: { rotulo: 'Processo', plural: 'Processos', cor: '#D2BE8C', forma: 'esfera', ordem: 7, raio: 3 },
@@ -42,4 +42,22 @@ export function linhasTooltip(no: NoGrafo, vizinhos: number): [string, string][]
     case 'Advogado': return [['OAB', p.oab ?? '—'], ['Conexões', fmtInt(vizinhos)]]
     default: return [['Conexões', fmtInt(vizinhos)]]
   }
+}
+
+/** categorias de aresta (legenda "Ligações"); as ocultas por padrão são redundantes ou densas demais */
+export interface CatAresta { rotulo: string; rgb: string; base: number }
+export const CATS: Record<string, CatAresta> = {
+  SOBRE_TESE: { rotulo: 'Processo → tese', rgb: '210,190,140', base: 0.12 },
+  ENVOLVE: { rotulo: 'Alerta → envolvidos', rgb: '224,122,106', base: 0.3 },
+  ESTRUTURA: { rotulo: 'Carteira · empresa · grupo', rgb: '200,160,190', base: 0.55 },
+  REPRESENTA: { rotulo: 'Advogado → processo', rgb: '216,200,214', base: 0.07 },
+  PARTE_EM: { rotulo: 'Empresa → processo', rgb: '244,241,243', base: 0.06 },
+  DEPTO: { rotulo: 'Processo → departamento', rgb: '216,200,214', base: 0.05 },
+  NA_CARTEIRA: { rotulo: 'Processo → carteira', rgb: '154,103,137', base: 0.06 },
+}
+export const CATS_OCULTAS_PADRAO = ['PARTE_EM', 'DEPTO', 'NA_CARTEIRA']
+export function catAresta(tipo: string, tipoOrigem?: string): string {
+  if (tipo === 'DO_DEPARTAMENTO') return tipoOrigem === 'Processo' ? 'DEPTO' : 'ESTRUTURA'
+  if (tipo === 'DO_GRUPO' || tipo === 'ALVO' || tipo === 'ORIGINOU_DE') return 'ESTRUTURA'
+  return CATS[tipo] ? tipo : 'ESTRUTURA'
 }
