@@ -1,0 +1,908 @@
+{
+ "tarifa-cadastro": {
+  "tese": "Tarifa de cadastro",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 11031,
+   "procedente": 10,
+   "parcial": 35,
+   "improcedente": 54,
+   "meses": null,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     10,
+     11
+    ],
+    "parcial": [
+     34,
+     36
+    ],
+    "improcedente": [
+     53,
+     55
+    ]
+   },
+   "sentencas_total": 17067,
+   "acordos": 846,
+   "sem_merito": 3958,
+   "duracao": null,
+   "assunto_tpu": {
+    "codigo": 11807,
+    "nome": "Tarifas",
+    "caminho": "DIREITO DO CONSUMIDOR > Contratos de Consumo > Bancários > Tarifas",
+    "casos_tpu": 31213,
+    "termo": "Tarifas"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Mon, 30 Nov 2026 20:38:02 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": null,
+   "consultado_em": "2026-12-05T17:55:40+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STJ-Súmula-566",
+    "titulo": "Súmula nº 566 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Súmula",
+    "numero": "566",
+    "trecho": "Nos contratos bancários posteriores ao início da vigência da Resolução-CMN n. 3518/2007, em 30/4/2008, pode ser cobrada a tarifa de cadastro no início do relacionamento entre o consumidor e a instituição financeira.",
+    "link": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=566.num.&O=JT",
+    "situacao": "",
+    "data": "2016-02-24",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-620",
+    "titulo": "Tema repetitivo nº 620 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "620",
+    "trecho": "Permanece válida a tarifa de cadastro expressamente tipificada em ato normativo padronizador da autoridade monetária, a qual somente pode ser cobrada do início do relacionamento entre o consumidor e a instituição financeira.",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=620&cod_tema_final=620",
+    "situacao": "Trânsito em Julgado",
+    "data": "2013-08-28",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STF-Tema_de_repercussão_geral-614",
+    "titulo": "Tema de repercussão geral nº 614 do STF",
+    "tribunal": "STF",
+    "tipo": "Tema de repercussão geral",
+    "numero": "614",
+    "trecho": "Cobrança de tarifas e taxas acessórias, vinculadas a contratos bancários (como, por exemplo, “de abertura de crédito”, “de retorno”, “de emissão de boleto” e “de cadastro”).",
+    "link": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4209367",
+    "situacao": "Não há repercussão geral (questão infraconstitucional). Leading case: transitado em julgado",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [
+   {
+    "urn": "urn:lex:br:federal:lei.complementar:2006-12-14;123",
+    "norma": "Lei Complementar nº 123 de 14/12/2006",
+    "artigo": "18-A",
+    "rotulo": "Art. 18-A (parte 4)",
+    "trecho": ". Assegurar-se-á o registro nos cadastros oficiais ao guia de turismo inscrito como MEI. (Parágrafo acrescido pela Lei Complementar nº 147, de 7/8/2014) § 22. Fica vedado às concessionárias de serviço público o aumento das tarifas pagas pelo MEI por conta da modificação da sua condição de pessoa física para pessoa jurídica. (Parágrafo acrescido",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2006-12-14;123",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:decreto:1948-04-24;24868",
+    "norma": "Decreto nº 24.868 de 24/04/1948",
+    "artigo": "24",
+    "rotulo": "Art. 24",
+    "trecho": "Art . 24. O Departamento Comercial tem a seu cargo o estudo, interpretação e divulgação das tarifas, cadastro comercial e estatística assim como o fomento da produção e dos trasportes.",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto:1948-04-24;24868",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:2024-06-13;14898",
+    "norma": "Lei nº 14.898 de 13/06/2024",
+    "artigo": "5",
+    "rotulo": "Art. 5",
+    "trecho": "classificação das unidades usuárias na Tarifa Social de Água e Esgoto que não forem identificadas automaticamente, os usuários deverão dirigir-se aos centros de atendimento do prestador de serviços para cadastramento , com o documento oficial de identificação do responsável familiar e um dos seguintes documentos: I – comprovante de cadastramento no CadÚnico; II – cartão de beneficiário do BPC; ou ",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2024-06-13;14898",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   }
+  ],
+  "consulta": "tarifa de cadastro",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:54:16+00:00"
+ },
+ "negativacao": {
+  "tese": "Negativação indevida",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 92462,
+   "procedente": 26,
+   "parcial": 37,
+   "improcedente": 37,
+   "meses": 10,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     26,
+     27
+    ],
+    "parcial": [
+     36,
+     37
+    ],
+    "improcedente": [
+     37,
+     37
+    ]
+   },
+   "sentencas_total": 144798,
+   "acordos": 13575,
+   "sem_merito": 25265,
+   "duracao": {
+    "n": 117106,
+    "censored": 65533,
+    "months": {
+     "median": 10,
+     "p25": 4
+    },
+    "method": "kaplan-meier"
+   },
+   "assunto_tpu": {
+    "codigo": 6226,
+    "nome": "Inclusão Indevida em Cadastro de Inadimplentes",
+    "caminho": "DIREITO DO CONSUMIDOR > Responsabilidade do Fornecedor > Indenização por Dano Moral > Inclusão Indevida em Cadastro de Inadimplentes",
+    "casos_tpu": 264666,
+    "termo": "Inclusão Indevida em Cadastro de Inadimplentes"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction",
+    "stale_copy"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Thu, 22 Oct 2026 01:48:10 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": "basaltu#tjsp_duration_analyze",
+   "consultado_em": "2026-12-05T17:49:43+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STF-Tema_de_repercussão_geral-232",
+    "titulo": "Tema de repercussão geral nº 232 do STF",
+    "tribunal": "STF",
+    "tipo": "Tema de repercussão geral",
+    "numero": "232",
+    "trecho": "Indenização por danos morais decorrentes de inscrição indevida em cadastro de inadimplentes.",
+    "link": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2694944",
+    "situacao": "Não há repercussão geral (questão infraconstitucional). Leading case: transitado em julgado",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-922",
+    "titulo": "Tema repetitivo nº 922 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "922",
+    "trecho": "A inscrição indevida comandada pelo credor em cadastro de inadimplentes, quando preexistente legítima anotação, não enseja indenização por dano moral, ressalvado o direito ao cancelamento. Inteligência da Súmula 385/STJ.",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=922&cod_tema_final=922",
+    "situacao": "Trânsito em Julgado",
+    "data": "2016-04-27",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-34",
+    "titulo": "Tema repetitivo nº 34 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "34",
+    "trecho": "A abstenção da inscrição/manutenção em cadastro de inadimplentes, requerida em antecipação de tutela e/ou medida cautelar, somente será deferida se, cumulativamente: i) a ação for fundada em questionamento integral ou parcial do débito; ii) houver demonstração de que a cobrança […]",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=34&cod_tema_final=34",
+    "situacao": "Trânsito em Julgado",
+    "data": "2008-10-22",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [
+   {
+    "urn": "urn:lex:br:federal:lei:2015-03-16;13105",
+    "norma": "Lei nº 13.105 de 16/03/2015",
+    "artigo": "782",
+    "rotulo": "Art. 782",
+    "trecho": "de força policial, o juiz a requisitará. § 3º A requerimento da parte, o juiz pode determinar a inclusão do nome do executado em cadastros de inadimplentes . § 4º A inscrição será cancelada imediatamente se for efetuado o pagamento, se for garantida a execução ou se a execução for extinta por qualquer outro motivo. § 5º",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+    "correspondencia": "parcial",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:2023-10-03;14690",
+    "norma": "Lei nº 14.690 de 03/10/2023",
+    "artigo": "2",
+    "rotulo": "Art. 2",
+    "trecho": "Art. 2º Poderão participar do Desenrola Brasil: I – na condição de devedores: pessoas físicas inscritas em cadastros de inadimplentes ; II – na condição de credores: pessoas jurídicas de direito privado responsáveis pela inscrição de devedores em cadastros de inadimplentes , tais como instituições financeiras, prestadores de serviços públicos e de utilidade pública, empresas varejistas e prestador",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2023-10-03;14690",
+    "correspondencia": "parcial",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:2023-10-03;14690",
+    "norma": "Lei nº 14.690 de 03/10/2023",
+    "artigo": "15",
+    "rotulo": "Art. 15",
+    "trecho": "Art. 15. A entidade operadora de que trata o art. 12 será responsável pelo processo competitivo referido no inciso II do caput do art. 4º, no caput do art. 8º e no inciso V do caput do art. 11 desta Lei e deverá observar as seguintes regras: I – realização de leilão sob a forma eletrônica, com adoção do critério de maior desconto; II – em conformidade com o princípio da isonomia, formação de lotes",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2023-10-03;14690",
+    "correspondencia": "parcial",
+    "fonte": "basaltu#buscar_legislacao"
+   }
+  ],
+  "consulta": "inscrição indevida cadastro inadimplentes",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:49:41+00:00"
+ },
+ "atraso-entrega": {
+  "tese": "Atraso na entrega",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 1271,
+   "procedente": 32,
+   "parcial": 51,
+   "improcedente": 17,
+   "meses": 11,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     29,
+     34
+    ],
+    "parcial": [
+     48,
+     54
+    ],
+    "improcedente": [
+     15,
+     19
+    ]
+   },
+   "sentencas_total": 1768,
+   "acordos": 267,
+   "sem_merito": 205,
+   "duracao": {
+    "n": 2550,
+    "censored": 926,
+    "months": {
+     "median": 11,
+     "p25": 5,
+     "p75": 38
+    },
+    "method": "kaplan-meier"
+   },
+   "assunto_tpu": {
+    "codigo": 14920,
+    "nome": "Atraso na Entrega do Imóvel",
+    "caminho": "DIREITO CIVIL > Responsabilidade Civil > Indenização por Dano Moral > Atraso na Entrega do Imóvel",
+    "casos_tpu": 6914,
+    "termo": "Atraso na entrega"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction",
+    "stale_copy"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Mon, 30 Nov 2026 20:38:02 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": "basaltu#tjsp_duration_analyze",
+   "consultado_em": "2026-12-05T17:50:09+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STF-Tema_de_repercussão_geral-872",
+    "titulo": "Tema de repercussão geral nº 872 do STF",
+    "tribunal": "STF",
+    "tipo": "Tema de repercussão geral",
+    "numero": "872",
+    "trecho": "Constitucionalidade da exigência de multa por ausência ou atraso na entrega de Declaração de Débitos e Créditos Tributários Federais – DCTF, prevista no art. 7º, II, da Lei 10426/2002, apurada mediante percentual a incidir, mês a mês, sobre os valores dos tributos a serem informados.",
+    "link": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=3797543",
+    "situacao": "Há repercussão geral. Leading case: transitado em julgado",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-1099",
+    "titulo": "Tema repetitivo nº 1099 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "1099",
+    "trecho": "Prescrição decenal (art. 205, CC/2002) da pretensão de restituição dos valores pagos a título de comissão de corretagem, quando o pedido de repetição dirigido contra a incorporadora/construtora tiver por fundamento a resolução do contrato em virtude de atraso na entrega do imóvel, contando-se o prazo desde a data em que o adquirente tiver ciência da recusa da restituição integral das parcelas paga",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1099&cod_tema_final=1099",
+    "situacao": "Acórdão Publicado",
+    "data": "2025-08-13",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-996",
+    "titulo": "Tema repetitivo nº 996 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "996",
+    "trecho": "As teses firmadas, para os fins do artigo 1036 do CPC/2015, em contrato de promessa de compra e venda de imóvel na planta, no âmbito do Programa Minha Casa, Minha Vida, para os beneficiários das faixas de renda 1, 5, 2 e 3, foram as seguintes:1.1. Na aquisição de unidades autônomas em […]",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=996&cod_tema_final=996",
+    "situacao": "Trânsito em Julgado",
+    "data": "2019-09-11",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [
+   {
+    "urn": "urn:lex:br:federal:lei:2015-03-16;13105",
+    "norma": "Lei nº 13.105 de 16/03/2015",
+    "artigo": "806",
+    "rotulo": "Art. 806",
+    "trecho": "Art. 806. O devedor de obrigação de entrega de coisa certa, constante de título executivo extrajudicial, será citado para, em 15 (quinze) dias, satisfazer a obrigação. § 1º Ao despachar a inicial, o juiz poderá fixar multa por dia de atraso no cumprimento da obrigação, ficando o respectivo valor sujeito a alteração, caso se",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:2022-07-08;14397",
+    "norma": "Lei nº 14.397 de 08/07/2022",
+    "artigo": null,
+    "rotulo": "Preâmbulo e ementa",
+    "trecho": "LEI Nº 14397, DE 8 DE JULHO DE 2022 Anistia infrações e anula multas por atraso na entrega da Guia de Recolhimento do Fundo de Garantia do Tempo de Serviço e Informações à Previdência Social (GFIP). O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu promulgo, nos termos do parágrafo 5º do art. 66 da Constituição Federal, a seguinte Lei:",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2022-07-08;14397",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei.complementar:1996-09-13;87",
+    "norma": "Lei Complementar nº 87 de 13/09/1996",
+    "artigo": "36",
+    "rotulo": "Art. 36",
+    "trecho": "individuais de participação definidos no item 1.5 deste Anexo, corresponderá ao montante remanescente após a dedução dos valores de entrega mencionados no art. 3 o desta Lei Complementar; 1.3.1.1. nesses meses, a parcela pertencente aos Estados parcela do ICMS a serem aplicados no correspondente exercício, observado o seguinte: 2.3.1. o atraso na comunicação dos coeficientes acarretará a suspensão",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:1996-09-13;87",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   }
+  ],
+  "consulta": "atraso entrega",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:49:45+00:00"
+ },
+ "vicio-produto": {
+  "tese": "Vício do produto",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 4963,
+   "procedente": 32,
+   "parcial": 40,
+   "improcedente": 28,
+   "meses": 36,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     31,
+     33
+    ],
+    "parcial": [
+     38,
+     41
+    ],
+    "improcedente": [
+     27,
+     30
+    ]
+   },
+   "sentencas_total": 7004,
+   "acordos": 831,
+   "sem_merito": 880,
+   "duracao": {
+    "n": 5882,
+    "censored": 5795,
+    "months": {
+     "median": 36,
+     "p25": 15
+    },
+    "method": "kaplan-meier"
+   },
+   "assunto_tpu": {
+    "codigo": 10588,
+    "nome": "Vícios de Construção",
+    "caminho": "DIREITO CIVIL > Obrigações > Espécies de Contratos > Sistema Financeiro da Habitação > Vícios de Construção",
+    "casos_tpu": 38045,
+    "termo": "Vício"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction",
+    "stale_copy"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Mon, 30 Nov 2026 20:38:02 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": "basaltu#tjsp_duration_analyze",
+   "consultado_em": "2026-12-05T17:50:35+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STJ-Súmula-477",
+    "titulo": "Súmula nº 477 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Súmula",
+    "numero": "477",
+    "trecho": "A decadência do art. 26 do CDC não é aplicável à prestação de contas para obter esclarecimentos sobre cobrança de taxas, tarifas e encargos bancários.",
+    "link": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=477.num.&O=JT",
+    "situacao": "",
+    "data": "2012-06-13",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Súmula-433",
+    "titulo": "Súmula nº 433 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Súmula",
+    "numero": "433",
+    "trecho": "O produto semi-elaborado, para fins de incidência de ICMS, é aquele que preenche cumulativamente os três requisitos do art. 1º da Lei Complementar n. 65/1991.",
+    "link": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=433.num.&O=JT",
+    "situacao": "",
+    "data": "2010-03-24",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STF-ADI-2421",
+    "titulo": "ADI nº 2421 do STF",
+    "tribunal": "STF",
+    "tipo": "ADI",
+    "numero": "2421",
+    "trecho": "## Registro original do CNJ ```json { \"cautelar\": \"NAO\", \"decisao\": \"MERITO\", \"historico\": [ { \"dataAdmissao\": \"2025-11-24\", \"dataCriacao\": \"2026-06-02T00:00:00000-03:00\", \"dataJulgamento\": \"2026-04-29\", \"dataPublicacao\": \"2026-04-30\", \"situacao\": \"Admitido\" }, { \"dataAdmissao\": \"2025-11-24\", […]",
+    "link": "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docTP=TP&docID=752030323",
+    "situacao": "",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [
+   {
+    "urn": "urn:lex:br:federal:lei:1990-09-11;8078",
+    "norma": "Lei nº 8.078 de 11/09/1990",
+    "artigo": "18",
+    "rotulo": "Art. 18",
+    "trecho": "sempre que, em razão da extensão do vício , a substituição das partes viciadas puder comprometer a qualidade ou características do produto , diminuir-lhe o valor ou se tratar de produto essencial. § 4º Tendo o consumidor optado pela alternativa do inciso I do § 1º deste artigo, e não sendo possível a substituição do bem, poderá haver substituição por outro",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-09-11;8078",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:1990-09-11;8078",
+    "norma": "Lei nº 8.078 de 11/09/1990",
+    "artigo": "19",
+    "rotulo": "Art. 19",
+    "trecho": "mensagem publicitária, podendo o consumidor exigir, alternativamente e à sua escolha: I - o abatimento proporcional do preço; II - complementação do peso ou medida; III - a substituição do produto por outro da mesma espécie, marca ou modelo, sem os aludidos vícios ; IV - a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-09-11;8078",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:1990-09-11;8078",
+    "norma": "Lei nº 8.078 de 11/09/1990",
+    "artigo": "23",
+    "rotulo": "Art. 23",
+    "trecho": "Art. 23. A ignorância do fornecedor sobre os vícios de qualidade por inadequação dos produtos e serviços não o exime de responsabilidade.",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-09-11;8078",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   }
+  ],
+  "consulta": "vício do produto",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:50:11+00:00"
+ },
+ "cobranca-cancelamento": {
+  "tese": "Cobrança após cancelamento",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 21,
+   "procedente": 29,
+   "parcial": 43,
+   "improcedente": 29,
+   "meses": null,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     14,
+     50
+    ],
+    "parcial": [
+     24,
+     63
+    ],
+    "improcedente": [
+     14,
+     50
+    ]
+   },
+   "sentencas_total": 41,
+   "acordos": 13,
+   "sem_merito": 4,
+   "duracao": null,
+   "assunto_tpu": {
+    "codigo": 10598,
+    "nome": "Cobrança indevida de ligações",
+    "caminho": "DIREITO DO CONSUMIDOR > Contratos de Consumo > Telefonia > Cobrança indevida de ligações",
+    "casos_tpu": 1222,
+    "termo": "Cobrança indevida"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction",
+    "small_n"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Mon, 30 Nov 2026 20:38:02 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": null,
+   "consultado_em": "2026-12-05T17:57:03+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STJ-Tema_repetitivo-34",
+    "titulo": "Tema repetitivo nº 34 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "34",
+    "trecho": "A abstenção da inscrição/manutenção em cadastro de inadimplentes, requerida em antecipação de tutela e/ou medida cautelar, somente será deferida se, cumulativamente: i) a ação for fundada em questionamento integral ou parcial do débito; ii) houver demonstração de que a cobrança […]",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=34&cod_tema_final=34",
+    "situacao": "Trânsito em Julgado",
+    "data": "2008-10-22",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-32",
+    "titulo": "Tema repetitivo nº 32 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "32",
+    "trecho": "A abstenção da inscrição/manutenção em cadastro de inadimplentes, requerida em antecipação de tutela e/ou medida cautelar, somente será deferida se, cumulativamente:i) a ação for fundada em questionamento integral ou parcial do débito;ii) houver demonstração de que a cobrança […]",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=32&cod_tema_final=32",
+    "situacao": "Trânsito em Julgado",
+    "data": "2008-10-22",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Tema_repetitivo-33",
+    "titulo": "Tema repetitivo nº 33 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Tema repetitivo",
+    "numero": "33",
+    "trecho": "A abstenção da inscrição/manutenção em cadastro de inadimplentes, requerida em antecipação de tutela e/ou medida cautelar, somente será deferida se, cumulativamente:i) a ação for fundada em questionamento integral ou parcial do débito;ii) houver demonstração de que a cobrança […]",
+    "link": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=33&cod_tema_final=33",
+    "situacao": "Trânsito em Julgado",
+    "data": "2008-10-22",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [
+   {
+    "urn": "urn:lex:br:federal:lei:2006-08-23;11343",
+    "norma": "Lei nº 11.343 de 23/08/2006",
+    "artigo": "63-C",
+    "rotulo": "Art. 63-C",
+    "trecho": "Art. 63-C. Compete à Senad, do Ministério da Justiça e Segurança Pública, proceder à destinação dos bens apreendidos e não leiloados em caráter cautelar, cujo perdimento seja decretado em favor da União, por meio das seguintes modalidades: I - alienação, mediante: a) licitação; b) doação com encargo a entidades ou órgãos públicos, bem como a comunidades terapêuticas acolhedoras que contribuam para",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2006-08-23;11343",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:1966-10-25;5172",
+    "norma": "Lei nº 5.172 de 25/10/1966",
+    "artigo": "165",
+    "rotulo": "Art. 165",
+    "trecho": "do tributo, seja qual for a modalidade do seu pagamento, ressalvado o disposto no § 4º do art. 162, nos seguintes casos: I - cobrança ou pagamento espontâneo de tributo indevido ou maior que o devido em face da legislação tributária aplicável, ou da natureza ou circunstâncias materiais do fato gerador efetivamente ocorrido; II",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1966-10-25;5172",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei:1990-09-11;8078",
+    "norma": "Lei nº 8.078 de 11/09/1990",
+    "artigo": "42",
+    "rotulo": "Art. 42",
+    "trecho": "Art. 42. Na cobrança de débitos, o consumidor inadimplente não será exposto a ridículo, nem será submetido a qualquer tipo de constrangimento ou ameaça. Parágrafo único. O consumidor cobrado em quantia indevida tem direito à repetição do indébito, por valor igual ao dobro do que pagou em excesso, acrescido de correção monetária e juros legais, salvo hipótese de engano justificável.",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-09-11;8078",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   }
+  ],
+  "consulta": "cobrança indevida",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:55:40+00:00"
+ },
+ "iss-software": {
+  "tese": "ISS sobre licença de software",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 160,
+   "procedente": 59,
+   "parcial": 11,
+   "improcedente": 31,
+   "meses": null,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     51,
+     66
+    ],
+    "parcial": [
+     7,
+     16
+    ],
+    "improcedente": [
+     24,
+     38
+    ]
+   },
+   "sentencas_total": 247,
+   "acordos": 1,
+   "sem_merito": 69,
+   "duracao": {
+    "n": 15815,
+    "censored": 349172,
+    "months": null,
+    "method": "kaplan-meier"
+   },
+   "assunto_tpu": {
+    "codigo": 5951,
+    "nome": "ISS/ Imposto sobre Serviços",
+    "caminho": "DIREITO TRIBUTÁRIO > Impostos > ISS/ Imposto sobre Serviços",
+    "casos_tpu": 506838,
+    "termo": "ISS"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction",
+    "stale_copy"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Mon, 30 Nov 2026 20:38:02 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": null,
+   "consultado_em": "2026-12-05T17:57:03+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STF-Tema_de_repercussão_geral-590",
+    "titulo": "Tema de repercussão geral nº 590 do STF",
+    "tribunal": "STF",
+    "tipo": "Tema de repercussão geral",
+    "numero": "590",
+    "trecho": "Incidência de ISS sobre contratos de licenciamento ou de cessão de programas de computador (software) desenvolvidos para clientes de forma personalizada.",
+    "link": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4245695",
+    "situacao": "Há repercussão geral. Leading case: transitado em julgado",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STF-ADI-5659",
+    "titulo": "ADI nº 5659 do STF",
+    "tribunal": "STF",
+    "tipo": "ADI",
+    "numero": "5659",
+    "trecho": "## Registro original do CNJ ```json { \"cautelar\": \"NAO\", \"decisao\": \"MERITO\", \"historico\": [ { \"dataAdmissao\": \"2025-11-24\", \"dataCriacao\": \"2026-06-02T00:00:00000-03:00\", \"dataJulgamento\": \"2026-04-29\", \"dataPublicacao\": \"2026-04-30\", \"situacao\": \"Admitido\" }, { \"dataAdmissao\": \"2025-11-24\", […]",
+    "link": "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docTP=TP&docID=755910810",
+    "situacao": "",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STF-ADI-1945",
+    "titulo": "ADI nº 1945 do STF",
+    "tribunal": "STF",
+    "tipo": "ADI",
+    "numero": "1945",
+    "trecho": "## Registro original do CNJ ```json { \"cautelar\": \"NAO\", \"decisao\": \"MERITO\", \"historico\": [ { \"dataAdmissao\": \"2025-11-24\", \"dataCriacao\": \"2026-06-02T00:00:00000-03:00\", \"dataJulgamento\": \"2026-04-29\", \"dataPublicacao\": \"2026-04-30\", \"situacao\": \"Admitido\" }, { \"dataAdmissao\": \"2025-11-24\", […]",
+    "link": "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docTP=TP&docID=755910765",
+    "situacao": "",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [],
+  "consulta": "ISS software",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:57:03+00:00"
+ },
+ "credito-icms-uso": {
+  "tese": "Crédito de ICMS em bens de uso",
+  "tribunal": "TJSP",
+  "jurimetria_real": {
+   "casos": 2339,
+   "procedente": 18,
+   "parcial": 5,
+   "improcedente": 77,
+   "meses": null,
+   "condenacao": "n/d",
+   "camaras": "n/d",
+   "ic95": {
+    "procedente": [
+     17,
+     20
+    ],
+    "parcial": [
+     4,
+     6
+    ],
+    "improcedente": [
+     75,
+     79
+    ]
+   },
+   "sentencas_total": 2823,
+   "acordos": 2,
+   "sem_merito": 403,
+   "duracao": {
+    "n": 1330,
+    "censored": 59125,
+    "months": null,
+    "method": "kaplan-meier"
+   },
+   "assunto_tpu": {
+    "codigo": 5946,
+    "nome": "ICMS/ Imposto sobre Circulação de Mercadorias",
+    "caminho": "DIREITO TRIBUTÁRIO > Impostos > ICMS/ Imposto sobre Circulação de Mercadorias",
+    "casos_tpu": 167382,
+    "termo": "ICMS"
+   },
+   "periodo": {
+    "from": "2021-01",
+    "to": "2024-12"
+   },
+   "unidade": "sentence counted by the CNJ in the year of judgment; a case with two subjects counts once in each subject",
+   "avisos": [
+    "annual_granularity",
+    "counted_per_subject",
+    "historical_rate_not_prediction",
+    "stale_copy"
+   ],
+   "fontes_basaltu": [
+    "CNJ/Statistics Panel",
+    "data from Mon, 30 Nov 2026 20:38:02 GMT"
+   ],
+   "fonte": "basaltu#tjsp_sentence_analyze",
+   "fonte_meses": null,
+   "consultado_em": "2026-12-05T17:57:03+00:00"
+  },
+  "precedentes": [
+   {
+    "id": "STF-Tema_de_repercussão_geral-633",
+    "titulo": "Tema de repercussão geral nº 633 do STF",
+    "tribunal": "STF",
+    "tipo": "Tema de repercussão geral",
+    "numero": "633",
+    "trecho": "Direito ao creditamento, após a Emenda Constitucional 42/2003, do ICMS decorrente da aquisição de bens de uso e de consumo empregados na elaboração de produtos destinados à exportação, independentemente de regulamentação infraconstitucional.",
+    "link": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4282858",
+    "situacao": "Há repercussão geral. Leading case: transitado em julgado",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STF-Tema_de_repercussão_geral-346",
+    "titulo": "Tema de repercussão geral nº 346 do STF",
+    "tribunal": "STF",
+    "tipo": "Tema de repercussão geral",
+    "numero": "346",
+    "trecho": "Reserva de norma constitucional para dispor sobre direito à compensação de créditos do ICMS.",
+    "link": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2693515",
+    "situacao": "Há repercussão geral. Leading case: transitado em julgado",
+    "data": "",
+    "fonte": "basaltu#buscar_precedentes"
+   },
+   {
+    "id": "STJ-Súmula-432",
+    "titulo": "Súmula nº 432 do STJ",
+    "tribunal": "STJ",
+    "tipo": "Súmula",
+    "numero": "432",
+    "trecho": "As empresas de construção civil não estão obrigadas a pagar ICMS sobre mercadorias adquiridas como insumos em operações interestaduais.",
+    "link": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=432.num.&O=JT",
+    "situacao": "",
+    "data": "2010-03-24",
+    "fonte": "basaltu#buscar_precedentes"
+   }
+  ],
+  "normas": [
+   {
+    "urn": "urn:lex:br:federal:lei.complementar:2019-12-27;171",
+    "norma": "Lei Complementar nº 171 de 27/12/2019",
+    "artigo": "1",
+    "rotulo": "Art. 1",
+    "trecho": "Art. 1º O art. 33 da Lei Complementar nº 87, de 13 de setembro de 1996 (Lei Kandir), passa a vigorar com a seguinte redação: “ Art. 33..................................................... I – somente darão direito de crédito as mercadorias destinadas ao uso ou consumo do estabelecimento nele entradas a partir de 1º de janeiro de 2033; II –........................................................ ..",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2019-12-27;171",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei.complementar:2006-12-12;122",
+    "norma": "Lei Complementar nº 122 de 12/12/2006",
+    "artigo": "1",
+    "rotulo": "Art. 1",
+    "trecho": "Art. 1o O art. 33 da Lei Complementar no 87, de 13 de setembro de 1996, passa a vigorar com a seguinte redação: “Art. 33........................................................................ I - somente darão direito de crédito as mercadorias destinadas ao uso ou consumo do estabelecimento nele entradas a partir de 1o de janeiro de 2011; II - .....................................................",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2006-12-12;122",
+    "correspondencia": "total",
+    "fonte": "basaltu#buscar_legislacao"
+   },
+   {
+    "urn": "urn:lex:br:federal:lei.complementar:1996-09-13;87",
+    "norma": "Lei Complementar nº 87 de 13/09/1996",
+    "artigo": "33",
+    "rotulo": "Art. 33",
+    "trecho": "33. Na aplicação do art. 20 observar-se-á o seguinte: I - somente darão direito de crédito as mercadorias destinadas ao uso ou consumo do estabelecimento nele entradas a partir de 1º de janeiro de 2033; (Inciso com redação dada pela Lei Complementar nº 171, de 27/12/2019) II - somente dará direito a crédito a entrada de energia elétrica no",
+    "link": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:1996-09-13;87",
+    "correspondencia": "parcial",
+    "fonte": "basaltu#buscar_legislacao"
+   }
+  ],
+  "consulta": "crédito ICMS uso e consumo",
+  "erros": [],
+  "consultado_em": "2026-12-05T17:57:03+00:00"
+ }
+}
