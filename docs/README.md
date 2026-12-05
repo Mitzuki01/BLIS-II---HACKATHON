@@ -1,35 +1,15 @@
-# BLIS-II---HACKATHON
+# docs/
 
-**Baliza Transição** — quando uma empresa troca de escritório, quem recebe a carteira não herda uma planilha e uma pilha de PDFs: recebe a carteira dentro de um **cérebro estruturado**, que se liga à IA que o escritório já usa.
+Para a banca:
 
-## O que o MVP faz
+| Documento | Conteúdo |
+|---|---|
+| [evidencia.md](evidencia.md) | Dois testes com entrada, esperado, observado e fonte (gerado por script) |
+| [eval.md](eval.md) | Eval da extração em 20 PDFs: só regras × regras + IA × só IA |
+| [ontologia.md](ontologia.md) | O grafo e a revisão jurídica dele |
+| [fundamentacao.md](fundamentacao.md) | Números do pitch, com fonte ou premissa declarada |
+| [conversa-mcp.md](conversa-mcp.md) | Conversa real de um modelo com o MCP do Baliza |
+| [demo-mcp.md](demo-mcp.md) | Como conectar o MCP e roteiro de perguntas |
+| [pitch.md](pitch.md) | Roteiro do pitch |
 
-- **Carteira conferida**: conciliação entre a planilha do escritório anterior, os autos e os metadados do tribunal — com **regra declarada** (casado / provável / sem par / conflito) e o motivo de cada resultado.
-- **Fichas com fonte por campo**: cada valor factual aponta a origem (`doc-id#pN`, `planilha#Lnn`, `tribunal#mov-id`). Campo sem fonte fica nulo e vira **lacuna**.
-- **Urgências**: prazo em curso, audiência em ≤15 dias, procuração faltando — com fonte.
-- **Teses**: processos agrupados pela questão, taxa de desfecho na carteira (sempre com n), jurimetria e jurisprudência **marcadas como simuladas**.
-- **Risco do Baliza (v0)**: estimativa heurística de perda para o cliente, em múltiplos de 5, **sem ancoragem** (não vê o prognóstico do anterior); `não estimável` quando falta suporte. A avaliação do anterior é **preservada como veio**, exibida lado a lado, sem conversão.
-- **Plano de 90 dias**: ordenado por prazo → risco → valor.
-- **Testes T2 e T3**: entrada de sentença no P-17 muda só o que ela afeta (com histórico); decisão quase-homônima ao P-08 vira "vínculo duvidoso, revisar".
-- **Cérebro & IA**: formato Markdown + índice JSON, servido por MCP somente leitura (7 ferramentas).
-
-## Regras inegociáveis (docs 00–08)
-
-Fonte em tudo · lacuna em vez de chute · avaliação do anterior preservada · jurisprudência nunca inventada · só dados fictícios · texto dos autos é dado, não instrução · credenciais fora do código.
-
-## Como rodar
-
-```bash
-python3 -m http.server 8000
-# abra http://localhost:8000
-```
-
-Sem dependências — `index.html` único. Dados persistidos em `localStorage`; botão "↺ restaurar dados da demo" na página Demo reseta.
-
-## Marca
-
-Aubergine `#3B1F3D` / fundo `#1C0E1B` · porcelana `#F4F1F3` · champanhe `#D2BE8C`. Instrument Serif, DM Sans, DM Mono.
-
-## Spec
-
-Documentos `00`–`08` nesta pasta são a especificação (PRD, ontologia do cérebro, arquitetura, dados fictícios, pipeline e risco, integração MCP, plano do dia, prompts).
+Material de trabalho: `00`–`08` são a especificação escrita no início do hackathon (o protótipo "Baliza Transição"); o código atual diverge dela em vários pontos, e o que vale é o README da raiz e os documentos acima. `baliza-09-concorrentes.md` é a análise de concorrentes; `BALIZA-BRAND.md`, a marca; `ux/`, a spec de UX e o protótipo.

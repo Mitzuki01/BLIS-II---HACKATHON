@@ -2,7 +2,8 @@
 
 Revisão de `baliza/graph/schema.cypher`, `baliza/graph/carga.py`, `baliza/graph/chaves.py` e `baliza/graph/queries.py`
 pelo olhar do direito processual brasileiro. As seções 1 a 4 registram a revisão original (o que está bom, o que está
-frágil, o que recomendamos mudar); a seção 5 lista as correções já aplicadas na auditoria da camada Neo4j.
+frágil, o que recomendamos mudar); a seção 5 lista as correções já aplicadas. Onde a seção 2 aponta um problema já
+corrigido, há a remissão ao item da seção 5. O diagrama abaixo já mostra o estado corrigido.
 
 ## 1. A ontologia como está
 
@@ -52,7 +53,7 @@ O número único (Res. CNJ 65/2008, `NNNNNNN-DD.AAAA.J.TR.OOOO`, DV mod 97) é a
 entre instâncias do mesmo processo e já carrega segmento (J), tribunal (TR) e unidade de origem (OOOO). Guardar 20
 dígitos sem máscara (`chaves.cnj20`) evita duplicata por formatação.
 
-Furos:
+Furos (ambos corrigidos: seção 5, itens 1 e 2):
 - **Processo sem CNJ válido vira `TMP-<n>`** e `cnj20("TMP-1")` devolve `"TMP-1"`. Duas carteiras com `TMP-1` caem no
   **mesmo nó** pelo `MERGE (p:Processo {cnj: ...})`. A chave provisória precisa incluir a carteira (`TMP:<carteira>:<n>`).
 - **Mesmo CNJ em duas carteiras** (o caso do rastreio comprador × vendedor) também é o mesmo nó, o que é desejável,
@@ -102,7 +103,7 @@ de litigância abusiva, que exigem análise do juiz, e não em conclusão. O nó
 a versão do limiar usado (`A13_MIN_AUTORES = 8` é uma escolha nossa, não da recomendação), a data da análise e a
 evidência (quais arestas dispararam), para o alerta ser auditável e reproduzível.
 
-### LGPD: CPF em claro na chave
+### LGPD: CPF em claro na chave (corrigido: seção 5, item 3)
 
 `Pessoa.chave = "doc:" + CPF` grava o CPF em claro como chave e o índice full-text cobre `nome`. Para due diligence
 o tratamento tem base legal (LGPD, art. 7º, VI e IX; art. 11 não se aplica porque CPF não é dado sensível), mas
@@ -159,7 +160,9 @@ Observação: `Advogado` hoje mistura o time interno (`interno = true`, vindo da
 adverso (vindo dos processos) no mesmo rótulo e na mesma chave OAB. Se um advogado da equipe já atuou contra a
 empresa, os dois papéis colapsam num nó só, o que pode ser útil (conflito de interesse) mas precisa estar explícito.
 
-## 4. Ajustes recomendados (não aplicados)
+## 4. Ajustes recomendados
+
+O item 1 e o HMAC do item 5 já foram aplicados (seção 5). Os demais estão pendentes.
 
 1. **Separar fato de opinião.** `Processo` (chave CNJ) guarda só o que é do processo (classe, órgão, partes, valor da
    causa, andamentos). A visão de cada carteira vai para a aresta `(Processo)-[:NA_CARTEIRA {avaliacao_advogado,

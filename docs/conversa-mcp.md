@@ -1,8 +1,10 @@
 # Conversa real com o MCP do Baliza
 
+Registro, gerado por script, de uma conversa entre um modelo (Claude Haiku 4.5) e o servidor MCP do Baliza: as ferramentas que ele chamou, o início de cada resposta delas e a resposta final do modelo.
+
 - Modelo: `us.anthropic.claude-haiku-4-5-20251001-v1:0` (Amazon Bedrock, API Converse, temperatura 0)
 - Data: 2026-12-05T19:14:07+00:00 (UTC)
-- Tools: 21 tools buscadas ao vivo de `http://localhost:8011/mcp/` via cliente MCP (streamable HTTP), token demo-ana (OAB SP100001)
+- Ferramentas: 21, listadas ao vivo em `http://localhost:8011/mcp/` por um cliente MCP (streamable HTTP), com o token demo-ana (OAB SP100001)
 - Gerado por `scripts/mcp_demo/conversa.py`. Dados das carteiras são fictícios (ver `natureza_dos_dados`).
 
 ## 1. Quais processos de risco alto deram match comigo?
