@@ -301,6 +301,27 @@ const valorTexto = (v: unknown): string => {
   return String(v)
 }
 
+// `doc-ab12cd34#p3` → PDF de origem aberto na página citada; planilha/datajud/basalto seguem como texto.
+const FONTE_DOC = /^(doc-[\w.-]+)#p(\d+)$/
+export function FonteChip({ fonte }: { fonte?: string | null }) {
+  const m = fonte ? FONTE_DOC.exec(fonte) : null
+  if (!m) return <span className="mono" style={{ fontSize: 11, color: 'var(--vinho)' }}>{fonte ?? 'sem fonte registrada'}</span>
+  const [, doc, pag] = m
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+      <a className="pp-link mono" href={`/api/documentos/${encodeURIComponent(doc)}#page=${pag}`} target="_blank" rel="noreferrer"
+        onClick={e => e.stopPropagation()} title={`Abrir ${doc}.pdf na página ${pag}`}
+        style={{ fontSize: 11, alignSelf: 'flex-start' }}>
+        {fonte}
+      </a>
+      <a className="pp-fonte-abrir mono" href={`/api/documentos/${encodeURIComponent(doc)}#page=${pag}`} target="_blank" rel="noreferrer"
+        onClick={e => e.stopPropagation()}>
+        abrir página {pag} ↗
+      </a>
+    </span>
+  )
+}
+
 export function AbaProveniencia({ campos }: { campos: Record<string, Campo> }) {
   const [aberto, setAberto] = useState<string | null>(null)
   const linhas = Object.entries(campos ?? {})
@@ -341,7 +362,7 @@ export function AbaProveniencia({ campos }: { campos: Record<string, Campo> }) {
               {abre && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={suave('base')} style={{ overflow: 'hidden' }}>
                   <div style={{ padding: '0 14px 16px', display: 'grid', gap: 6 }}>
-                    <span className="mono" style={{ fontSize: 11, color: 'var(--vinho)' }}>{c.fonte ?? 'sem fonte registrada'}</span>
+                    <FonteChip fonte={c.fonte} />
                     {c.trecho && <em className="serif" style={{ fontSize: 17, lineHeight: 1.4, color: 'var(--tinta-2)' }}>“{c.trecho}”</em>}
                   </div>
                 </motion.div>
@@ -350,7 +371,7 @@ export function AbaProveniencia({ campos }: { campos: Record<string, Campo> }) {
           </motion.div>
         )
       })}
-      <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 14 }}>Clique numa linha para ver o trecho de origem.</div>
+      <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 14 }}>Clique numa linha para ver o trecho de origem; fontes em PDF abrem na página citada.</div>
     </div>
   )
 }

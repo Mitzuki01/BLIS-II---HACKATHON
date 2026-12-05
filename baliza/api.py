@@ -202,6 +202,48 @@ def alertas(carteira: Optional[str] = None):
     return svc.alertas_litigancia(carteira)
 
 
+# ---------------------------------------------------------------- documentos-fonte (rastreabilidade de `Campo.fonte`)
+import hashlib as _hashlib  # noqa: E402
+import re as _re  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+from fastapi.responses import FileResponse as _FileResponse  # noqa: E402
+
+from baliza import config as _config  # noqa: E402
+
+_DOC_ID = _re.compile(r"^[\w.-]+$")
+_DOCS_SEED = _config.DADOS / "seed" / "docs"
+_UPLOADS_POR_ID: dict[str, _Path] = {}  # cache doc-id → arquivo enviado
+
+
+def _doc_de_upload(doc_id: str) -> Optional[_Path]:
+    """Uploads ficam em data/uploads/<job>/<nome>.pdf; o id é "doc-" + sha256(bytes)[:8] (baliza.ingest.ocr)."""
+    alvo = _UPLOADS_POR_ID.get(doc_id)
+    if alvo and alvo.is_file():
+        return alvo
+    raiz = ingestao.UPLOADS
+    if not raiz.exists():
+        return None
+    for f in raiz.rglob("*"):
+        if f.is_file() and f.suffix.lower() == ".pdf" and f not in _UPLOADS_POR_ID.values():
+            _UPLOADS_POR_ID["doc-" + _hashlib.sha256(f.read_bytes()).hexdigest()[:8]] = f
+    return _UPLOADS_POR_ID.get(doc_id)
+
+
+@app.get("/api/documentos/{doc_id}")
+def documento(doc_id: str):
+    """PDF de origem de um campo (`doc-ab12cd34#p3` → /api/documentos/doc-ab12cd34#page=3), aberto inline."""
+    if not _DOC_ID.match(doc_id) or doc_id.startswith("."):
+        raise HTTPException(404, "documento não encontrado")
+    nome = doc_id[:-4] if doc_id.lower().endswith(".pdf") else doc_id
+    alvo = _DOCS_SEED / f"{nome}.pdf"
+    if not alvo.is_file():
+        alvo = _doc_de_upload(nome)
+    if not alvo:
+        raise HTTPException(404, "documento não encontrado")
+    return _FileResponse(alvo, media_type="application/pdf", filename=f"{nome}.pdf", content_disposition_type="inline")
+
+
 # ---------------------------------------------------------------- front (web/dist) na mesma URL, com fallback de SPA
 from pathlib import Path as _Path  # noqa: E402
 

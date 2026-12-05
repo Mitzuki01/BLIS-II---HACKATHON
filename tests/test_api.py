@@ -194,6 +194,42 @@ def test_upload_rejeita_formato(client):
     assert client.get("/api/jobs/nada").status_code == 404
 
 
+# ---------------------------------------------------------------- documentos-fonte (Campo.fonte → PDF na página)
+def test_documento_seed_abre_inline(client):
+    import hashlib
+    import re
+
+    import pymupdf
+
+    seed_json = Path(config.DADOS) / "seed" / "carteiras.json"
+    proc = json.loads(seed_json.read_text(encoding="utf-8"))[0]["processos"][0]
+    campo = next(c for c in proc["campos"].values() if re.match(r"^doc-\w+#p\d+$", c["fonte"] or ""))
+    did, pag = campo["fonte"].split("#p")
+    r = client.get(f"/api/documentos/{did}")
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "application/pdf"
+    assert r.headers["content-disposition"].startswith("inline")
+    texto = " ".join(pymupdf.open(stream=r.content, filetype="pdf")[int(pag) - 1].get_text().split())
+    assert " ".join(campo["trecho"].split()) in texto and "DADOS FICTÍCIOS" in texto
+
+    # PDF enviado por upload: id = "doc-" + sha256(bytes)[:8]
+    dados = pdf_peticao(cnj_valido("0004321", "2024", "8", "26", "0114"))
+    destino = ingestao.UPLOADS / "job-x" / "peca.pdf"
+    destino.parent.mkdir(parents=True)
+    destino.write_bytes(dados)
+    up = "doc-" + hashlib.sha256(dados).hexdigest()[:8]
+    r = client.get(f"/api/documentos/{up}")
+    assert r.status_code == 200 and r.content == dados
+
+    assert client.get("/api/documentos/doc-00000000").status_code == 404
+
+
+@pytest.mark.parametrize("caminho", ["..%2F..%2Fpyproject.toml", "..%2E", "..%2Fcarteiras.json", "%2Fetc%2Fpasswd",
+                                     "doc%20x", "..%5Cx"])
+def test_documento_rejeita_traversal(client, caminho):
+    assert client.get(f"/api/documentos/{caminho}").status_code in (404, 422)
+
+
 # ---------------------------------------------------------------- Neo4j (opcional)
 @pytest.fixture
 def neo4j_local(monkeypatch):
