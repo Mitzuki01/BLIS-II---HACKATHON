@@ -1,0 +1,36 @@
+[
+  {
+    "cnj": "2758018-21.2022.8.26.0100",
+    "tribunal": "TJSP",
+    "classe": "Procedimento Comum",
+    "assuntos": [{"codigo": 1156, "nome": "DIREITO DO CONSUMIDOR"}],
+    "orgao_julgador": "2a Vara Civel do Foro Central",
+    "data_ajuizamento": "2022-03-14",
+    "valor_causa": 15000.0,
+    "fase": "conhecimento",
+    "avaliacao_advogado": "possivel",
+    "partes": [
+      {"nome": "Maria Souza Campos", "polo": "ativo", "documento": "52998224725", "tipo": "pessoa"},
+      {"nome": "Varejo Aurora S.A.", "polo": "passivo", "documento": "11222333000181", "tipo": "empresa"}
+    ],
+    "advogados": [{"nome": "Dra. Helena Ficticia", "oab": "SP111222", "polo": "passivo"}],
+    "movimentos": [{"data": "2026-11-20", "nome": "Conclusao para decisao", "codigo": 51}]
+  },
+  {
+    "cnj": "3803326-56.2023.8.26.0100",
+    "tribunal": "TJSP",
+    "classe": "Procedimento Comum",
+    "assuntos": [{"codigo": 1156, "nome": "DIREITO DO CONSUMIDOR"}],
+    "orgao_julgador": "2a Vara Civel do Foro Central",
+    "data_ajuizamento": "2023-05-30",
+    "valor_causa": 22000.0,
+    "fase": "conhecimento",
+    "avaliacao_advogado": "provavel",
+    "partes": [
+      {"nome": "Maria Souza Campos", "polo": "ativo", "documento": "52998224725", "tipo": "pessoa"},
+      {"nome": "Varejo Aurora S.A.", "polo": "passivo", "documento": "11222333000181", "tipo": "empresa"}
+    ],
+    "advogados": [{"nome": "Dra. Helena Ficticia", "oab": "SP111222", "polo": "passivo"}],
+    "movimentos": []
+  }
+]

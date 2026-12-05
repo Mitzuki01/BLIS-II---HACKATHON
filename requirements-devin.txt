@@ -1,0 +1,3 @@
+# Arquivo só do Devin (ver .coord/README.md regra 2).
+# D3 #4 (conectores): nenhuma dependência nova — httpx e openpyxl já estão no pyproject.
+# D5 #5 (validadores): só stdlib.
