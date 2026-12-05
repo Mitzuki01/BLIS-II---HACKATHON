@@ -28,15 +28,29 @@ def fechar() -> None:
         _driver = None
 
 
+def _executar(cypher: str, params: dict):
+    """Transação auto-commit numa sessão curta: 1 ida e volta ao servidor. `execute_query` abre BEGIN/RUN/COMMIT
+    (2 idas e voltas, ~0,4 s no Aura a partir do Brasil); toda consulta daqui é uma instrução só e idempotente,
+    então a auto-commit basta. Uma nova tentativa em falha transitória de conexão."""
+    from neo4j.exceptions import ServiceUnavailable, SessionExpired
+
+    for tentativa in (1, 2):
+        try:
+            with driver().session(database=config.NEO4J_DATABASE) as s:
+                return list(s.run(cypher, params))
+        except (ServiceUnavailable, SessionExpired):
+            if tentativa == 2:
+                raise
+    return []  # pragma: no cover
+
+
 def run(cypher: str, **params: Any) -> list[dict]:
-    recs, _, _ = driver().execute_query(cypher, params, database_=config.NEO4J_DATABASE)
-    return [r.data() for r in recs]
+    return [r.data() for r in _executar(cypher, params)]
 
 
 def run_raw(cypher: str, **params: Any):
     """Devolve os Records crus (para Node/Relationship)."""
-    recs, _, _ = driver().execute_query(cypher, params, database_=config.NEO4J_DATABASE)
-    return recs
+    return _executar(cypher, params)
 
 
 def statements(texto: Optional[str] = None) -> list[str]:

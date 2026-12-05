@@ -24,6 +24,8 @@ NEO4J_URI = env("NEO4J_URI")
 NEO4J_USER = env("NEO4J_USERNAME", "neo4j")
 NEO4J_PASSWORD = env("NEO4J_PASSWORD")
 NEO4J_DATABASE = env("NEO4J_DATABASE", "neo4j")
+# segredo do HMAC-SHA256 que pseudonimiza CPF nas chaves do grafo (LGPD art. 6º III, art. 46). Produção: Secrets Manager.
+HMAC_KEY = env("BALIZA_HMAC_KEY") or "baliza-dev-hmac-troque-em-producao"
 
 AWS_REGION = env("AWS_REGION", "us-east-1")
 S3_BUCKET = env("BALIZA_S3_BUCKET")
