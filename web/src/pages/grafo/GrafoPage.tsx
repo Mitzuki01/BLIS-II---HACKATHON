@@ -157,21 +157,21 @@ export default function GrafoPage() {
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
             <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" className="eyebrow" style={{ color: 'var(--champ)', fontSize: 10 }}>
-              Grafo da carteira · {carteira ? 'carteira selecionada' : 'todas as carteiras'}
+              Mapa · {carteira ? 'carteira selecionada' : 'todas as carteiras'}
             </motion.div>
             <AnimatePresence mode="wait">
               <motion.h1 key={`${carteira}-${resumo?.processos}`} variants={surgir} custom={1} initial="oculto" animate="visivel" exit={{ opacity: 0, transition: suave('rapido') }}
                 className="serif" style={{ fontSize: 'clamp(24px, 2.2vw, 32px)', lineHeight: 1.08, letterSpacing: '-.01em', color: 'var(--porc)', margin: '8px 0 0', fontWeight: 400, whiteSpace: 'nowrap' }}>
-                {resumo ? <>{fmtInt(resumo.processos)} processos lidos, <em style={{ color: 'var(--gelo)' }}>{fmtInt(resumo.alto)} pedem atenção.</em></> : <span style={{ color: 'var(--gelo-3)' }}>Lendo a carteira…</span>}
+                {resumo ? <>{fmtInt(resumo.processos)} processos, <em style={{ color: 'var(--gelo)' }}>{fmtInt(resumo.alto)} em risco alto.</em></> : <span style={{ color: 'var(--gelo-3)' }}>Carregando a carteira…</span>}
               </motion.h1>
             </AnimatePresence>
           </div>
           <div style={{ display: 'flex', gap: 0 }}>
             {[
-              { r: 'Valor da causa · ref.', v: <Contador valor={resumo?.valor ?? 0} fmt={fmtBRLCurto} /> },
-              { r: 'Em risco alto', v: <><Contador valor={pctAlto} />%</> },
-              { r: 'Divergências', v: <Contador valor={resumo?.divergencias ?? 0} /> },
-              { r: 'Alertas CNJ 159', v: <Contador valor={nAlertas} />, cor: nAlertas ? '#E07A6A' : undefined },
+              { r: 'Valor da causa (ref.)', v: <Contador valor={resumo?.valor ?? 0} fmt={fmtBRLCurto} /> },
+              { r: 'Do valor em risco alto', v: <><Contador valor={pctAlto} />%</> },
+              { r: 'Divergem da avaliação', v: <Contador valor={resumo?.divergencias ?? 0} /> },
+              { r: 'Indícios Rec. CNJ 159', v: <Contador valor={nAlertas} />, cor: nAlertas ? '#E07A6A' : undefined },
             ].map((k, i) => (
               <motion.div key={k.r} variants={surgir} custom={i + 2} initial="oculto" animate="visivel"
                 style={{ padding: '0 18px', borderLeft: i ? '1px solid var(--linhaE)' : 0 }}>
@@ -182,8 +182,8 @@ export default function GrafoPage() {
           </div>
         </div>
         {/* cenas da história */}
-        <div role="tablist" aria-label="Cenas" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center', pointerEvents: 'auto' }}>
-          <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, marginRight: 6 }}>Cenas</span>
+        <div role="tablist" aria-label="Destaques" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center', pointerEvents: 'auto' }}>
+          <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, marginRight: 6 }}>Destacar</span>
           {CENAS.map(([c, rot], i) => {
             const on = cena === c
             const indisponivel = (c === 'rastreio' && !cenas.rastreio) || (c === 'litigancia' && !cenas.lit) || (c === 'alto' && !cenas.alto.size)
@@ -220,7 +220,7 @@ export default function GrafoPage() {
           )}
         </AnimatePresence>
         <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10, border: '1px solid var(--linhaE)', padding: '6px 10px' }}>Dados fictícios</span>
-        <span style={{ color: 'var(--gelo-3)', fontSize: 12 }}>{mapa ? 'Passe o mouse para seguir as fitas · clique numa carteira para filtrar · clique numa tese para ver os processos' : 'Arraste para girar · role para aproximar · clique num processo para aprofundar'}</span>
+        <span style={{ color: 'var(--gelo-3)', fontSize: 12 }}>{mapa ? 'Clique numa carteira para filtrar; numa tese, para listar os processos' : 'Arraste para girar, role para aproximar, clique num processo para abri-lo'}</span>
       </div>
 
       {/* estados */}
@@ -228,7 +228,7 @@ export default function GrafoPage() {
         {(carregando || erro || (!carregando && nos.length === 0)) && (
           <motion.div key="estado" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={suave('base')}
             style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', pointerEvents: 'none' }}>
-            <span className="eyebrow" style={{ color: 'var(--gelo-3)' }}>{erro ? `Não foi possível carregar o grafo · ${erro}` : carregando ? 'Montando o grafo…' : 'Sem nós para esta carteira'}</span>
+            <span className="eyebrow" style={{ color: 'var(--gelo-3)' }}>{erro ? `Não foi possível carregar o mapa · ${erro}` : carregando ? 'Carregando…' : 'Nenhum processo nesta carteira'}</span>
           </motion.div>
         )}
       </AnimatePresence>

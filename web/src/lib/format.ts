@@ -15,4 +15,4 @@ export const corRisco = (r: Risco | string | undefined, escuro = false) => {
   return escuro ? par[1] : par[0]
 }
 export const corRiscoHex = (r?: string) => ({ alto: '#E07A6A', medio: '#D2BE8C', baixo: '#A7B7A2' } as Record<string, string>)[r ?? ''] ?? '#7A4B6B'
-export const ORIGEM_ROTULO: Record<string, string> = { texto: 'Texto do PDF', ocr: 'OCR', regra: 'Regra', llm: 'IA', planilha: 'Planilha', api: 'API', seed: 'Base', manual: 'Manual' }
+export const ORIGEM_ROTULO: Record<string, string> = { texto: 'Texto do PDF', ocr: 'OCR', regra: 'Regra da Baliza', llm: 'Leitura por IA', planilha: 'Planilha recebida', api: 'Consulta externa', seed: 'Base da demonstração', manual: 'Manual' }

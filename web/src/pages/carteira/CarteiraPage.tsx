@@ -17,8 +17,8 @@ const ORDEM_AVAL: Record<string, number> = { Provável: 3, Possível: 2, Remota:
 
 const COLUNAS: { k: Coluna; rot: string; r?: boolean }[] = [
   { k: 'id', rot: 'Processo' }, { k: 'comarca', rot: 'Comarca' }, { k: 'dep', rot: 'Departamento · tese' },
-  { k: 'valor', rot: 'Valor da causa', r: true }, { k: 'aval', rot: 'Avaliação recebida' }, { k: 'exito', rot: 'Êxito Baliza', r: true },
-  { k: 'risco', rot: 'Risco comprador' }, { k: 'div', rot: 'Divergência' },
+  { k: 'valor', rot: 'Valor da causa', r: true }, { k: 'aval', rot: 'Avaliação anterior' }, { k: 'exito', rot: 'Êxito estimado', r: true },
+  { k: 'risco', rot: 'Risco p/ comprador' }, { k: 'div', rot: 'Divergência' },
 ]
 
 const chave = (p: LinhaProcesso, k: Coluna): string | number => {
@@ -36,7 +36,7 @@ const chave = (p: LinhaProcesso, k: Coluna): string | number => {
 const normal = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 function baixarCSV(linhas: LinhaProcesso[], nomes: Record<string, string>, arquivo: string) {
-  const cab = ['Processo', 'Comarca', 'Departamento', 'Tese', 'Fase', 'Valor da causa (referência)', 'Avaliação recebida', 'Êxito Baliza', 'Risco do comprador', 'Divergência']
+  const cab = ['Processo', 'Comarca', 'Departamento', 'Tese', 'Fase', 'Valor da causa (referência)', 'Avaliação do escritório anterior', 'Êxito estimado', 'Risco para o comprador', 'Divergência']
   const esc = (v: unknown) => { const s = v == null ? '' : String(v); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s }
   const corpo = linhas.map(p => [
     p.id, p.comarca, p.departamento, nomes[p.tese ?? ''] ?? p.tese, p.fase,
@@ -120,10 +120,10 @@ export default function CarteiraPage() {
   const R = resumo
   const alto = R?.risco?.alto ?? { processos: 0, valor_causa: 0 }
   const kpis: { f: Filtro; rot: string; v: number; d: string; cls?: string }[] = R ? [
-    { f: { tipo: 'todos' }, rot: 'Processos lidos', v: R.processos, d: `${fmtBRLCurto(R.valor_causa_total)} em valor da causa` },
+    { f: { tipo: 'todos' }, rot: 'Processos', v: R.processos, d: `${fmtBRLCurto(R.valor_causa_total)} em valor da causa` },
     { f: { tipo: 'alto' }, rot: 'Risco alto', v: alto.processos, d: `${fmtBRLCurto(alto.valor_causa)} em valor da causa`, cls: 'alto' },
-    { f: { tipo: 'div' }, rot: 'Divergências', v: R.divergencias, d: `${R.divergencias_mais_risco} com mais risco que o recebido` },
-    { f: { tipo: 'ne' }, rot: 'Sem estimativa', v: R.sem_estimativa, d: 'Não estimável · falta dado' },
+    { f: { tipo: 'div' }, rot: 'Divergências', v: R.divergencias, d: `da avaliação anterior; ${R.divergencias_mais_risco} para mais risco` },
+    { f: { tipo: 'ne' }, rot: 'Sem estimativa', v: R.sem_estimativa, d: 'Faltam documentos para estimar' },
   ] : []
   const chips: { f: Filtro; rot: string }[] = [
     { f: { tipo: 'todos' }, rot: 'Todos' }, { f: { tipo: 'alto' }, rot: 'Risco alto' },
@@ -140,7 +140,7 @@ export default function CarteiraPage() {
               <span>{meta?.nome ?? '…'}</span><span className="ct-fic">Dados fictícios</span>
             </div>
             <h1 className="ct-titulo">
-              {R ? <>{fmtInt(R.processos)} processos lidos, <em>{fmtInt(alto.processos)} pedem atenção.</em></> : <span style={{ opacity: .3 }}>Lendo a carteira…</span>}
+              {R ? <>{fmtInt(R.processos)} processos, <em>{fmtInt(alto.processos)} em risco alto.</em></> : <span style={{ opacity: .3 }}>Carregando a carteira…</span>}
             </h1>
           </div>
           <button className="ct-baixar" disabled={!linhas} onClick={() => baixarCSV(visiveis, nomesTese, `baliza-${id}.csv`)}>
@@ -211,11 +211,11 @@ export default function CarteiraPage() {
         </div>
         <div className="ct-rodape">
           <span>{fmtInt(visiveis.length)} de {fmtInt(linhas?.length ?? 0)} processos · {fmtBRLCurto(visiveis.reduce((s, p) => s + (p.valor_causa ?? 0), 0))} em valor da causa</span>
-          <span>Valor da causa é referência; não é perda esperada nem provisão.</span>
+          <span>Valor da causa é referência, não perda esperada nem provisão.</span>
         </div>
       </section>
 
-      <Lado resumo={R} meta={meta} deps={deps} alertas={alertas} nomesTese={nomesTese} />
+      <Lado resumo={R} meta={meta} alertas={alertas} nomesTese={nomesTese} />
     </div>
   )
 }
@@ -229,18 +229,18 @@ function Chip({ rot, q, on, onClick }: { rot: string; q: number; on: boolean; on
   )
 }
 
-function Lado({ resumo: R, meta, deps, alertas, nomesTese }: { resumo: any; meta?: CarteiraResumo; deps: { departamento: string; processos: number }[]; alertas: any[]; nomesTese: Record<string, string> }) {
+function Lado({ resumo: R, meta, alertas, nomesTese }: { resumo: any; meta?: CarteiraResumo; alertas: any[]; nomesTese: Record<string, string> }) {
   const pesa = useMemo(() => {
     if (!R) return []
     const itens: { fato: string; consequencia: string; cor?: string }[] = []
     const a = R.risco?.alto
-    if (a?.processos) itens.push({ fato: `${fmtInt(a.processos)} processos em risco alto somam ${fmtBRLCurto(a.valor_causa)} em valor da causa`, consequencia: `${fmtPct(R.pct_valor_risco_alto)} do total: é por aqui que a negociação de preço começa.`, cor: 'var(--raE)' })
-    if (R.divergencias) itens.push({ fato: `${fmtInt(R.divergencias)} avaliações recebidas divergem da Baliza, ${fmtInt(R.divergencias_mais_risco)} para mais risco`, consequencia: 'entram na pauta de revisão com o escritório de origem antes do fechamento.' })
+    if (a?.processos) itens.push({ fato: `${fmtInt(a.processos)} processos em risco alto somam ${fmtBRLCurto(a.valor_causa)} em valor da causa`, consequencia: `${fmtPct(R.pct_valor_risco_alto)} do total; é o ponto de partida da negociação de preço.`, cor: 'var(--raE)' })
+    if (R.divergencias) itens.push({ fato: `${fmtInt(R.divergencias)} avaliações do escritório anterior divergem da Baliza, ${fmtInt(R.divergencias_mais_risco)} para mais risco`, consequencia: 'revise-as com o escritório anterior antes do fechamento.' })
     const topo = Object.entries(R.por_tese ?? {}).sort((x: any, y: any) => y[1] - x[1])[0] as [string, number] | undefined
-    if (topo) itens.push({ fato: `A tese ${nomesTese[topo[0]] ?? topo[0]} concentra ${fmtInt(topo[1])} processos`, consequencia: 'uma mudança de entendimento no tribunal move a carteira inteira dessa tese.' })
-    if (R.sem_estimativa) itens.push({ fato: `${fmtInt(R.sem_estimativa)} processos não têm estimativa`, consequencia: 'faltam documentos para medir; peça-os antes de precificar.', cor: 'var(--gelo-3)' })
-    if (R.sem_avaliacao_advogado) itens.push({ fato: `${fmtInt(R.sem_avaliacao_advogado)} processos chegaram sem avaliação do advogado anterior`, consequencia: 'cobre a avaliação na due diligence; sem ela não há com o que comparar.' })
-    alertas.slice(0, 3).forEach(al => itens.push({ fato: al.titulo, consequencia: 'indício para revisão, não prova de litigância abusiva.', cor: 'var(--rmE)' }))
+    if (topo) itens.push({ fato: `A tese ${nomesTese[topo[0]] ?? topo[0]} concentra ${fmtInt(topo[1])} processos`, consequencia: 'uma mudança de entendimento do tribunal afeta todos de uma vez.' })
+    if (R.sem_estimativa) itens.push({ fato: `${fmtInt(R.sem_estimativa)} processos não têm estimativa`, consequencia: 'peça os documentos que faltam antes de precificar.', cor: 'var(--gelo-3)' })
+    if (R.sem_avaliacao_advogado) itens.push({ fato: `${fmtInt(R.sem_avaliacao_advogado)} processos chegaram sem avaliação do escritório anterior`, consequencia: 'peça a avaliação; sem ela não há com o que comparar.' })
+    alertas.slice(0, 3).forEach(al => itens.push({ fato: al.titulo, consequencia: 'indício, não prova de litigância abusiva.', cor: 'var(--rmE)' }))
     return itens
   }, [R, alertas, nomesTese])
 
@@ -253,19 +253,15 @@ function Lado({ resumo: R, meta, deps, alertas, nomesTese }: { resumo: any; meta
       </motion.div>
       <motion.div variants={surgir} className="ct-medidores">
         <div><ArcGauge valor={R?.pct_valor_risco_alto} cor="var(--raE)" tamanho={150} /><div className="leg">do valor da causa está em risco alto</div></div>
-        <div><ArcGauge valor={R?.pct_processos_divergem} cor="var(--champ)" tamanho={150} /><div className="leg">dos processos divergem da avaliação recebida</div></div>
       </motion.div>
       <motion.div variants={surgir}>
-        <span className="eyebrow">O que chegou</span>
+        <span className="eyebrow">Dados da carteira</span>
         <dl className="ct-kv">
-          <dt>Carteira</dt><dd>{meta?.nome ?? '—'}</dd>
-          {meta?.empresa_alvo && <><dt>Empresa</dt><dd>{meta.empresa_alvo}</dd></>}
-          <dt>Perfil</dt><dd>{PERFIL[meta?.perfil ?? ''] ?? meta?.perfil ?? '—'}</dd>
-          <dt>Processos</dt><dd>{fmtInt(R?.processos)}</dd>
-          <dt>Valor da causa</dt><dd>{fmtBRL(R?.valor_causa_total)}</dd>
-          {deps.map(d => <FragmentoKV key={d.departamento} k={d.departamento} v={`${fmtInt(d.processos)} processos`} />)}
+          {meta?.empresa_alvo && <><dt>Empresa-alvo</dt><dd>{meta.empresa_alvo}</dd></>}
+          {meta?.escritorio_origem && <><dt>Escritório anterior</dt><dd>{meta.escritorio_origem}</dd></>}
+          <dt>Valor da causa (soma)</dt><dd>{fmtBRL(R?.valor_causa_total)}</dd>
           <dt>Teses</dt><dd>{fmtInt(Object.keys(R?.por_tese ?? {}).length)}</dd>
-          <dt>Sem avaliação</dt><dd>{fmtInt(R?.sem_avaliacao_advogado)}</dd>
+          <dt>Sem avaliação anterior</dt><dd>{fmtInt(R?.sem_avaliacao_advogado)}</dd>
         </dl>
       </motion.div>
       <motion.div variants={surgir}>
@@ -279,10 +275,9 @@ function Lado({ resumo: R, meta, deps, alertas, nomesTese }: { resumo: any; meta
         </ul>
       </motion.div>
       <motion.p variants={surgir} className="ct-aviso">
-        Dados fictícios. Valor da causa é referência, não perda esperada nem provisão. Divergência é pauta de revisão, não prova de erro do outro advogado.
+        Dados fictícios. Divergência é pauta de revisão, não prova de erro do escritório anterior.
       </motion.p>
     </motion.aside>
   )
 }
 
-const FragmentoKV = ({ k, v }: { k: string; v: string }) => <><dt>{k}</dt><dd>{v}</dd></>

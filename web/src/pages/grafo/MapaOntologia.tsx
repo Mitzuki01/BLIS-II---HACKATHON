@@ -170,7 +170,7 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
   const tese = (id: string) => m.teses.get(id)
   const dicaTese = (t: TeseM) => ({
     titulo: t.nome,
-    linhas: [['Departamento', t.dept], ['Processos', fmtInt(t.n)], ['Valor da causa · ref.', fmtBRL(t.valor)], ['Risco', riscoTexto(t.risco)],
+    linhas: [['Departamento', t.dept], ['Processos', fmtInt(t.n)], ['Valor da causa (ref.)', fmtBRL(t.valor)], ['Risco para o comprador', riscoTexto(t.risco)],
       ...m.carts.filter(c => t.porCart[c.id]).map(c => [c.curto, `${fmtInt(t.porCart[c.id])} processos`] as [string, string])] as [string, ReactNode][],
     nota: 'Clique para ver os processos',
   })
@@ -204,7 +204,7 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
     if (cena === 'alto') {
       const n = m.procs.filter(p => p.risco === 'alto').length
       const top = [...m.teses.values()].sort((a, b) => b.risco.alto - a.risco.alto)[0]
-      return { titulo: 'Risco alto', cor: ALERTA, texto: `${n} processos em risco alto; ${top ? `${top.risco.alto} deles em ${top.nome.toLowerCase()}.` : ''}` }
+      return { titulo: 'Risco alto', cor: ALERTA, texto: `${n} processos em risco alto${top?.risco.alto ? `; ${top.risco.alto} deles em ${top.nome.toLowerCase()}` : ''}.` }
     }
     return null
   }, [hover, cena, grupoX, cheio, m])
@@ -270,7 +270,7 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
         <motion.div {...ent(1, opa('grupos', grupoX.id))} {...hoverProps({ k: 'grupo', id: grupoX.id }, () => ({
           titulo: `Grupo econômico · raiz ${grupoX.raiz}`,
           linhas: grupoX.empresas.map(e => [e.nome, Object.entries(e.porCart).map(([c, n]) => `${fmtInt(n)} em ${cheio.carts.find(x => x.id === c)?.curto ?? c}`).join(' · ')] as [string, string]),
-          nota: 'Mesma raiz de CNPJ chegando por dois escritórios diferentes',
+          nota: 'Confira se a exposição já foi contada na outra carteira',
         }))}
           style={{ position: 'absolute', left: L.c1x, top: L.gY, width: L.c1w, height: L.gH, ...SUP, borderColor: on('grupos', grupoX.id) && destaque ? 'rgba(210,190,140,.55)' : 'rgba(210,190,140,.28)', padding: '12px 14px', transition: 'border-color .37s var(--ease)' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
@@ -294,24 +294,23 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
       )}
       {/* demais grupos: separados, sem sobreposição */}
       {cheio.grupos.filter(g => g !== grupoX).map((g, gi) => (
-        <motion.div key={g.id} {...ent(2, opa('grupos', g.id))} {...hoverProps({ k: 'grupo', id: g.id }, () => ({ titulo: `Grupo econômico · raiz ${g.raiz}`, linhas: g.empresas.map(e => [e.nome, `${fmtInt(Object.values(e.porCart).reduce((s, v) => s + v, 0))} processos`] as [string, string]), nota: 'Uma só carteira: sem rastro cruzado' }))}
+        <motion.div key={g.id} {...ent(2, opa('grupos', g.id))} {...hoverProps({ k: 'grupo', id: g.id }, () => ({ titulo: `Grupo econômico · raiz ${g.raiz}`, linhas: g.empresas.map(e => [e.nome, `${fmtInt(Object.values(e.porCart).reduce((s, v) => s + v, 0))} processos`] as [string, string]), nota: 'Aparece em uma só carteira' }))}
           style={{ position: 'absolute', left: L.c1x + L.c1w + 22, top: L.gY + gi * 54, width: clamp(L.c2x - (L.c1x + L.c1w) - 44, 120, 200), ...SUP, padding: '8px 10px' }}>
           <div className="mono" style={{ fontSize: 11.5, color: TXT2 }}>Grupo {g.raiz}</div>
-          <div style={{ fontSize: 10.5, color: TXT3, marginTop: 2 }}>{g.carts.length} carteira · sem rastro cruzado</div>
+          <div style={{ fontSize: 10.5, color: TXT3, marginTop: 2 }}>só nesta carteira</div>
         </motion.div>
       ))}
 
       <motion.div {...ent(2)} className="eyebrow" style={{ position: 'absolute', left: L.c1x, top: L.cartY0 - 26, color: TXT3, fontSize: 10 }}>
-        Quem vende · escritório → carteira
+        Carteiras · escritório de origem
       </motion.div>
       {cheio.carts.map((c, i) => {
         const p = L.cartPos.get(c.id)!
         const filtrada = filtro === c.id, outra = !!filtro && !filtrada
-        const pctAlto = c.n ? Math.round((c.risco.alto / c.n) * 100) : 0
         return (
           <motion.button key={c.id} {...ent(3 + i, outra ? 0.45 : opa('carts', c.id))} {...hoverProps({ k: 'cart', id: c.id }, () => ({
-            titulo: c.nome, linhas: [['Escritório de origem', c.escritorio], ['Empresa-alvo', c.alvo], ['Risco', riscoTexto(c.risco)]],
-            nota: filtrada ? 'Clique para limpar o filtro' : 'Clique para filtrar teses e fitas',
+            titulo: c.nome, linhas: [['Escritório de origem', c.escritorio], ['Empresa-alvo', c.alvo], ['Risco para o comprador', riscoTexto(c.risco)]],
+            nota: filtrada ? 'Clique para limpar o filtro' : 'Clique para filtrar as teses',
           }))}
             onClick={() => { setFiltro(f => (f === c.id ? undefined : c.id)); setTeseAberta(null) }}
             whileHover={reduz ? undefined : { x: 2 }}
@@ -320,12 +319,12 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
             <span aria-hidden style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, background: corCart(c.id), opacity: 0.8 }} />
             <span className="eyebrow" style={{ fontSize: 9, color: TXT3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.escritorio} →</span>
             <span className="serif" style={{ fontSize: 23, lineHeight: 1.1, marginTop: 5, color: TXT }}>{c.curto}</span>
-            <span style={{ fontSize: 11.5, color: TXT3, marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>alvo · {c.alvo}</span>
+            <span style={{ fontSize: 11.5, color: TXT3, marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>empresa-alvo · {c.alvo}</span>
             <span style={{ flex: 1 }} />
             <span style={{ display: 'flex', gap: 14, alignItems: 'flex-end' }}>
-              {[['processos', <Contador key="n" valor={c.n} atraso={0.3} />], ['valor · ref.', <Contador key="v" valor={c.valor} fmt={fmtBRLCurto} atraso={0.3} />], ['risco alto', <><Contador key="p" valor={pctAlto} atraso={0.3} />%</>]].map(([r, v], j) => (
+              {[['processos', <Contador key="n" valor={c.n} atraso={0.3} />], ['valor da causa', <Contador key="v" valor={c.valor} fmt={fmtBRLCurto} atraso={0.3} />], ['risco alto', <Contador key="p" valor={c.risco.alto} atraso={0.3} />]].map(([r, v], j) => (
                 <span key={j} style={{ display: 'grid', gap: 1 }}>
-                  <span className="serif" style={{ fontSize: 19, color: j === 2 && pctAlto ? '#EAA597' : TXT, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{v}</span>
+                  <span className="serif" style={{ fontSize: 19, color: j === 2 && c.risco.alto ? '#EAA597' : TXT, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{v}</span>
                   <span className="eyebrow" style={{ fontSize: 8.5, color: TXT3, whiteSpace: 'nowrap', letterSpacing: '.12em' }}>{r}</span>
                 </span>
               ))}
@@ -349,7 +348,7 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
 
       {/* ---------------- coluna 2: do que se trata ---------------- */}
       <motion.div {...ent(1)} style={{ position: 'absolute', left: L.c2x, top: L.y0, width: L.c2w, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <span className="eyebrow" style={{ color: TXT3, fontSize: 10, whiteSpace: 'nowrap' }}>Do que se trata · teses</span>
+        <span className="eyebrow" style={{ color: TXT3, fontSize: 10, whiteSpace: 'nowrap' }}>Teses por departamento</span>
         <span style={{ display: 'flex', gap: 10, whiteSpace: 'nowrap' }}>
           {RISCOS.map(k => (
             <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10.5, color: TXT3 }}>
@@ -384,19 +383,19 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
               <BarraRisco r={t.risco} largura={Math.max(t.n ? 4 : 0, (t.n / cheio.maxTese) * barMax)} altura={7} atraso={0.4 + i * 0.03} />
             </span>
             <span className="serif" style={{ width: 30, textAlign: 'right', fontSize: 18, fontVariantNumeric: 'tabular-nums', color: TXT }}><Contador valor={t.n} atraso={0.3 + i * 0.03} /></span>
-            <span className="mono" style={{ width: 54, fontSize: 10.5, color: t.risco.alto ? '#EAA597' : TXT3, whiteSpace: 'nowrap' }}>{t.risco.alto ? `${t.risco.alto} alto` : '0 alto'}</span>
+            <span className="mono" style={{ width: 54, fontSize: 10.5, color: t.risco.alto ? '#EAA597' : TXT3, whiteSpace: 'nowrap' }}>{t.risco.alto ? `${t.risco.alto} alto` : ''}</span>
           </motion.button>
         )
       })}
 
       {/* ---------------- coluna 3: do outro lado / sinais ---------------- */}
-      <motion.div {...ent(2)} className="eyebrow" style={{ position: 'absolute', left: L.c3x, top: L.y0, color: TXT3, fontSize: 10 }}>Do outro lado · advogados adversos</motion.div>
+      <motion.div {...ent(2)} className="eyebrow" style={{ position: 'absolute', left: L.c3x, top: L.y0, color: TXT3, fontSize: 10 }}>Advogados da parte contrária</motion.div>
       {advsTop.map((a, i) => {
         const max = Math.max(1, advsTop[0]?.n ?? 1, ...advsTop.map(x => x.n))
         return (
           <motion.div key={a.id} {...ent(3 + i, opa('advs', a.id))} {...hoverProps({ k: 'adv', id: a.id }, () => ({
             titulo: a.nome, linhas: [['OAB', a.oab], ['Processos', fmtInt(a.n)], ['Teses', [...a.teses].map(t => m.teses.get(t)?.nome ?? t).join(', ')]],
-            nota: a.alerta ? 'Sinal Rec. CNJ 159: concentração de ações. Indício para revisão, não prova.' : undefined,
+            nota: a.alerta ? 'Rec. CNJ 159: concentração de ações. Indício, não prova.' : undefined,
           }))}
             style={{ position: 'absolute', left: L.c3x, top: L.advY + i * L.advRow, width: L.c3w, height: L.advRow - 4, display: 'flex', alignItems: 'center', gap: 10, padding: '0 10px',
               ...(a.alerta ? { background: 'rgba(224,122,106,.08)', border: '1px solid rgba(224,122,106,.28)' } : { borderBottom: '1px solid rgba(216,200,214,.06)' }),
@@ -411,12 +410,12 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
         )
       })}
       <motion.div {...ent(5)} className="eyebrow" style={{ position: 'absolute', left: L.c3x, top: L.alY - L.CAB + 4, color: ALERTA, fontSize: 10, opacity: 0.85 }}>
-        Alertas Rec. CNJ 159 · {fmtInt(cheio.alertas.length)}
+        Indícios Rec. CNJ 159 · {fmtInt(cheio.alertas.length)}
       </motion.div>
       {cheio.alertas.map((a, i) => (
         <motion.div key={a.id} {...ent(6 + i * 0.6, opa('alertas', a.id))} {...hoverProps({ k: 'alerta', id: a.id }, () => ({
-          titulo: a.titulo, linhas: [['Regra', `Rec. CNJ 159 · ${a.regra}`], ['Gravidade', a.gravidade], ['Processos', fmtInt(a.procs.size)]],
-          nota: 'Indício para revisão, não prova de litigância abusiva.',
+          titulo: a.titulo, linhas: [['Regra', `Rec. CNJ 159 · ${a.regra}`], ['Gravidade', a.gravidade === 'media' ? 'média' : a.gravidade], ['Processos', fmtInt(a.procs.size)]],
+          nota: 'Indício, não prova de litigância abusiva.',
         }))}
           onClick={() => { const t = a.teses[0]; if (t) setTeseAberta(t) }}
           style={{ position: 'absolute', left: L.c3x, top: L.alY + i * (L.alH + 6), width: L.c3w, height: L.alH, ...SUP, padding: '8px 12px 8px 14px', cursor: a.teses.length ? 'pointer' : 'default',
@@ -442,7 +441,7 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
               <div className="serif" style={{ fontSize: 26, color: TXT, marginTop: 6, lineHeight: 1.1 }}>{TeseAberta.nome}</div>
               <div style={{ display: 'flex', gap: 18, marginTop: 10, fontSize: 12, color: TXT2 }}>
                 <span><b style={{ fontWeight: 500, color: TXT }}>{fmtInt(TeseAberta.n)}</b> processos</span>
-                <span><b style={{ fontWeight: 500, color: TXT }}>{fmtBRLCurto(TeseAberta.valor)}</b> valor da causa · ref.</span>
+                <span><b style={{ fontWeight: 500, color: TXT }}>{fmtBRLCurto(TeseAberta.valor)}</b> valor da causa (ref.)</span>
               </div>
               <div style={{ marginTop: 10 }}><BarraRisco r={TeseAberta.risco} largura={Math.max(470, L.c3w + 90) - 48} altura={5} /></div>
               <div className="mono" style={{ fontSize: 10.5, color: TXT3, marginTop: 6 }}>{riscoTexto(TeseAberta.risco)}</div>
@@ -452,7 +451,7 @@ export default function MapaOntologia({ nos, arestas, alertas, cena, topo, reduz
                 <motion.button key={p.id} initial={reduz ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={suave('base', Math.min(i, 14) * 0.03)}
                   onClick={() => abrirProcesso(p.cnj)} whileHover={reduz ? undefined : { x: 2, backgroundColor: 'rgba(122,75,107,.22)' }}
                   style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 14, alignItems: 'center', padding: '9px 12px', background: 'transparent', border: 0, borderBottom: '1px solid rgba(216,200,214,.06)', textAlign: 'left', color: TXT }}>
-                  <span className="mono" style={{ fontSize: 11, color: TXT, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.cnj}{p.diverge && <span style={{ color: CHAMP, marginLeft: 8, fontSize: 9.5 }}>· revisão</span>}</span>
+                  <span className="mono" style={{ fontSize: 11, color: TXT, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.cnj}{p.diverge && <span style={{ color: CHAMP, marginLeft: 8, fontSize: 9.5 }}>· diverge da avaliação</span>}</span>
                   <span style={{ fontSize: 12, color: TXT2, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{fmtBRL(p.valor)}</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: TXT2, whiteSpace: 'nowrap' }}>
                     <span style={{ width: 7, height: 7, borderRadius: '50%', background: p.risco === 'nao_estimavel' ? 'transparent' : COR_RISCO[p.risco as RiscoK], border: `1.5px solid ${p.risco === 'nao_estimavel' ? 'rgba(216,200,214,.5)' : COR_RISCO[p.risco]}` }} />
