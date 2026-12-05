@@ -20,3 +20,4 @@ data/processado/
 requirements-local.txt
 .claude/
 data/uploads/
+data/cache/
