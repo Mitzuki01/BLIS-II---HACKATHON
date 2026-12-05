@@ -81,10 +81,14 @@ async def conversar(url: str) -> dict:
 
 def markdown(reg: dict) -> str:
     l = ["# Conversa real com o MCP do Baliza", "",
+         "Registro, gerado por script, de uma conversa entre um modelo (Claude Haiku 4.5) e o servidor MCP do Baliza: "
+         "as ferramentas que ele chamou, o início de cada resposta delas e a resposta final do modelo. Servidor com a "
+         "camada jurídica (protocolo de due diligence, classificação CPC 25 sugerida, `visualizacao`); comparação "
+         "A×B em `docs/eval-mcp.md`.", "",
          f"- Modelo: `{reg['modelo']}` (Amazon Bedrock, API Converse, temperatura 0)",
          f"- Data: {reg['inicio']} (UTC)",
-         f"- Tools: {reg['tools']} tools buscadas ao vivo de `{reg['url']}` via cliente MCP (streamable HTTP), "
-         "token demo-ana (OAB SP100001)",
+         f"- Ferramentas: {reg['tools']}, listadas ao vivo em `{reg['url']}` por um cliente MCP (streamable HTTP), "
+         "com o token demo-ana (OAB SP100001)",
          "- Gerado por `scripts/mcp_demo/conversa.py`. Dados das carteiras são fictícios (ver `natureza_dos_dados`).", ""]
     for i, q in enumerate(reg["perguntas"], 1):
         l += [f"## {i}. {q['pergunta']}", "", f"Tempo: {q['segundos']} s · chamadas de tool: {len(q['passos'])}", ""]
