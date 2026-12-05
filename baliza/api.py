@@ -4,12 +4,13 @@ from __future__ import annotations
 import contextlib
 from typing import Optional
 
-from fastapi import FastAPI
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from baliza.mcp_server import OAB_ATUAL, mcp, oab_do_token
 from baliza.services import catalogo as svc
+from baliza.services import estado, ingestao
 
 _mcp_app = mcp.streamable_http_app(streamable_http_path="/", stateless_http=True, json_response=True, host="0.0.0.0")
 
@@ -55,6 +56,63 @@ def saude():
 @app.get("/api/carteiras")
 def carteiras():
     return svc.listar_carteiras()
+
+
+@app.post("/api/carteiras", status_code=202)
+async def nova_carteira(nome: str = Form(...), perfil: str = Form("aquisicao"),
+                        file: Optional[list[UploadFile]] = File(None), files: Optional[list[UploadFile]] = File(None)):
+    """Upload (xlsx/csv/zip/pdf, um ou vários) → job de ingestão em background. Acompanhe por SSE em
+    /api/jobs/{job_id}/eventos (ou /api/carteiras/{carteira}/eventos) ou consulte /api/jobs/{job_id}."""
+    ups = [u for u in (file or []) + (files or []) if u is not None and u.filename]
+    if not ups:
+        raise HTTPException(400, "envie ao menos um arquivo (campo 'file' ou 'files')")
+    invalidos = [u.filename for u in ups if not any(u.filename.lower().endswith(e) for e in ingestao.EXTENSOES)]
+    if invalidos:
+        raise HTTPException(415, f"formato não suportado: {', '.join(invalidos)} (use xlsx, csv, zip ou pdf)")
+    arquivos = [(u.filename, await u.read()) for u in ups]
+    job = ingestao.iniciar_upload(nome, perfil, arquivos)
+    return {"job_id": job.id, "carteira": job.carteira_id, "status": job.status,
+            "eventos": f"/api/jobs/{job.id}/eventos", "status_url": f"/api/jobs/{job.id}"}
+
+
+def _sse(job: estado.Job):
+    from sse_starlette.sse import EventSourceResponse
+
+    async def gen():
+        async for ev in estado.seguir(job):
+            yield {"event": ev.etapa, "data": ev.model_dump_json()}
+
+    return EventSourceResponse(gen())
+
+
+@app.get("/api/jobs/{job_id}")
+def job_status(job_id: str):
+    j = estado.job(job_id)
+    if not j:
+        raise HTTPException(404, f"job {job_id} não encontrado")
+    return j.resumo()
+
+
+@app.get("/api/jobs/{job_id}/eventos")
+def job_eventos(job_id: str):
+    j = estado.job(job_id)
+    if not j:
+        raise HTTPException(404, f"job {job_id} não encontrado")
+    return _sse(j)
+
+
+@app.get("/api/carteiras/{carteira}/eventos")
+def carteira_eventos(carteira: str):
+    """SSE do job mais recente da carteira (replay + ao vivo até 'fim'/'erro')."""
+    js = estado.jobs_da_carteira(carteira)
+    if not js:
+        raise HTTPException(404, f"nenhum processamento para a carteira {carteira}")
+    return _sse(js[-1])
+
+
+@app.post("/api/importar")
+def importar(cnj: str, fonte: str = "datajud"):
+    return svc.importar_processo(cnj, fonte)
 
 
 @app.get("/api/carteiras/{carteira}/resumo")

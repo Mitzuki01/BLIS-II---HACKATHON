@@ -1,4 +1,8 @@
-"""Carrega a seed. Prioridade: data/seed/*.json (gerado pelo D1) → docs/ux/baliza-ux.json (protótipo)."""
+"""Carrega a seed. Prioridade: data/seed/*.json (gerado pelo D1) → docs/ux/baliza-ux.json (protótipo).
+
+`carregar()` = seed (imutável, cacheada) + carteiras/teses adicionadas em runtime (services/estado: upload e
+importar_processo). `carregar.cache_clear()` continua valendo (limpa só a seed).
+"""
 from __future__ import annotations
 
 import json
@@ -40,7 +44,7 @@ def _do_prototipo() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
 
 
 @lru_cache
-def carregar() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
+def _base() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
     base = Path(os.environ["BALIZA_SEED_DIR"]) if os.environ.get("BALIZA_SEED_DIR") else SEED  # override p/ testes
     arq_c, arq_t, arq_a = base / "carteiras.json", base / "teses.json", base / "advogados.json"
     if arq_c.exists() and arq_t.exists():
@@ -49,3 +53,18 @@ def carregar() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
         advs = [Advogado(**x) for x in json.loads(arq_a.read_text(encoding="utf-8"))] if arq_a.exists() else []
         return carteiras, teses, advs
     return _do_prototipo()
+
+
+def carregar() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
+    from baliza.services import estado
+
+    cs, ts, advs = _base()
+    extra_c, extra_t = estado.carteiras(), estado.teses()
+    if not extra_c and not extra_t:
+        return cs, ts, advs
+    ids_c = {c.id for c in extra_c}
+    ids_t = {t.id for t in ts}
+    return ([c for c in cs if c.id not in ids_c] + extra_c, ts + [t for t in extra_t if t.id not in ids_t], advs)
+
+
+carregar.cache_clear = _base.cache_clear  # type: ignore[attr-defined]

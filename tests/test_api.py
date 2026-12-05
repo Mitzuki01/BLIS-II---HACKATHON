@@ -1,0 +1,241 @@
+"""C3: API REST + MCP (streamable HTTP) + upload com processamento ao vivo, sobre a seed mini. Sem AWS, sem rede."""
+from __future__ import annotations
+
+import json
+import os
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from baliza import config
+from baliza.services import estado, ingestao, matching, seed
+
+MINI = Path(__file__).parent / "fixtures" / "seed_mini"
+MCP_HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+TOOLS = {
+    "listar_carteiras", "resumo_carteira", "buscar_processos", "ver_processo", "explicar_risco", "lacunas",
+    "listar_teses", "processos_da_tese", "jurimetria_tese", "listar_departamentos", "meus_casos", "perfil_advogado",
+    "sugerir_advogados", "aceitar_caso", "recusar_caso", "rastrear_entidade", "alertas_litigancia",
+    "importar_processo", "status_importacao",
+}
+
+
+@pytest.fixture(autouse=True)
+def ambiente(monkeypatch, tmp_path):
+    monkeypatch.setenv("BALIZA_SEED_DIR", str(MINI))
+    monkeypatch.setenv("BALIZA_USAR_LLM", "0")
+    monkeypatch.setattr(config, "BACKEND", "memory")
+    monkeypatch.setattr(config, "S3_BUCKET", None)
+    monkeypatch.setattr(ingestao, "UPLOADS", tmp_path / "uploads")
+    seed.carregar.cache_clear()
+    estado.resetar()
+    matching.resetar()
+    yield
+    seed.carregar.cache_clear()
+    estado.resetar()
+    matching.resetar()
+
+
+@pytest.fixture(scope="module")
+def client():
+    from baliza.api import app
+
+    # context manager: lifespan sobe o session_manager do MCP (só pode rodar 1x por processo → escopo de módulo)
+    with TestClient(app) as c:
+        yield c
+
+
+def cnj_valido(n: str, ano: str, j: str, tr: str, origem: str) -> str:
+    dd = 98 - int(f"{n}{ano}{j}{tr}{origem}00") % 97
+    return f"{n}-{dd:02d}.{ano}.{j}.{tr}.{origem}"
+
+
+def pdf_peticao(cnj: str) -> bytes:
+    import fitz
+
+    doc = fitz.open()
+    page = doc.new_page()
+    texto = (f"EXCELENTISSIMO SENHOR DOUTOR JUIZ DE DIREITO DA 2ª VARA CÍVEL DA COMARCA DE CAMPINAS\n\n"
+             f"Processo nº {cnj}\n\n"
+             "JOSÉ FICTÍCIO DA SILVA, CPF 123.456.789-09, vem propor AÇÃO DE INDENIZAÇÃO POR DANOS MORAIS\n"
+             "em face de ALFA DISTRIBUIDORA S.A., pela negativação indevida do seu nome.\n\n"
+             "Dá-se à causa o valor de R$ 15.000,00 (quinze mil reais).\n")
+    page.insert_text((50, 72), texto, fontsize=10)
+    dados = doc.tobytes()
+    doc.close()
+    return dados
+
+
+def _mcp(client, metodo, params=None, k="demo-ana"):
+    r = client.post(f"/mcp/?k={k}", headers=MCP_HEADERS,
+                    json={"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params or {}})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+# ---------------------------------------------------------------- REST
+def test_rest_basico(client):
+    cs = client.get("/api/carteiras").json()["dados"]
+    assert {c["id"] for c in cs} == {"alfa-mini", "beta-mini"}
+    alto = client.get("/api/processos", params={"risco": "alto"}).json()["dados"]
+    assert all(p["risco_comprador"] == "alto" for p in alto["processos"])
+    assert client.get("/api/teses").json()["dados"]
+    g = client.get("/api/grafo").json()["dados"]
+    assert g["nos"] and g["arestas"]
+    rast = client.get("/api/rastreio", params={"q": "Alfa"}).json()
+    assert rast["dados"]
+    assert isinstance(client.get("/api/alertas").json()["dados"], list)
+    assert client.get("/api/carteiras/alfa-mini/resumo").json()["dados"]["processos"] == 3
+
+
+def test_aceitar_normaliza_ids(client):
+    p = client.get("/api/processos", params={"carteira": "alfa-mini"}).json()["dados"]["processos"][0]["id"]
+    so_digitos = "".join(ch for ch in p if ch.isdigit())
+    m = client.post(f"/api/processos/{so_digitos}/aceitar", params={"oab": "sp 100.001"}).json()["dados"]
+    assert m["cnj"] == p and m["oab"] == "SP100001" and m["status"] == "aceito"
+    casos = client.get("/api/advogados/sp100001/casos").json()["dados"]
+    assert any(c["cnj"] == p and c["status"] == "aceito" for c in casos)
+
+
+# ---------------------------------------------------------------- MCP
+def test_mcp_tools_list_e_chamada(client):
+    tools = {t["name"]: t for t in _mcp(client, "tools/list")["result"]["tools"]}
+    assert TOOLS <= set(tools)
+    assert all(t.get("description") for t in tools.values())
+    res = _mcp(client, "tools/call", {"name": "meus_casos", "arguments": {}})["result"]
+    assert not res.get("isError"), res
+    env = json.loads(res["content"][0]["text"])
+    assert isinstance(env["dados"], list) and env["dados"]  # matching gera sugestões para a Ana
+
+
+@pytest.mark.parametrize("nome,args", [
+    ("listar_carteiras", {}),
+    ("resumo_carteira", {"carteira": "alfa-mini"}),
+    ("buscar_processos", {"risco": "alto"}),
+    ("ver_processo", {"cnj": "1000001-01.2024.8.26.0100"}),
+    ("explicar_risco", {"cnj": "1000001-01.2024.8.26.0100"}),
+    ("lacunas", {}),
+    ("listar_teses", {}),
+    ("listar_departamentos", {}),
+    ("perfil_advogado", {}),
+    ("sugerir_advogados", {"cnj": "1000001-01.2024.8.26.0100"}),
+    ("rastrear_entidade", {"consulta": "Alfa"}),
+    ("alertas_litigancia", {}),
+    ("status_importacao", {"job_id": "job-inexistente"}),
+])
+def test_mcp_cada_tool(client, nome, args):
+    res = _mcp(client, "tools/call", {"name": nome, "arguments": args})["result"]
+    assert not res.get("isError"), res
+    assert "dados" in json.loads(res["content"][0]["text"])
+
+
+def test_mcp_importar_processo_sem_conector_nao_quebra(client, monkeypatch):
+    from baliza.contracts import ProcessoBruto
+
+    cnj = cnj_valido("0001234", "2023", "5", "15", "0001")
+    monkeypatch.setattr(ingestao, "_buscar", lambda c, f: ProcessoBruto(
+        cnj=cnj, fonte="datajud", classe="Ação Trabalhista - Rito Ordinário", valor_causa=30000.0,
+        orgao_julgador="1ª Vara do Trabalho de Campinas"))
+    res = _mcp(client, "tools/call", {"name": "importar_processo", "arguments": {"cnj": cnj}})["result"]
+    env = json.loads(res["content"][0]["text"])
+    assert env["dados"]["processo"]["carteira_id"] == "importados"
+    assert env["dados"]["job"]["status"] == "concluido"
+    cs = {c["id"] for c in client.get("/api/carteiras").json()["dados"]}
+    assert "importados" in cs
+    job = env["dados"]["job"]["job_id"]
+    st = json.loads(_mcp(client, "tools/call", {"name": "status_importacao", "arguments": {"job_id": job}})
+                    ["result"]["content"][0]["text"])
+    assert st["dados"]["status"] == "concluido"
+
+
+# ---------------------------------------------------------------- upload + SSE
+def _esperar(client, job_id, limite=30.0):
+    t0 = time.time()
+    while time.time() - t0 < limite:
+        st = client.get(f"/api/jobs/{job_id}").json()
+        if st["status"] in ("concluido", "erro"):
+            return st
+        time.sleep(0.1)
+    raise AssertionError(f"job {job_id} não terminou: {st}")
+
+
+def test_upload_pdf_processa_e_entra_no_catalogo(client):
+    cnj = cnj_valido("0009876", "2024", "8", "26", "0114")
+    r = client.post("/api/carteiras", data={"nome": "Upload Teste", "perfil": "aquisicao"},
+                    files={"file": (f"{cnj}.pdf", pdf_peticao(cnj), "application/pdf")})
+    assert r.status_code == 202, r.text
+    job, cart = r.json()["job_id"], r.json()["carteira"]
+    st = _esperar(client, job)
+    assert st["status"] == "concluido", st
+    assert st["processos"] == 1
+
+    # SSE: replay completo até o fim
+    with client.stream("GET", f"/api/jobs/{job}/eventos") as resp:
+        assert resp.status_code == 200
+        corpo = "".join(resp.iter_text())
+    etapas = [json.loads(l[5:])["etapa"] for l in corpo.splitlines() if l.startswith("data:")]
+    assert etapas[0] == "recebimento" and etapas[-1] == "fim"
+    assert "classificacao" in etapas and "estimativa" in etapas
+    with client.stream("GET", f"/api/carteiras/{cart}/eventos") as resp:
+        assert "fim" in "".join(resp.iter_text())
+
+    cs = {c["id"]: c for c in client.get("/api/carteiras").json()["dados"]}
+    assert cs[cart]["processos"] == 1
+    p = client.get(f"/api/processos/{cnj}").json()["dados"]["processo"]
+    assert p["carteira_id"] == cart and p["valor_causa"] == 15000.0
+    assert client.get("/api/processos", params={"carteira": cart}).json()["dados"]["total"] == 1
+
+
+def test_upload_rejeita_formato(client):
+    r = client.post("/api/carteiras", data={"nome": "x"}, files={"file": ("a.txt", b"oi", "text/plain")})
+    assert r.status_code == 415
+    assert client.get("/api/jobs/nada").status_code == 404
+
+
+# ---------------------------------------------------------------- Neo4j (opcional)
+@pytest.fixture
+def neo4j_local(monkeypatch):
+    uri = os.environ.get("NEO4J_TEST_URI", "bolt://localhost:7687")
+    pwd = os.environ.get("NEO4J_TEST_PASSWORD", "baliza-local")
+    try:
+        from neo4j import GraphDatabase
+
+        with GraphDatabase.driver(uri, auth=("neo4j", pwd)) as d:
+            d.verify_connectivity()
+    except Exception as e:  # noqa: BLE001
+        pytest.skip(f"Neo4j local indisponível ({e.__class__.__name__})")
+    from baliza.graph import carga, driver
+
+    monkeypatch.setattr(config, "NEO4J_URI", uri)
+    monkeypatch.setattr(config, "NEO4J_USER", "neo4j")
+    monkeypatch.setattr(config, "NEO4J_PASSWORD", pwd)
+    monkeypatch.setattr(config, "NEO4J_DATABASE", "neo4j")
+    monkeypatch.setattr(config, "BACKEND", "neo4j")
+    driver.fechar()
+    carga.carregar(limpar=True)
+    yield driver
+    driver.fechar()
+
+
+def test_neo4j_upload_e_matching(client, neo4j_local):
+    run = neo4j_local.run
+    cnj = cnj_valido("0005555", "2024", "8", "26", "0114")
+    r = client.post("/api/carteiras", data={"nome": "Neo Teste"},
+                    files={"file": (f"{cnj}.pdf", pdf_peticao(cnj), "application/pdf")})
+    job, cart = r.json()["job_id"], r.json()["carteira"]
+    st = _esperar(client, job)
+    assert st["status"] == "concluido" and st["neo4j"] and "erro" not in st["neo4j"], st
+    n = run("MATCH (p:Processo {cnj:$c})-[:NA_CARTEIRA]->(:Carteira {id:$k}) RETURN count(p) AS n",
+            c=cnj.replace("-", "").replace(".", ""), k=cart)[0]["n"]
+    assert n == 1
+    # leitura tabular segue funcionando com backend neo4j
+    assert client.get("/api/processos", params={"risco": "alto"}).status_code == 200
+    assert client.get("/api/rastreio", params={"q": "Alfa"}).json()["dados"]
+
+    alvo = "1000001-01.2024.8.26.0100"
+    client.post(f"/api/processos/{alvo}/aceitar", params={"oab": "SP/100001"})
+    rel = run("MATCH (p:Processo {cnj:$c})-[r]->(:Advogado {oab:'SP100001'}) RETURN collect(type(r)) AS t",
+              c="10000010120248260100")[0]["t"]
+    assert "SUGERIDO_PARA" in rel and "ACEITO_POR" in rel
