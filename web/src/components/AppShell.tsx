@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { api, type CarteiraResumo } from '../lib/api'
 import { Ctx } from '../lib/contexto'
@@ -47,12 +47,14 @@ export function Marca({ cor = 'var(--porc)' }: { cor?: string }) {
 
 export default function AppShell() {
   const [carteiras, setCarteiras] = useState<CarteiraResumo[]>([])
+  const [carregou, setCarregou] = useState(false)
+  const local = useLocation()
   const [carteira, setCarteira] = useState<string | undefined>()
   const [params, setParams] = useSearchParams()
   const nav = useNavigate()
   const aberto = params.get('p')
 
-  useEffect(() => { api.carteiras().then(e => setCarteiras(e.dados)).catch(() => {}) }, [carteira]) // recarrega ao trocar (inclui carteiras novas do upload)
+  useEffect(() => { api.carteiras().then(e => { setCarteiras(e.dados); setCarregou(true) }).catch(() => setCarregou(true)) }, [carteira]) // recarrega ao trocar (inclui carteiras novas do upload)
   const abrirProcesso = (cnj: string) => { const p = new URLSearchParams(params); p.set('p', cnj); setParams(p) }
   const fechar = () => { const p = new URLSearchParams(params); p.delete('p'); setParams(p) }
 
@@ -81,7 +83,22 @@ export default function AppShell() {
           <span className="eyebrow ap-selo" style={{ color: 'var(--champ)', border: '1px solid rgba(210,190,140,.4)', padding: '5px 9px' }}>Confidencial · uso do comprador</span>
         </header>
         <main className="escuro ap-main" style={{ position: 'relative', overflow: 'auto', background: 'var(--veludo)' }}>
-          <Outlet />
+          {carregou && carteiras.length === 0 && !/^\/app\/?$/.test(local.pathname) ? (
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={suave()}
+              style={{ maxWidth: 560, margin: '18vh auto 0', padding: '0 24px', textAlign: 'center' }}>
+              <span className="eyebrow" style={{ color: 'var(--gelo-3)' }}>Nenhuma carteira lida</span>
+              <h1 className="serif" style={{ fontSize: 'clamp(32px, 4vw, 44px)', fontWeight: 400, margin: '14px 0 12px', color: 'var(--porc)' }}>
+                Comece pela leitura da carteira.
+              </h1>
+              <p style={{ color: 'var(--gelo-2)', lineHeight: 1.6, margin: '0 0 28px' }}>
+                Envie a planilha, o zip ou os PDFs em Início. Mapa, carteira e teses aparecem aqui ao fim da leitura.
+              </p>
+              <button className="btn" onClick={() => nav('/app')}
+                style={{ padding: '12px 22px', minHeight: 44, background: 'rgba(210,190,140,.12)', border: '1px solid rgba(210,190,140,.5)', color: 'var(--champ)', cursor: 'pointer' }}>
+                Ir para Início
+              </button>
+            </motion.div>
+          ) : <Outlet />}
         </main>
       </div>
       <AnimatePresence>
