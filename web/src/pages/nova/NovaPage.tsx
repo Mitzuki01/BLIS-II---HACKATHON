@@ -1,4 +1,4 @@
-// Nova análise (/app/nova): Perfil → Envio → Leitura ao vivo → Resultado, na mesma rota.
+// Nova análise (/app, início; /app/nova redireciona): Perfil → Envio → Leitura ao vivo → Resultado, na mesma rota.
 // Spec: docs/ux/baliza-ux.json telas "entrada", "envio" e "processamento".
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
@@ -12,7 +12,8 @@ import './nova.css'
 type Passo = 'perfil' | 'envio' | 'leitura'
 
 const PERFIS: { valor: Perfil; rotulo: string; apoio: string }[] = [
-  { valor: 'aquisicao', rotulo: 'Auditoria de aquisição', apoio: 'Carteira da empresa-alvo, antes da assinatura do contrato de compra.' },
+  // oculto para a demo do BLIS II
+  // { valor: 'aquisicao', rotulo: 'Auditoria de aquisição', apoio: 'Carteira da empresa-alvo, antes da assinatura do contrato de compra.' },
   { valor: 'migracao', rotulo: 'Migração de carteira', apoio: 'Carteira de contencioso que o escritório vai receber.' },
 ]
 
@@ -92,7 +93,7 @@ function PassoPerfil({ perfil, setPerfil, nome, setNome, seguir }: {
 
       <LayoutGroup id="perfis">
         <motion.div variants={surgir} className="nv-perfis" role="radiogroup" aria-label="Perfil da análise"
-          style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 40 }}>
+          style={{ display: 'grid', gridTemplateColumns: `repeat(${PERFIS.length}, 1fr)`, gap: 16, marginBottom: 40 }}>
           {PERFIS.map(p => {
             const sel = perfil === p.valor
             return (
@@ -237,7 +238,7 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
 export default function NovaPage() {
   const [passo, setPasso] = useState<Passo>('perfil')
   const [fim, setFim] = useState(false) // leitura concluída → trilho em "Resultado"
-  const [perfil, setPerfil] = useState<Perfil | null>(null)
+  const [perfil, setPerfil] = useState<Perfil | null>(PERFIS.length === 1 ? PERFIS[0].valor : null)
   const [nome, setNome] = useState('')
   const [files, setFiles] = useState<File[]>([])
   const [erroEnvio, setErroEnvio] = useState<string | null>(null)

@@ -8,10 +8,10 @@ import { suave } from '../lib/motion'
 const ProcessoPainel = lazy(() => import('../pages/processo/ProcessoPainel'))
 
 const NAV = [
-  { to: '/app', rotulo: 'Mapa', fim: true },
+  { to: '/app', rotulo: 'Início', fim: true },
+  { to: '/app/mapa', rotulo: 'Mapa' },
   { to: '/app/carteira', rotulo: 'Carteira' },
   { to: '/app/teses', rotulo: 'Teses' },
-  { to: '/app/nova', rotulo: 'Nova análise' },
 ]
 
 export function Marca({ cor = 'var(--porc)' }: { cor?: string }) {
