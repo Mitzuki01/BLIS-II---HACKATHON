@@ -47,3 +47,11 @@
 .pp-botao:disabled { opacity: .5; cursor: default; }
 
 .pp-rolagem { scrollbar-width: thin; scrollbar-color: rgba(59, 31, 61, .25) transparent; }
+
+/* Fonte de um campo: abre o PDF de origem na página citada */
+.pp-fonte-abrir {
+  font-size: 10.5px; letter-spacing: .04em; color: var(--tinta-2); text-decoration: none;
+  padding: 2px 7px; border: 1px solid var(--linha);
+  transition: border-color var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease), background var(--t-rapido) var(--ease);
+}
+.pp-fonte-abrir:hover { color: var(--vinho); border-color: var(--vinho); background: rgba(90, 26, 60, .04); }
