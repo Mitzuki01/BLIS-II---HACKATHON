@@ -8,6 +8,7 @@ import '@fontsource/dm-sans/700.css'
 import '@fontsource/dm-mono/400.css'
 import '@fontsource/dm-mono/500.css'
 import './styles/tokens.css'
+import './styles/mobile.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

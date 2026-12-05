@@ -1,0 +1,183 @@
+/* Baliza · ajustes de celular e tablet. O desktop (≥ 1024 px) não passa por aqui.
+   Muitas telas usam estilo inline; por isso os overrides abaixo usam !important dentro das media queries. */
+
+/* ---------- casca do /app: tablet numa linha só, celular em duas ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ap-cab { gap: 14px !important; padding: 0 16px !important; }
+  .ap-logo .marca-nome { display: none; }
+  .ap-aba { padding: 8px 10px !important; min-height: 44px; display: inline-flex !important; align-items: center; font-size: 15px !important; }
+  .ap-aba > span { left: 10px !important; right: 10px !important; }
+  .ap-cart { max-width: 190px; min-height: 40px; }
+  .ap-selo { font-size: 9px !important; max-width: 128px; text-align: center; line-height: 1.35; padding: 4px 7px !important; }
+}
+@media (max-width: 767px) {
+  .ap { grid-template-rows: auto minmax(0, 1fr) !important; }
+  .ap-cab {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'logo nav nav' 'cart cart selo';
+    align-items: center; gap: 4px 12px !important; padding: 4px 14px 8px !important;
+  }
+  .ap-logo { grid-area: logo; min-height: 44px; min-width: 44px; display: flex; align-items: center; }
+  .ap-logo .marca-nome { display: none; }
+  .ap-esp { display: none; }
+  .ap-nav { grid-area: nav; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 0 !important; justify-self: end; max-width: 100%; }
+  .ap-nav::-webkit-scrollbar { display: none; }
+  .ap-aba { min-height: 44px; display: inline-flex !important; align-items: center; padding: 0 11px !important; font-size: 15px !important; white-space: nowrap; flex: none; }
+  .ap-aba > span { left: 11px !important; right: 11px !important; bottom: 6px !important; }
+  .ap-cart { grid-area: cart; min-width: 0; width: 100%; min-height: 44px; font-size: 16px !important; text-overflow: ellipsis; }
+  .ap-selo { grid-area: selo; font-size: 9px !important; letter-spacing: .1em !important; line-height: 1.35; max-width: 116px; text-align: center; padding: 4px 7px !important; }
+}
+
+/* ---------- Nova análise: etapas compactas, cartão sem respiro de desktop ---------- */
+@media (max-width: 767px) {
+  .nv-miolo { padding: 18px 14px 40px !important; }
+  .nv-miolo > header { margin-bottom: 18px !important; gap: 8px !important; }
+  .nv-trilho { width: 100%; justify-content: space-between; }
+  .nv-trilho li:not(.ativo) .nv-trilho-rot { display: none; }
+  .nv-trilho-sep { flex: 1 1 auto; width: auto !important; min-width: 10px; margin: 0 8px !important; }
+  .nv-trilho li:has(+ li) { flex: 1 1 auto; }
+  .nv-passo { padding: 26px 18px 28px !important; }
+  .nv-campo { font-size: 22px; }
+  .nv-btn { min-height: 48px; justify-content: center; }
+  .nv-zona { padding: 30px 18px; min-height: 180px; }
+  .nv-texto { padding: 12px 2px; margin: -12px 0; }
+  .nv-remover { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; padding: 0; }
+  .nv-passo li[style*="grid-template-columns: 56px"] { grid-template-columns: 46px minmax(0, 1fr) auto auto !important; gap: 10px !important; }
+  .nv-leitura { gap: 16px !important; }
+}
+
+/* ---------- Carteira: cabeçalho empilhado, tabela vira cartões (celular e tablet) ---------- */
+@media (max-width: 1023px) {
+  .ct-centro { padding: 22px 14px 36px !important; gap: 20px !important; }
+  .ct-topo { flex-direction: column; align-items: stretch !important; gap: 14px !important; }
+  .ct-eyebrow { flex-wrap: wrap; gap: 6px 10px !important; }
+  .ct-titulo { font-size: 32px !important; }
+  .ct-baixar { justify-content: center; min-height: 44px; }
+  .ct-kpi { padding: 16px 14px 14px !important; }
+  .ct-kpi .v { font-size: 38px !important; }
+  .ct-kpi .d { font-size: 13px !important; }
+  .ct-filtros { flex-wrap: wrap !important; gap: 8px !important; }
+  .ct-chip { min-height: 44px; font-size: 14px !important; white-space: nowrap; }
+  .ct-chip-sep { display: none; }
+  .ct-busca { order: -1; width: 100% !important; min-height: 44px; margin-left: 0 !important; }
+  .ct-busca input { font-size: 16px !important; }
+  .ct-tab-wrap { background: transparent !important; border: 0 !important; }
+  .ct-tab, .ct-tab tbody { display: block; }
+  .ct-tab thead { display: none; }
+  .ct-tab tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'cnj risco' 'tese tese' 'valor exito' 'flag flag';
+    gap: 6px 12px; padding: 14px 14px 12px; margin-bottom: 8px; background: var(--sup-1); border: 1px solid var(--hair);
+  }
+  .ct-tab tbody tr.div { box-shadow: inset 3px 0 0 var(--ra); }
+  .ct-tab tbody tr td { display: block; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; text-align: left !important; font-size: 14px !important; }
+  .ct-tab td:nth-child(1) { grid-area: cnj; }
+  .ct-tab td:nth-child(2), .ct-tab td:nth-child(5) { display: none !important; }
+  .ct-tab td:nth-child(3) { grid-area: tese; }
+  .ct-tab td:nth-child(4) { grid-area: valor; }
+  .ct-tab td:nth-child(6) { grid-area: exito; text-align: right !important; color: var(--tx-2); }
+  .ct-tab td:nth-child(7) { grid-area: risco; justify-self: end; }
+  .ct-tab td:nth-child(8) { grid-area: flag; }
+  .ct-tab td:nth-child(8):has(.vazio) { display: none !important; }
+  .ct-tab .cnj { font-size: 13px !important; }
+  .ct-tab .dep, .ct-tab .tese { max-width: none !important; white-space: normal !important; }
+  .ct-tab .dep { font-size: 12px !important; color: var(--tx-3); }
+  .ct-tab .tese { font-size: 15px !important; color: var(--tx-1) !important; }
+  .ct-rodape { flex-direction: column; gap: 6px; margin-top: 0 !important; font-size: 11px !important; }
+  .ct-lado { padding: 28px 14px 40px !important; gap: 28px !important; border-left: 0 !important; border-top: 1px solid var(--linhaE); overflow: visible !important; }
+  .ct-pesa li { font-size: 14.5px !important; }
+  .ct-kv dt, .ct-kv dd { font-size: 14px !important; }
+}
+
+/* ---------- Painel do processo: tela cheia, abas roláveis ---------- */
+@media (max-width: 767px) {
+  .pp-painel { width: 100vw !important; border-left: 0 !important; }
+  .pp-cab { padding: 10px 14px 24px !important; }
+  .pp-cab .pp-icone { width: 44px; height: 44px; }
+  .pp-cnj { font-size: 20px !important; word-break: break-all; }
+  .pp-cab p.serif { font-size: 22px !important; }
+  .pp-resumo-grade { grid-template-columns: auto minmax(0, 1fr) !important; gap: 20px !important; }
+  .pp-resumo-grade > :nth-child(2) { padding-left: 18px !important; min-width: 0 !important; }
+  .pp-resumo-grade > :nth-child(2) .serif { font-size: 30px !important; }
+  .pp-resumo-grade > :nth-child(3) { grid-column: 1 / -1; justify-self: start !important; text-align: left !important; }
+  .pp-abas { gap: 22px !important; padding: 0 14px !important; overflow-x: auto; scrollbar-width: none; }
+  .pp-abas::-webkit-scrollbar { display: none; }
+  .pp-aba { flex: none; white-space: nowrap; min-height: 48px; font-size: 15px !important; }
+  .pp-corpo { padding: 22px 14px 20px !important; }
+  .pp-corpo div[style*="grid-template-columns: 1fr 1fr"],
+  .pp-corpo div[style*="grid-template-columns: 1.3fr 1fr"] { grid-template-columns: 1fr !important; }
+  .pp-corpo div[style*="grid-template-columns: 120px 70px 1fr"] { grid-template-columns: 96px 52px minmax(0, 1fr) !important; gap: 10px !important; }
+  .pp-corpo div[style*="grid-template-columns: 1fr 150px"] { grid-template-columns: 1fr !important; }
+  .pp-rodape { margin: 0 14px !important; }
+  .pp-botao { min-height: 44px; }
+}
+
+/* ---------- Mapa: faixa em fluxo, cenas como chips roláveis, sem 3D ---------- */
+@media (max-width: 1023px) {
+  .gp-movel { overflow-y: auto !important; overflow-x: hidden !important; display: flex; flex-direction: column; }
+  .gp-movel > * { flex: none; }
+  .gp-movel .gp-faixa { order: -1; }
+  .gp-movel .gp-rodape { order: 2; }
+  .gp-movel .gp-vinheta { display: none; }
+  .gp-movel .gp-faixa { position: relative !important; height: auto !important; right: 0 !important; padding: 16px 14px 10px !important; background: none !important; }
+  .gp-movel .gp-faixa > div:first-child { gap: 14px !important; }
+  .gp-movel .gp-faixa > div:first-child > div:first-child > div:first-child { flex-wrap: wrap; row-gap: 8px !important; }
+  .gp-movel .gp-faixa [aria-label="Carteira no mapa"] button { min-height: 44px; min-width: 56px; font-size: 13px !important; }
+  .gp-movel .gp-titulo { white-space: normal !important; font-size: 26px !important; }
+  .gp-movel .gp-kpis { width: 100%; }
+  .gp-movel .gp-kpis > div { flex: 1 1 0; min-width: 0; padding: 0 10px !important; }
+  .gp-movel .gp-kpis > div:first-child { padding-left: 0 !important; }
+  .gp-movel .gp-kpis .eyebrow { white-space: normal !important; line-height: 1.4; }
+  .gp-movel .gp-kpis .serif { font-size: 22px !important; }
+  .gp-movel .gp-cenas { overflow-x: auto; scrollbar-width: none; margin: 14px -14px 0 !important; padding: 0 14px 2px; }
+  .gp-movel .gp-cenas::-webkit-scrollbar { display: none; }
+  .gp-movel .gp-cenas > button { flex: none; min-height: 44px; font-size: 14px !important; white-space: nowrap; }
+  .gp-movel .gp-cenas > span[style*="flex: 1"] { display: none; }
+  .gp-movel .gp-cenas > .eyebrow { flex: none; }
+  .gp-movel .gp-mapa { position: relative !important; inset: auto !important; }
+  .gp-movel .gp-rodape { position: static !important; padding: 0 14px 28px; flex-wrap: wrap; gap: 10px !important; }
+  .gp-movel .gp-rodape > span:last-child { display: none; }
+}
+@media (max-width: 767px) { .gp-modo { display: none !important; } }
+
+/* ---------- Teses ---------- */
+@media (max-width: 767px) {
+  .ts { padding: 22px 14px 48px !important; }
+  .ts-cab { flex-direction: column; align-items: flex-start !important; gap: 12px !important; margin-bottom: 20px !important; }
+  .ts-cab .eyebrow { flex-wrap: wrap; }
+  .ts-titulo { font-size: 32px !important; }
+  .ts-sub { font-size: 15px !important; }
+  .ts-chips { gap: 8px !important; margin-bottom: 20px !important; }
+  .ts-chip { min-height: 44px; font-size: 14px !important; white-space: nowrap; }
+  .ts-grade { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .ts-card { padding: 20px 16px 18px !important; }
+  .ts-card h2 { font-size: 26px !important; }
+  .ts-nums > div + div { padding-left: 10px !important; }
+  .ts-nums .v { font-size: 22px !important; }
+  .ts-leg { font-size: 13px !important; }
+  .ts-voltar { min-height: 44px; margin-bottom: 10px !important; }
+  .ts-hero { padding: 24px 18px 22px !important; gap: 22px !important; }
+  .ts-hero h1 { font-size: 38px !important; }
+  .ts-hero-nums .v { font-size: 28px !important; }
+  .ts-secao { margin-top: 32px !important; }
+  .ts-secao h3 { font-size: 26px !important; }
+  .ts-bloco { padding: 18px 14px !important; }
+  .ts-linha { grid-template-columns: 84px minmax(0, 1fr) 70px !important; gap: 10px !important; }
+  .ts-julg .j { grid-template-columns: 1fr !important; gap: 4px !important; }
+  .ts-julg .o { text-align: left !important; }
+  .ts-proc { grid-template-columns: minmax(0, 1fr) auto !important; gap: 6px 12px !important; padding: 14px !important; }
+  .ts-proc > :last-child { display: none; }
+  .ts-pcf li, .ts-ref .t { font-size: 15px !important; }
+}
+
+/* ---------- toque (celular e tablet): alvos de 44 px ---------- */
+@media (max-width: 1023px) {
+  .ap-logo { min-height: 44px; min-width: 44px; display: flex; align-items: center; }
+  .ap-cart { min-height: 44px; }
+  .ts-chip, .ct-chip, .ts-voltar { min-height: 44px; }
+  .gp-modo button { min-height: 44px; }
+  .lp-btn { min-height: 44px; }
+  .lp-btn.peq { min-height: 44px; }
+  .ts-cab .eyebrow { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .lp-range { height: 44px !important; margin-top: 6px !important; }
+}

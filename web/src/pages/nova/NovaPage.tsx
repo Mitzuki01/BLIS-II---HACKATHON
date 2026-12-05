@@ -38,20 +38,20 @@ const IcArquivo = () => <Ic t={34}><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4
 function TrilhoPassos({ atual }: { atual: string }) {
   const iAtual = TRILHO.findIndex(t => t.id === atual)
   return (
-    <ol style={{ display: 'flex', gap: 0, listStyle: 'none', margin: 0, padding: 0 }} aria-label="Etapas da nova análise">
+    <ol className="nv-trilho" style={{ display: 'flex', gap: 0, listStyle: 'none', margin: 0, padding: 0 }} aria-label="Etapas da nova análise">
       {TRILHO.map((t, i) => {
         const feito = i < iAtual, ativo = i === iAtual
         return (
-          <li key={t.id} style={{ display: 'flex', alignItems: 'center' }} aria-current={ativo ? 'step' : undefined}>
+          <li key={t.id} className={ativo ? 'ativo' : undefined} style={{ display: 'flex', alignItems: 'center' }} aria-current={ativo ? 'step' : undefined}>
             <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 4px' }}>
               <span className="mono" style={{ fontSize: 11, color: ativo ? 'var(--champ)' : feito ? 'var(--gelo-2)' : 'var(--gelo-3)', transition: 'color var(--t-base) var(--ease)' }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span style={{ fontSize: 13.5, color: ativo ? 'var(--porc)' : feito ? 'var(--gelo-2)' : 'var(--gelo-3)', transition: 'color var(--t-base) var(--ease)' }}>{t.rotulo}</span>
+              <span className="nv-trilho-rot" style={{ fontSize: 13.5, color: ativo ? 'var(--porc)' : feito ? 'var(--gelo-2)' : 'var(--gelo-3)', transition: 'color var(--t-base) var(--ease)' }}>{t.rotulo}</span>
               {ativo && <motion.span layoutId="nv-passo" transition={mola} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1.5, background: 'var(--champ)' }} />}
             </span>
             {i < TRILHO.length - 1 && (
-              <span style={{ width: 44, height: 1, margin: '0 14px', background: 'var(--linhaE)', position: 'relative', overflow: 'hidden' }}>
+              <span className="nv-trilho-sep" style={{ width: 44, height: 1, margin: '0 14px', background: 'var(--linhaE)', position: 'relative', overflow: 'hidden' }}>
                 <motion.span initial={false} animate={{ scaleX: feito ? 1 : 0 }} transition={suave('lento')}
                   style={{ position: 'absolute', inset: 0, background: 'var(--gelo-2)', transformOrigin: 'left' }} />
               </span>
@@ -265,7 +265,7 @@ export default function NovaPage() {
   return (
     <div className="nv-pagina">
       <Arcos />
-      <div style={{ position: 'relative', padding: '28px clamp(24px, 4vw, 56px) 56px', maxWidth: 1440, margin: '0 auto' }}>
+      <div className="nv-miolo" style={{ position: 'relative', padding: '28px clamp(24px, 4vw, 56px) 56px', maxWidth: 1440, margin: '0 auto' }}>
         <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', marginBottom: 36 }}>
           <span className="eyebrow" style={{ color: 'var(--gelo-2)' }}>Nova análise</span>
           <LayoutGroup id="trilho-passos"><TrilhoPassos atual={passo === 'leitura' && fim ? 'resultado' : passo} /></LayoutGroup>
@@ -273,12 +273,12 @@ export default function NovaPage() {
 
         <AnimatePresence mode="wait">
           {passo === 'perfil' && (
-            <motion.section key="perfil" {...trocaPasso} className="nv-cartao" style={{ maxWidth: 880, margin: '0 auto', padding: 'clamp(32px, 5vw, 64px)' }}>
+            <motion.section key="perfil" {...trocaPasso} className="nv-cartao nv-passo" style={{ maxWidth: 880, margin: '0 auto', padding: 'clamp(32px, 5vw, 64px)' }}>
               <PassoPerfil perfil={perfil} setPerfil={setPerfil} nome={nome} setNome={setNome} seguir={() => setPasso('envio')} />
             </motion.section>
           )}
           {passo === 'envio' && perfil && (
-            <motion.section key="envio" {...trocaPasso} className="nv-cartao" style={{ maxWidth: 880, margin: '0 auto', padding: 'clamp(32px, 5vw, 64px)' }}>
+            <motion.section key="envio" {...trocaPasso} className="nv-cartao nv-passo" style={{ maxWidth: 880, margin: '0 auto', padding: 'clamp(32px, 5vw, 64px)' }}>
               <PassoEnvio perfil={perfil} nome={nome} files={files} setFiles={f => { setFiles(f); setErroEnvio(null) }} voltar={() => setPasso('perfil')}
                 ler={ler} erroEnvio={erroEnvio} enviando={enviando} />
             </motion.section>

@@ -40,7 +40,7 @@ export function Marca({ cor = 'var(--porc)' }: { cor?: string }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, color: cor }}>
       <LogoBaliza tamanho={30} />
-      <span className="serif" style={{ fontSize: 24, letterSpacing: '.01em' }}>Baliza</span>
+      <span className="serif marca-nome" style={{ fontSize: 24, letterSpacing: '.01em' }}>Baliza</span>
     </span>
   )
 }
@@ -58,12 +58,12 @@ export default function AppShell() {
 
   return (
     <Ctx.Provider value={{ carteira, setCarteira, abrirProcesso, oab: 'SP100001' }}>
-      <div style={{ display: 'grid', gridTemplateRows: '64px 1fr', height: '100%' }}>
-        <header className="moldura" style={{ display: 'flex', alignItems: 'center', gap: 28, padding: '0 28px', borderBottom: '1px solid var(--linhaE)', zIndex: 5 }}>
-          <button onClick={() => nav('/')} style={{ background: 'none', border: 0, padding: 0 }}><Marca /></button>
-          <nav style={{ display: 'flex', gap: 4 }}>
+      <div className="ap" style={{ display: 'grid', gridTemplateRows: '64px 1fr', height: '100%' }}>
+        <header className="moldura ap-cab" style={{ display: 'flex', alignItems: 'center', gap: 28, padding: '0 28px', borderBottom: '1px solid var(--linhaE)', zIndex: 5 }}>
+          <button className="ap-logo" onClick={() => nav('/')} aria-label="Baliza, página inicial" style={{ background: 'none', border: 0, padding: 0 }}><Marca /></button>
+          <nav className="ap-nav" style={{ display: 'flex', gap: 4 }}>
             {NAV.map(n => (
-              <NavLink key={n.to} to={n.to} end={n.fim} style={({ isActive }) => ({
+              <NavLink key={n.to} to={n.to} end={n.fim} className="ap-aba" style={({ isActive }) => ({
                 padding: '8px 14px', textDecoration: 'none', fontSize: 14, position: 'relative',
                 color: isActive ? 'var(--porc)' : 'var(--gelo-2)', transition: 'color var(--t-rapido) var(--ease)',
               })}>
@@ -72,15 +72,15 @@ export default function AppShell() {
               </NavLink>
             ))}
           </nav>
-          <div style={{ flex: 1 }} />
-          <select value={carteira ?? ''} onChange={e => setCarteira(e.target.value || undefined)}
+          <div className="ap-esp" style={{ flex: 1 }} />
+          <select className="ap-cart" aria-label="Carteira" value={carteira ?? ''} onChange={e => setCarteira(e.target.value || undefined)}
             style={{ background: 'transparent', color: 'var(--gelo)', border: '1px solid var(--linhaE)', padding: '7px 10px', fontSize: 13 }}>
             <option value="" style={{ color: '#000' }}>Todas as carteiras</option>
             {carteiras.map(c => <option key={c.id} value={c.id} style={{ color: '#000' }}>{c.nome}</option>)}
           </select>
-          <span className="eyebrow" style={{ color: 'var(--champ)', border: '1px solid rgba(210,190,140,.4)', padding: '5px 9px' }}>Confidencial · uso do comprador</span>
+          <span className="eyebrow ap-selo" style={{ color: 'var(--champ)', border: '1px solid rgba(210,190,140,.4)', padding: '5px 9px' }}>Confidencial · uso do comprador</span>
         </header>
-        <main className="escuro" style={{ position: 'relative', overflow: 'auto', background: 'var(--veludo)' }}>
+        <main className="escuro ap-main" style={{ position: 'relative', overflow: 'auto', background: 'var(--veludo)' }}>
           <Outlet />
         </main>
       </div>
