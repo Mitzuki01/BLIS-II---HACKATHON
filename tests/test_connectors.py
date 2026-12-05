@@ -102,7 +102,7 @@ def test_basalto_mock_buscar_por_cnj():
 
 
 def test_basalto_mock_listar_carteira():
-    cli = basalto.BasaltoClient()
+    cli = basalto.BasaltoClient(url="")  # força mock mesmo com BASALTO_URL no ambiente
     carteira = cli.listar_carteira()
     assert len(carteira) == 2
     assert all(p.fonte == "basalto" for p in carteira)
