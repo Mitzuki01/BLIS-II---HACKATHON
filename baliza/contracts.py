@@ -177,6 +177,7 @@ class Processo(BaseModel):
     justificativa: Optional[str] = None
     campos: dict[str, Campo] = {}  # proveniência por campo: {"valor_causa": Campo(...), ...}
     lacunas: list[str] = []
+    avisos: list[str] = []
 
 
 class Escritorio(BaseModel):

@@ -134,7 +134,8 @@ O fundo escuro não fica liso (Josué, 02/dez). Duas texturas escolhidas, que se
 
 - **Princípios:** o movimento significa algo (chegou, é o próximo, é a prova, é nosso); mola criticamente amortecida, sem quique; texto entra na ordem de leitura e fica o tempo de ser lido; o dado se move (cada ponto é um processo, cada percentual chega como arco).
 - **Tokens:** rápido 250 ms, base 370 ms, marco 465 ms, lento 665 ms, câmera 1240 ms; curva `--bz-ease`.
-- **Fora:** brilho, 3D, neon, partícula decorativa, digitação letra a letra, quique, zoom de túnel.
+- **Fora:** brilho, neon, partícula decorativa, digitação letra a letra, quique, zoom de túnel.
+- **3D permitido** para visualização de dados (o grafo da ontologia na tela inicial): nós e arestas nas cores da marca, fundo aubergine, câmera com mola sem quique, sem brilho nem bloom. 3D decorativo continua fora.
 
 ### A assinatura animada (v2, "o arco")
 
