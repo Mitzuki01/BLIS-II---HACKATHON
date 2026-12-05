@@ -49,6 +49,8 @@ def _base() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
     arq_c, arq_t, arq_a = base / "carteiras.json", base / "teses.json", base / "advogados.json"
     if arq_c.exists() and arq_t.exists():
         carteiras = [Carteira(**x) for x in json.loads(arq_c.read_text(encoding="utf-8"))]
+        if os.environ.get("BALIZA_SEED_VAZIO", "").lower() in ("1", "true", "sim"):
+            carteiras = []  # demo: começa sem carteiras/processos; mantém catálogo de teses (jurimetria) e advogados
         teses = [Tese(**x) for x in json.loads(arq_t.read_text(encoding="utf-8"))]
         advs = [Advogado(**x) for x in json.loads(arq_a.read_text(encoding="utf-8"))] if arq_a.exists() else []
         return carteiras, teses, advs
