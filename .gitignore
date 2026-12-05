@@ -14,3 +14,7 @@ data/processado/
 # segredos — nunca commitar
 .env
 *.pem
+
+.venv/
+*.egg-info/
+requirements-local.txt

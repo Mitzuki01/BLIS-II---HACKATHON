@@ -1,0 +1,31 @@
+[project]
+name = "baliza"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "neo4j>=5.20",
+  "mcp>=2.3,<3",
+  "boto3>=1.35",
+  "pymupdf>=1.24",
+  "openpyxl>=3.1",
+  "httpx>=0.27",
+  "python-multipart>=0.0.9",
+  "sse-starlette>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "reportlab>=4", "pillow>=10"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["baliza*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
