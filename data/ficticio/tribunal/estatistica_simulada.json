@@ -1,0 +1,12 @@
+{
+ "simulado": true,
+ "fonte": "tabela interna da demo - NAO e dado real",
+ "taxa_condenacao_por_tese": {
+  "negativacao-indevida": 62,
+  "cobranca-cartao-loja": 58,
+  "atraso-entrega": 44,
+  "vicio-produto": 55,
+  "cancelamento-estorno": 60,
+  "juros-cartao": 35
+ }
+}

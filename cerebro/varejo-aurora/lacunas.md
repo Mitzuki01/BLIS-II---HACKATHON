@@ -1,0 +1,44 @@
+# Lacunas — o que falta e de quem pedir
+
+- **P-19** (aviso): texto dos autos contem tentativa de instrucao — ignorada como dado
+- **P-39** (documento): autos digitalizados sem camada de texto (OCR nao executado)
+- **P-01** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-01** (documento): falta replica — pedir ao escritorio anterior
+- **P-02** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-02** (documento): falta replica — pedir ao escritorio anterior
+- **P-03** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-03** (documento): falta replica — pedir ao escritorio anterior
+- **P-05** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-05** (documento): falta replica — pedir ao escritorio anterior
+- **P-06** (documento): falta sentenca — pedir ao escritorio anterior
+- **P-17** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-08** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-08** (documento): falta replica — pedir ao escritorio anterior
+- **P-11** (documento): falta replica — pedir ao escritorio anterior
+- **P-14** (documento): falta procuracao — pedir ao escritorio anterior
+- **P-14** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-14** (documento): falta replica — pedir ao escritorio anterior
+- **P-12** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-12** (documento): falta replica — pedir ao escritorio anterior
+- **P-19** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-19** (documento): falta replica — pedir ao escritorio anterior
+- **P-21** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-21** (documento): falta replica — pedir ao escritorio anterior
+- **P-22** (documento): falta sentenca — pedir ao escritorio anterior
+- **P-26** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-26** (documento): falta replica — pedir ao escritorio anterior
+- **P-27** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-27** (documento): falta replica — pedir ao escritorio anterior
+- **P-29** (documento): falta sentenca — pedir ao escritorio anterior
+- **P-30** (documento): falta procuracao — pedir ao escritorio anterior
+- **P-30** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-30** (documento): falta replica — pedir ao escritorio anterior
+- **P-33** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-33** (documento): falta replica — pedir ao escritorio anterior
+- **P-34** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-34** (documento): falta replica — pedir ao escritorio anterior
+- **P-39** (documento): falta autos legiveis — pedir ao escritorio anterior
+- **P-40** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-40** (documento): falta replica — pedir ao escritorio anterior
+- **P-38** (documento): falta contestacao — pedir ao escritorio anterior
+- **P-38** (documento): falta replica — pedir ao escritorio anterior

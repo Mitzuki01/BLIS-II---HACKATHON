@@ -1,0 +1,3086 @@
+{
+ "execucao_id": "exec-2026-12-05-01",
+ "gerado_em": "2026-12-05T09:00:00-03:00",
+ "cliente": "Varejo Aurora S.A.",
+ "escritorio_anterior": "Moura & Teles Advogados",
+ "processos": [
+  {
+   "id": "P-01",
+   "cnj": "2758018-21.2022.8.26.0100",
+   "autor": "Maria Souza Campos",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "2a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "conhecimento",
+   "valorCausa": 15000,
+   "dataAjuizamento": "2022-01-03",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 5000,
+   "notaAnterior": "juiza costuma fixar dano moral em 5k",
+   "linha": 2,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L2",
+    "doc-0a971110#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese negativacao-indevida na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-0a971110#p1",
+    "partes": "doc-0a971110#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-0a971110#p2",
+    "avaliacao_anterior": "planilha#L2",
+    "nota_anterior": "planilha#L2"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-02",
+   "cnj": "3803326-56.2023.8.26.0100",
+   "autor": "Maria Souza Campos",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "2a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "conhecimento",
+   "valorCausa": 22000,
+   "dataAjuizamento": "2023-04-10",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 7500,
+   "notaAnterior": "juiza costuma fixar dano moral em 5k",
+   "linha": 2,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L2",
+    "doc-6abda751#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese negativacao-indevida na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-6abda751#p1",
+    "partes": "doc-6abda751#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-6abda751#p2",
+    "avaliacao_anterior": "planilha#L2",
+    "nota_anterior": "planilha#L2"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-03",
+   "cnj": "4848634-91.2024.8.26.0100",
+   "autor": "Jose Ferreira Lima",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "2a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "conhecimento",
+   "valorCausa": 18000,
+   "dataAjuizamento": "2024-07-17",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 6500,
+   "notaAnterior": "juiza costuma fixar dano moral em 5k",
+   "linha": 4,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L4",
+    "doc-d747b9c7#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese negativacao-indevida na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-d747b9c7#p1",
+    "partes": "doc-d747b9c7#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-d747b9c7#p2",
+    "avaliacao_anterior": "planilha#L4",
+    "nota_anterior": "planilha#L4"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-05",
+   "cnj": "5901861-10.2025.8.26.0100",
+   "autor": "Paula Regina Alves",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "conhecimento",
+   "valorCausa": 25000,
+   "dataAjuizamento": "2025-10-24",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "60%",
+   "provisaoAnterior": 9000,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 6,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L6",
+    "doc-baed79a4#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [
+    {
+     "tipo": "audiencia",
+     "data": "2026-12-15",
+     "texto": "audiencia de conciliacao"
+    }
+   ],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese negativacao-indevida na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "urgencia ativa: audiencia de conciliacao"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-baed79a4#p1",
+    "partes": "doc-baed79a4#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-baed79a4#p2",
+    "avaliacao_anterior": "planilha#L6",
+    "nota_anterior": "planilha#L6"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "alinhado (+/-5pp)"
+  },
+  {
+   "id": "P-06",
+   "cnj": "6947169-58.2022.8.26.0100",
+   "autor": "Rita de Cassia Prado",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "sentenca",
+   "valorCausa": 20000,
+   "dataAjuizamento": "2022-01-04",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 7000,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 7,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L7",
+    "doc-463e72cc#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca"
+    ],
+    "faltantes": [
+     "sentenca"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 80,
+    "justificativa": "Tese negativacao-indevida na fase sentenca; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "sentenca desfavoravel em 1a instancia",
+     "jurimetria da tese desfavoravel (62% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-463e72cc#p1",
+    "partes": "doc-463e72cc#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-463e72cc#p2",
+    "avaliacao_anterior": "planilha#L7",
+    "nota_anterior": "planilha#L7"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-07",
+   "cnj": "7992477-93.2023.8.26.0100",
+   "autor": "Helio Martins",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "encerrado",
+   "valorCausa": 14000,
+   "dataAjuizamento": "2023-04-11",
+   "desfecho": "perda",
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 5000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 8,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L8",
+    "doc-a05fe43b#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: perda.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-a05fe43b#p1",
+    "partes": "doc-a05fe43b#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-a05fe43b#p2",
+    "avaliacao_anterior": "planilha#L8",
+    "nota_anterior": "planilha#L8"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-17",
+   "cnj": "9037785-31.2024.8.26.0100",
+   "autor": "Nadia Regina Falcao",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "conhecimento",
+   "valorCausa": 30000,
+   "dataAjuizamento": "2024-07-18",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 10500,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 9,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L9",
+    "doc-25752b4f#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [
+    {
+     "tipo": "prazo",
+     "data": "2026-12-22",
+     "texto": "prazo para replica"
+    }
+   ],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese negativacao-indevida na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "urgencia ativa: prazo para replica"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-25752b4f#p1",
+    "partes": "doc-25752b4f#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-25752b4f#p2",
+    "avaliacao_anterior": "planilha#L9",
+    "nota_anterior": "planilha#L9"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-09",
+   "cnj": "1083093-20.2025.8.26.0100",
+   "autor": "Sandra Bueno",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "encerrado",
+   "valorCausa": 16000,
+   "dataAjuizamento": "2025-10-25",
+   "desfecho": "acordo",
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 5500,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 10,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L10",
+    "doc-40c516d9#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: acordo.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-40c516d9#p1",
+    "partes": "doc-40c516d9#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-40c516d9#p2",
+    "avaliacao_anterior": "planilha#L10",
+    "nota_anterior": "planilha#L10"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-10",
+   "cnj": "2057130-45.2022.8.26.0100",
+   "autor": "Claudio Reis",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "7a Vara Civel do Foro Regional de Pinheiros",
+   "classe": "Procedimento Comum Civel",
+   "tese": "negativacao-indevida",
+   "fase": "encerrado",
+   "valorCausa": 11000,
+   "dataAjuizamento": "2022-01-05",
+   "desfecho": "vitoria",
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 4000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 11,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L11",
+    "doc-537a5519#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: vitoria.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-537a5519#p1",
+    "partes": "doc-537a5519#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-537a5519#p2",
+    "avaliacao_anterior": "planilha#L11",
+    "nota_anterior": "planilha#L11"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-08",
+   "cnj": "3149952-63.2023.8.26.0100",
+   "autor": "Debora Anhaia",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "7a Vara Civel do Foro Regional de Pinheiros",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "conhecimento",
+   "valorCausa": 19000,
+   "dataAjuizamento": "2023-04-12",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 6500,
+   "notaAnterior": "testemunha do autor e ex-empregado",
+   "linha": 12,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L12",
+    "doc-a22dfb9e#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 50,
+    "justificativa": "Tese cobranca-cartao-loja na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-a22dfb9e#p1",
+    "partes": "doc-a22dfb9e#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-a22dfb9e#p2",
+    "avaliacao_anterior": "planilha#L12",
+    "nota_anterior": "planilha#L12"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-11",
+   "cnj": "4139827-37.2024.8.26.0100",
+   "autor": "Marcos Paulo Estrela",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "conhecimento",
+   "valorCausa": 27000,
+   "dataAjuizamento": "2024-07-19",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 9500,
+   "notaAnterior": "reu alegou vicio sanitario sem prova",
+   "linha": 13,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L13",
+    "doc-d91aa041#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [
+    {
+     "tipo": "prazo",
+     "data": "2026-12-09",
+     "texto": "contestacao em curso"
+    }
+   ],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 50,
+    "justificativa": "Tese cobranca-cartao-loja na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "urgencia ativa: contestacao em curso"
+    ],
+    "limitacoes": [
+     "documentos faltantes: replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-d91aa041#p1",
+    "partes": "doc-d91aa041#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-d91aa041#p2",
+    "avaliacao_anterior": "planilha#L13",
+    "nota_anterior": "planilha#L13"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-13",
+   "cnj": "5193054-53.2025.8.26.0100",
+   "autor": "Lucia Ferraz",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "7a Vara Civel do Foro Regional de Pinheiros",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "recurso",
+   "valorCausa": 45000,
+   "dataAjuizamento": "2025-10-26",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "60%",
+   "provisaoAnterior": 15500,
+   "notaAnterior": "testemunha do autor e ex-empregado",
+   "linha": 14,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L14",
+    "doc-cee6e65e#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 60,
+    "justificativa": "Tese cobranca-cartao-loja na fase recurso; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "jurimetria da tese desfavoravel (58% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-cee6e65e#p1",
+    "partes": "doc-cee6e65e#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-cee6e65e#p2",
+    "avaliacao_anterior": "planilha#L14",
+    "nota_anterior": "planilha#L14"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "alinhado (+/-0pp)"
+  },
+  {
+   "id": "P-14",
+   "cnj": "6238362-04.2022.8.26.0100",
+   "autor": "Otavio Menezes",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "7a Vara Civel do Foro Regional de Pinheiros",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "conhecimento",
+   "valorCausa": 21000,
+   "dataAjuizamento": "2022-01-06",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "alto",
+   "provisaoAnterior": 7500,
+   "notaAnterior": "falta procuracao atualizada",
+   "linha": 15,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L15",
+    "doc-662644b5#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "procuracao",
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": true,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 50,
+    "justificativa": "Tese cobranca-cartao-loja na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "representacao irregular: procuracao ausente"
+    ],
+    "limitacoes": [
+     "documentos faltantes: procuracao, contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-662644b5#p1",
+    "partes": "doc-662644b5#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-662644b5#p2",
+    "avaliacao_anterior": "planilha#L15",
+    "nota_anterior": "planilha#L15"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-15",
+   "cnj": "7283670-39.2023.8.26.0100",
+   "autor": "Cintia Rabelo",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "7a Vara Civel do Foro Regional de Pinheiros",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "encerrado",
+   "valorCausa": 16000,
+   "dataAjuizamento": "2023-04-13",
+   "desfecho": "perda",
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 5500,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 16,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L16",
+    "doc-de5bf20c#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: perda.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-de5bf20c#p1",
+    "partes": "doc-de5bf20c#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-de5bf20c#p2",
+    "avaliacao_anterior": "planilha#L16",
+    "nota_anterior": "planilha#L16"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-16",
+   "cnj": "8328978-74.2024.8.26.0100",
+   "autor": "Fabio Castilho",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "7a Vara Civel do Foro Regional de Pinheiros",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "encerrado",
+   "valorCausa": 23000,
+   "dataAjuizamento": "2024-07-20",
+   "desfecho": "perda",
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 8000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 17,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L17",
+    "doc-634899e9#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: perda.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-634899e9#p1",
+    "partes": "doc-634899e9#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-634899e9#p2",
+    "avaliacao_anterior": "planilha#L17",
+    "nota_anterior": "planilha#L17"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-18",
+   "cnj": "9382205-90.2025.8.26.0100",
+   "autor": "Nair Domingues",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "cumprimento",
+   "valorCausa": 38000,
+   "dataAjuizamento": "2025-10-27",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 13500,
+   "notaAnterior": "planilha conferida com cliente em out/26",
+   "linha": 18,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L18",
+    "doc-3c3cb497#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "pedido de cumprimento",
+     "calculo",
+     "certidao de penhora"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 85,
+    "justificativa": "Tese cobranca-cartao-loja na fase cumprimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "jurimetria da tese desfavoravel (58% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-3c3cb497#p1",
+    "partes": "doc-3c3cb497#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-3c3cb497#p2",
+    "avaliacao_anterior": "planilha#L18",
+    "nota_anterior": "planilha#L18"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-20",
+   "cnj": "1364161-50.2022.8.26.0100",
+   "autor": "Eduardo Salim",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cobranca-cartao-loja",
+   "fase": "encerrado",
+   "valorCausa": 15000,
+   "dataAjuizamento": "2022-01-07",
+   "desfecho": "vitoria",
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 5000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 19,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L19",
+    "doc-fdf9b381#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: vitoria.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-fdf9b381#p1",
+    "partes": "doc-fdf9b381#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-fdf9b381#p2",
+    "avaliacao_anterior": "planilha#L19",
+    "nota_anterior": "planilha#L19"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-12",
+   "cnj": "2409469-85.2023.8.26.0100",
+   "autor": "Tereza Nogueira",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "conhecimento",
+   "valorCausa": 32000,
+   "dataAjuizamento": "2023-04-14",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 11000,
+   "notaAnterior": "reu alegou vicio sanitario sem prova",
+   "linha": 20,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L20",
+    "doc-29dc8ea5#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 45,
+    "justificativa": "Tese atraso-entrega na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-29dc8ea5#p1",
+    "partes": "doc-29dc8ea5#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-29dc8ea5#p2",
+    "avaliacao_anterior": "planilha#L20",
+    "nota_anterior": "planilha#L20"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-19",
+   "cnj": "3502291-06.2024.8.26.0100",
+   "autor": "Igor Vasques",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "conhecimento",
+   "valorCausa": 28000,
+   "dataAjuizamento": "2024-07-21",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 10000,
+   "notaAnterior": "reu alegou vicio sanitario sem prova",
+   "linha": 21,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L21",
+    "doc-ee18b56a#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 45,
+    "justificativa": "Tese atraso-entrega na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-ee18b56a#p1",
+    "partes": "doc-ee18b56a#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-ee18b56a#p2",
+    "avaliacao_anterior": "planilha#L21",
+    "nota_anterior": "planilha#L21"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-21",
+   "cnj": "4484247-96.2025.8.26.0100",
+   "autor": "Marli Pontes",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "conhecimento",
+   "valorCausa": 24000,
+   "dataAjuizamento": "2025-10-28",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 8500,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 22,
+   "statusConciliacao": "provavel",
+   "conciliacaoMotivo": "CNJ da planilha difere em 1 digito do tribunal; mesma vara e mesma autora.",
+   "conciliacaoFontes": [
+    "planilha#L22",
+    "doc-24c2ac61#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 45,
+    "justificativa": "Tese atraso-entrega na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-24c2ac61#p1",
+    "partes": "doc-24c2ac61#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-24c2ac61#p2",
+    "avaliacao_anterior": "planilha#L22",
+    "nota_anterior": "planilha#L22"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-22",
+   "cnj": "5529555-47.2022.8.26.0100",
+   "autor": "Renato Abib",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "sentenca",
+   "valorCausa": 35000,
+   "dataAjuizamento": "2022-01-08",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 12000,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 23,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L23",
+    "doc-e831f7d2#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca"
+    ],
+    "faltantes": [
+     "sentenca"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 15,
+    "justificativa": "Tese atraso-entrega na fase sentenca; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "sentenca favoravel em 1a instancia",
+     "jurimetria da tese mais favoravel (44% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-e831f7d2#p1",
+    "partes": "doc-e831f7d2#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-e831f7d2#p2",
+    "avaliacao_anterior": "planilha#L23",
+    "nota_anterior": "planilha#L23"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-23",
+   "cnj": "6574863-82.2023.8.26.0100",
+   "autor": "Silvia Otero",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "recurso",
+   "valorCausa": 41000,
+   "dataAjuizamento": "2023-04-15",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "60%",
+   "provisaoAnterior": 14500,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 24,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L24",
+    "doc-0447376c#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese atraso-entrega na fase recurso; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-0447376c#p1",
+    "partes": "doc-0447376c#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-0447376c#p2",
+    "avaliacao_anterior": "planilha#L24",
+    "nota_anterior": "planilha#L24"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "alinhado (+/-5pp)"
+  },
+  {
+   "id": "P-24",
+   "cnj": "7620171-20.2024.8.26.0100",
+   "autor": "Jorge Baldo",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "encerrado",
+   "valorCausa": 19000,
+   "dataAjuizamento": "2024-07-22",
+   "desfecho": "acordo",
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 6500,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 25,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L25",
+    "doc-685347de#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: acordo.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-685347de#p1",
+    "partes": "doc-685347de#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-685347de#p2",
+    "avaliacao_anterior": "planilha#L25",
+    "nota_anterior": "planilha#L25"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-25",
+   "cnj": "8665479-55.2025.8.26.0100",
+   "autor": "Adriana Klug",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "atraso-entrega",
+   "fase": "encerrado",
+   "valorCausa": 26000,
+   "dataAjuizamento": "2025-10-29",
+   "desfecho": "vitoria",
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 9000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 26,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L26",
+    "doc-e4f661be#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: vitoria.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-e4f661be#p1",
+    "partes": "doc-e4f661be#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-e4f661be#p2",
+    "avaliacao_anterior": "planilha#L26",
+    "nota_anterior": "planilha#L26"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-26",
+   "cnj": "9710787-06.2022.8.26.0100",
+   "autor": "Vicente Sales",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "vicio-produto",
+   "fase": "conhecimento",
+   "valorCausa": 14000,
+   "dataAjuizamento": "2022-01-09",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 5000,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 27,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L27",
+    "doc-1947f5b6#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 50,
+    "justificativa": "Tese vicio-produto na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-1947f5b6#p1",
+    "partes": "doc-1947f5b6#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-1947f5b6#p2",
+    "avaliacao_anterior": "planilha#L27",
+    "nota_anterior": "planilha#L27"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-27",
+   "cnj": "1756095-92.2023.8.26.0100",
+   "autor": "Patricia Munhoz",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "vicio-produto",
+   "fase": "conhecimento",
+   "valorCausa": 17500,
+   "dataAjuizamento": "2023-04-16",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 6000,
+   "notaAnterior": "cliente autoriza acordo ate 3k nessa tese",
+   "linha": 28,
+   "statusConciliacao": "conflito",
+   "conciliacaoMotivo": "Planilha diz 'ativo'; tribunal diz arquivado em 2026-08-01.",
+   "conciliacaoFontes": [
+    "planilha#L28",
+    "doc-f684bf14#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 50,
+    "justificativa": "Tese vicio-produto na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-f684bf14#p1",
+    "partes": "doc-f684bf14#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-f684bf14#p2",
+    "avaliacao_anterior": "planilha#L28",
+    "nota_anterior": "planilha#L28"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-29",
+   "cnj": "2809322-11.2024.8.26.0100",
+   "autor": "Leandro Farias",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "11a Vara Civel de Santo Amaro",
+   "classe": "Procedimento Comum Civel",
+   "tese": "vicio-produto",
+   "fase": "sentenca",
+   "valorCausa": 21000,
+   "dataAjuizamento": "2024-07-23",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "alto",
+   "provisaoAnterior": 7500,
+   "notaAnterior": "preposto: Carla, loja Tatuape",
+   "linha": 29,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L29",
+    "doc-f9cd04fb#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca"
+    ],
+    "faltantes": [
+     "sentenca"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 80,
+    "justificativa": "Tese vicio-produto na fase sentenca; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "sentenca desfavoravel em 1a instancia",
+     "jurimetria da tese desfavoravel (55% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-f9cd04fb#p1",
+    "partes": "doc-f9cd04fb#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-f9cd04fb#p2",
+    "avaliacao_anterior": "planilha#L29",
+    "nota_anterior": "planilha#L29"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-30",
+   "cnj": "3783359-23.2025.8.26.0100",
+   "autor": "Carla Bezerra",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "vicio-produto",
+   "fase": "conhecimento",
+   "valorCausa": 12000,
+   "dataAjuizamento": "2025-10-03",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "",
+   "provisaoAnterior": 4000,
+   "notaAnterior": "falta procuracao atualizada",
+   "linha": 30,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L30",
+    "doc-e9392cff#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "procuracao",
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": true,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 50,
+    "justificativa": "Tese vicio-produto na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "representacao irregular: procuracao ausente"
+    ],
+    "limitacoes": [
+     "documentos faltantes: procuracao, contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-e9392cff#p1",
+    "partes": "doc-e9392cff#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-e9392cff#p2",
+    "avaliacao_anterior": "planilha#L30",
+    "nota_anterior": "planilha#L30"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-31",
+   "cnj": "4828667-71.2022.8.26.0100",
+   "autor": "Rodrigo Assis",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "vicio-produto",
+   "fase": "encerrado",
+   "valorCausa": 16000,
+   "dataAjuizamento": "2022-01-10",
+   "desfecho": "perda",
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 5500,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 31,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L31",
+    "doc-7223352e#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: perda.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-7223352e#p1",
+    "partes": "doc-7223352e#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-7223352e#p2",
+    "avaliacao_anterior": "planilha#L31",
+    "nota_anterior": "planilha#L31"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-32",
+   "cnj": "5873975-09.2023.8.26.0100",
+   "autor": "Monica Tavares",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "vicio-produto",
+   "fase": "encerrado",
+   "valorCausa": 20000,
+   "dataAjuizamento": "2023-04-17",
+   "desfecho": "acordo",
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 7000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 32,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L32",
+    "doc-ee48d45a#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: acordo.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-ee48d45a#p1",
+    "partes": "doc-ee48d45a#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-ee48d45a#p2",
+    "avaliacao_anterior": "planilha#L32",
+    "nota_anterior": "planilha#L32"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-33",
+   "cnj": "6919283-44.2024.8.26.0100",
+   "autor": "Sergio Prates",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cancelamento-estorno",
+   "fase": "conhecimento",
+   "valorCausa": 9000,
+   "dataAjuizamento": "2024-07-24",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 3000,
+   "notaAnterior": "planilha conferida com cliente em out/26",
+   "linha": 33,
+   "statusConciliacao": "provavel",
+   "conciliacaoMotivo": "Sem numero na planilha; casado por partes + vara.",
+   "conciliacaoFontes": [
+    "planilha#L33",
+    "doc-d35792de#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese cancelamento-estorno na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-d35792de#p1",
+    "partes": "doc-d35792de#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-d35792de#p2",
+    "avaliacao_anterior": "planilha#L33",
+    "nota_anterior": "planilha#L33"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-34",
+   "cnj": "7964591-79.2025.8.26.0100",
+   "autor": "Eliane Duarte",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cancelamento-estorno",
+   "fase": "conhecimento",
+   "valorCausa": 11500,
+   "dataAjuizamento": "2025-10-04",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 4000,
+   "notaAnterior": "planilha conferida com cliente em out/26",
+   "linha": 34,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L34",
+    "doc-7f7c5520#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 55,
+    "justificativa": "Tese cancelamento-estorno na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-7f7c5520#p1",
+    "partes": "doc-7f7c5520#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-7f7c5520#p2",
+    "avaliacao_anterior": "planilha#L34",
+    "nota_anterior": "planilha#L34"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-35",
+   "cnj": "9009899-30.2022.8.26.0100",
+   "autor": "Bruno Medeiros",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "1a Vara Civel de Guarulhos",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cancelamento-estorno",
+   "fase": "recurso",
+   "valorCausa": 30000,
+   "dataAjuizamento": "2022-01-11",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 10500,
+   "notaAnterior": "planilha conferida com cliente em out/26",
+   "linha": 35,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L35",
+    "doc-cdaf2c58#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 65,
+    "justificativa": "Tese cancelamento-estorno na fase recurso; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "jurimetria da tese desfavoravel (60% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-cdaf2c58#p1",
+    "partes": "doc-cdaf2c58#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-cdaf2c58#p2",
+    "avaliacao_anterior": "planilha#L35",
+    "nota_anterior": "planilha#L35"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-37",
+   "cnj": "1063126-97.2023.8.26.0100",
+   "autor": "Aline Sartori",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "2a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cancelamento-estorno",
+   "fase": "encerrado",
+   "valorCausa": 13500,
+   "dataAjuizamento": "2023-04-18",
+   "desfecho": "perda",
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 4500,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 36,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L36",
+    "doc-c6ffaa28#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: perda.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-c6ffaa28#p1",
+    "partes": "doc-c6ffaa28#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-c6ffaa28#p2",
+    "avaliacao_anterior": "planilha#L36",
+    "nota_anterior": "planilha#L36"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-39",
+   "cnj": "2116353-16.2024.8.26.0100",
+   "autor": "Gustavo Reiner",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "5a Vara Civel do Foro Central",
+   "classe": "Procedimento Comum Civel",
+   "tese": "cancelamento-estorno",
+   "fase": "conhecimento",
+   "valorCausa": 8000,
+   "dataAjuizamento": "2024-07-25",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "",
+   "provisaoAnterior": 3000,
+   "notaAnterior": "falta procuracao atualizada",
+   "linha": 37,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L37",
+    "doc-0391a56e#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "autos legiveis"
+    ]
+   },
+   "semProcuracao": true,
+   "autosIlegivel": true,
+   "baliza": {
+    "status": "nao_estimavel",
+    "estimativa": null,
+    "justificativa": "Extrato indisponivel: autos digitalizados sem camada de texto.",
+    "limitacoes": [
+     "documento ilegivel"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-0391a56e#p1",
+    "partes": "doc-0391a56e#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-0391a56e#p2",
+    "avaliacao_anterior": "planilha#L37",
+    "nota_anterior": "planilha#L37"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-36",
+   "cnj": "3129985-30.2025.8.26.0100",
+   "autor": "Isabel Quintela",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "juros-cartao",
+   "fase": "encerrado",
+   "valorCausa": 52000,
+   "dataAjuizamento": "2025-10-05",
+   "desfecho": "vitoria",
+   "estrategico": null,
+   "avaliacaoAnterior": "remoto",
+   "provisaoAnterior": 18000,
+   "notaAnterior": "acordo oferecido antes da sentenca; cliente recusou",
+   "linha": 38,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L38",
+    "doc-9beae716#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "transito em julgado",
+     "certidao de arquivamento"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "encerrado",
+    "estimativa": null,
+    "justificativa": "Caso encerrado — desfecho: vitoria.",
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-9beae716#p1",
+    "partes": "doc-9beae716#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-9beae716#p2",
+    "avaliacao_anterior": "planilha#L38",
+    "nota_anterior": "planilha#L38"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-40",
+   "cnj": "4127779-95.2022.8.26.0100",
+   "autor": "Henrique Salles",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "juros-cartao",
+   "fase": "conhecimento",
+   "valorCausa": 61000,
+   "dataAjuizamento": "2022-01-12",
+   "desfecho": null,
+   "estrategico": null,
+   "avaliacaoAnterior": "possivel",
+   "provisaoAnterior": 21500,
+   "notaAnterior": "reu alegou vicio sanitario sem prova",
+   "linha": 39,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L39",
+    "doc-c8da10b4#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 30,
+    "justificativa": "Tese juros-cartao na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "evidencias": [
+     "jurimetria da tese mais favoravel (35% condenacao — simulado)"
+    ],
+    "limitacoes": [
+     "documentos faltantes: contestacao, replica"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-c8da10b4#p1",
+    "partes": "doc-c8da10b4#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-c8da10b4#p2",
+    "avaliacao_anterior": "planilha#L39",
+    "nota_anterior": "planilha#L39"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-38",
+   "cnj": "5220601-16.2023.8.26.0100",
+   "autor": "Ministerio Publico do Estado de Sao Paulo",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "3a Vara Civel de Osasco",
+   "classe": "Procedimento Comum Civel",
+   "tese": "estrategico",
+   "fase": "conhecimento",
+   "valorCausa": 500000,
+   "dataAjuizamento": "2023-04-19",
+   "desfecho": null,
+   "estrategico": "Acao civil publica - praticas do cartao da loja",
+   "avaliacaoAnterior": "",
+   "provisaoAnterior": 175000,
+   "notaAnterior": "reu alegou vicio sanitario sem prova",
+   "linha": null,
+   "statusConciliacao": "sem_par",
+   "conciliacaoMotivo": "Presente no tribunal; ausente na planilha e nos autos recebidos.",
+   "conciliacaoFontes": [
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao"
+    ],
+    "faltantes": [
+     "contestacao",
+     "replica"
+    ]
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "nao_estimavel",
+    "estimativa": null,
+    "justificativa": "Acao civil publica: objeto coletivo e fase prematura; sem suporte para estimar.",
+    "limitacoes": [
+     "objeto coletivo",
+     "sem desfechos comparaveis na carteira"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-8e7a590e#p1",
+    "partes": "doc-8e7a590e#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-8e7a590e#p2",
+    "avaliacao_anterior": "planilha#LNone",
+    "nota_anterior": "planilha#LNone"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-41",
+   "cnj": "6210476-87.2024.8.26.0100",
+   "autor": "Grupo Farma Entrega S.A.",
+   "reu": "Varejo Aurora S.A.",
+   "polo": "passivo",
+   "vara": "11a Vara Civel de Santo Amaro",
+   "classe": "Procedimento Comum Civel",
+   "tese": "estrategico",
+   "fase": "recurso",
+   "valorCausa": 1200000,
+   "dataAjuizamento": "2024-07-26",
+   "desfecho": null,
+   "estrategico": "Indenizatoria de alto valor - rescisao de contrato logistico",
+   "avaliacaoAnterior": "alto",
+   "provisaoAnterior": 15000,
+   "notaAnterior": "preposto: Carla, loja Tatuape",
+   "linha": 40,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L40",
+    "doc-52427b9f#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 70,
+    "justificativa": "Sentenca condenatoria em 1a instancia; provisao do anterior muito abaixo do exposto.",
+    "evidencias": [
+     "sentenca condenou em R$ 890 mil (doc#p31)"
+    ],
+    "limitacoes": [
+     "provisao anterior divergente — revisar"
+    ],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-52427b9f#p1",
+    "partes": "doc-52427b9f#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-52427b9f#p2",
+    "avaliacao_anterior": "planilha#L40",
+    "nota_anterior": "planilha#L40"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  },
+  {
+   "id": "P-42",
+   "cnj": "7255784-25.2025.8.26.0100",
+   "autor": "Varejo Aurora S.A.",
+   "reu": "Transportadora Eixo Norte Ltda.",
+   "polo": "ativo",
+   "vara": "11a Vara Civel de Santo Amaro",
+   "classe": "Procedimento Comum Civel",
+   "tese": "estrategico",
+   "fase": "cumprimento",
+   "valorCausa": 180000,
+   "dataAjuizamento": "2025-10-06",
+   "desfecho": null,
+   "estrategico": "Cobranca - cliente como autor (polo ativo)",
+   "avaliacaoAnterior": "provavel",
+   "provisaoAnterior": 63000,
+   "notaAnterior": "preposto: Carla, loja Tatuape",
+   "linha": 41,
+   "statusConciliacao": "casado",
+   "conciliacaoMotivo": "Numero normalizado igual nas 3 fontes.",
+   "conciliacaoFontes": [
+    "planilha#L41",
+    "doc-26d20e50#p1",
+    "tribunal#metadados"
+   ],
+   "urgencias": [],
+   "documentos": {
+    "presentes": [
+     "peticao inicial",
+     "documentos do autor",
+     "despacho inicial",
+     "certidao de citacao",
+     "procuracao",
+     "contestacao",
+     "replica",
+     "sentenca",
+     "apelacao",
+     "contrarrazoes",
+     "pedido de cumprimento",
+     "calculo",
+     "certidao de penhora"
+    ],
+    "faltantes": []
+   },
+   "semProcuracao": false,
+   "autosIlegivel": false,
+   "baliza": {
+    "status": "estimado",
+    "estimativa": 40,
+    "justificativa": "Polo ativo: execucao com penhora sobre faturamento; risco moderado de esvaziamento.",
+    "evidencias": [
+     "penhora deferida (tribunal#mov-410)"
+    ],
+    "limitacoes": [],
+    "versao": "v0"
+   },
+   "fontes": {
+    "cnj": "doc-26d20e50#p1",
+    "partes": "doc-26d20e50#p1 · capa",
+    "juizo": "tribunal#metadados",
+    "fase": "tribunal#metadados",
+    "valor_causa": "doc-26d20e50#p2",
+    "avaliacao_anterior": "planilha#L41",
+    "nota_anterior": "planilha#L41"
+   },
+   "atualizado_em": "2026-12-05T09:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+  }
+ ],
+ "teses": {
+  "negativacao-indevida": {
+   "questao": "Inclusao indevida em cadastro de inadimplentes",
+   "argumento": "Falha na notificacao previa (art. 54 CDC) e inscricao sem divida correspondente.",
+   "peca_modelo": "contestacao do P-01",
+   "stat_tribunal": 62,
+   "base_risco": 55,
+   "processos": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-05",
+    "P-06",
+    "P-07",
+    "P-17",
+    "P-09",
+    "P-10"
+   ],
+   "n": 9,
+   "encerrados": 3,
+   "desfavoraveis": 2,
+   "taxa": "desfavoravel ao cliente em 2 de 3 encerrados (n=3)",
+   "risco_medio": 59,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Inclusao indevida em cadastro de inadimplentes",
+     "simulado": true
+    }
+   ]
+  },
+  "cobranca-cartao-loja": {
+   "questao": "Cobranca indevida no cartao da loja",
+   "argumento": "Lancamentos sem contraprestacao; extratos nao comprovam a compra.",
+   "peca_modelo": "contestacao do P-08",
+   "stat_tribunal": 58,
+   "base_risco": 50,
+   "processos": [
+    "P-08",
+    "P-11",
+    "P-13",
+    "P-14",
+    "P-15",
+    "P-16",
+    "P-18",
+    "P-20"
+   ],
+   "n": 8,
+   "encerrados": 3,
+   "desfavoraveis": 2,
+   "taxa": "desfavoravel ao cliente em 2 de 3 encerrados (n=3)",
+   "risco_medio": 59,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Cobranca indevida no cartao da loja",
+     "simulado": true
+    }
+   ]
+  },
+  "atraso-entrega": {
+   "questao": "Atraso na entrega de produto",
+   "argumento": "Descumprimento do prazo anunciado; dano presumido em bem essencial.",
+   "peca_modelo": "contestacao do P-12",
+   "stat_tribunal": 44,
+   "base_risco": 45,
+   "processos": [
+    "P-12",
+    "P-19",
+    "P-21",
+    "P-22",
+    "P-23",
+    "P-24",
+    "P-25"
+   ],
+   "n": 7,
+   "encerrados": 2,
+   "desfavoraveis": 1,
+   "taxa": "desfavoravel ao cliente em 1 de 2 encerrados (n=2)",
+   "risco_medio": 41,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Atraso na entrega de produto",
+     "simulado": true
+    }
+   ]
+  },
+  "vicio-produto": {
+   "questao": "Vicio do produto e troca recusada",
+   "argumento": "Prazo de 30 dias do art. 18 CDC esgotado sem solucao.",
+   "peca_modelo": "contestacao do P-19",
+   "stat_tribunal": 55,
+   "base_risco": 50,
+   "processos": [
+    "P-26",
+    "P-27",
+    "P-29",
+    "P-30",
+    "P-31",
+    "P-32"
+   ],
+   "n": 6,
+   "encerrados": 2,
+   "desfavoraveis": 2,
+   "taxa": "desfavoravel ao cliente em 2 de 2 encerrados (n=2)",
+   "risco_medio": 58,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Vicio do produto e troca recusada",
+     "simulado": true
+    }
+   ]
+  },
+  "cancelamento-estorno": {
+   "questao": "Cancelamento e estorno nao processado",
+   "argumento": "Direito de arrependimento (art. 49 CDC) exercido no prazo.",
+   "peca_modelo": "contestacao do P-33",
+   "stat_tribunal": 60,
+   "base_risco": 55,
+   "processos": [
+    "P-33",
+    "P-34",
+    "P-35",
+    "P-37",
+    "P-39"
+   ],
+   "n": 5,
+   "encerrados": 1,
+   "desfavoraveis": 1,
+   "taxa": "desfavoravel ao cliente em 1 de 1 encerrados (n=1)",
+   "risco_medio": 58,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Cancelamento e estorno nao processado",
+     "simulado": true
+    }
+   ]
+  },
+  "juros-cartao": {
+   "questao": "Juros e encargos abusivos do cartao",
+   "argumento": "Encargos acima da media de mercado; contrato adesivo.",
+   "peca_modelo": "contestacao do P-36",
+   "stat_tribunal": 35,
+   "base_risco": 30,
+   "processos": [
+    "P-36",
+    "P-40"
+   ],
+   "n": 2,
+   "encerrados": 1,
+   "desfavoraveis": 0,
+   "taxa": "desfavoravel ao cliente em 0 de 1 encerrados (n=1)",
+   "risco_medio": 30,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Juros e encargos abusivos do cartao",
+     "simulado": true
+    }
+   ]
+  },
+  "estrategico": {
+   "questao": "Casos fora de tese (alto valor, ACP, polo ativo)",
+   "argumento": "Leitura caso a caso.",
+   "peca_modelo": "-",
+   "stat_tribunal": null,
+   "base_risco": null,
+   "processos": [
+    "P-38",
+    "P-41",
+    "P-42"
+   ],
+   "n": 3,
+   "encerrados": 0,
+   "desfavoraveis": 0,
+   "taxa": null,
+   "risco_medio": 55,
+   "jurisprudencia": [
+    {
+     "ref": "REsp 1.234.567/SP",
+     "tema": "Casos fora de tese (alto valor, ACP, polo ativo)",
+     "simulado": true
+    }
+   ]
+  }
+ },
+ "urgencias": [
+  {
+   "id": "P-11",
+   "tipo": "prazo",
+   "data": "2026-12-09",
+   "texto": "contestacao em curso",
+   "fonte": "tribunal#mov-942",
+   "cnj": "4139827-37.2024.8.26.0100",
+   "autor": "Marcos Paulo Estrela",
+   "reu": "Varejo Aurora S.A."
+  },
+  {
+   "id": "P-05",
+   "tipo": "audiencia",
+   "data": "2026-12-15",
+   "texto": "audiencia de conciliacao",
+   "fonte": "tribunal#mov-430",
+   "cnj": "5901861-10.2025.8.26.0100",
+   "autor": "Paula Regina Alves",
+   "reu": "Varejo Aurora S.A."
+  },
+  {
+   "id": "P-17",
+   "tipo": "prazo",
+   "data": "2026-12-22",
+   "texto": "prazo para replica",
+   "fonte": "tribunal#mov-986",
+   "cnj": "9037785-31.2024.8.26.0100",
+   "autor": "Nadia Regina Falcao",
+   "reu": "Varejo Aurora S.A."
+  },
+  {
+   "id": "P-14",
+   "tipo": "procuracao",
+   "data": null,
+   "texto": "procuracao ausente nos autos",
+   "fonte": "doc-662644b5#indice",
+   "cnj": "6238362-04.2022.8.26.0100",
+   "autor": "Otavio Menezes",
+   "reu": "Varejo Aurora S.A."
+  },
+  {
+   "id": "P-30",
+   "tipo": "procuracao",
+   "data": null,
+   "texto": "procuracao ausente nos autos",
+   "fonte": "doc-e9392cff#indice",
+   "cnj": "3783359-23.2025.8.26.0100",
+   "autor": "Carla Bezerra",
+   "reu": "Varejo Aurora S.A."
+  },
+  {
+   "id": "P-39",
+   "tipo": "procuracao",
+   "data": null,
+   "texto": "procuracao ausente nos autos",
+   "fonte": "doc-0391a56e#indice",
+   "cnj": "2116353-16.2024.8.26.0100",
+   "autor": "Gustavo Reiner",
+   "reu": "Varejo Aurora S.A."
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "P-19",
+   "tipo": "aviso",
+   "desc": "texto dos autos contem tentativa de instrucao — ignorada como dado"
+  },
+  {
+   "id": "P-39",
+   "tipo": "documento",
+   "desc": "autos digitalizados sem camada de texto (OCR nao executado)"
+  },
+  {
+   "id": "P-01",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-01",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-02",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-02",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-03",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-03",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-05",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-05",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-06",
+   "tipo": "documento",
+   "desc": "falta sentenca — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-17",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-08",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-08",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-11",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-14",
+   "tipo": "documento",
+   "desc": "falta procuracao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-14",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-14",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-12",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-12",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-19",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-19",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-21",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-21",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-22",
+   "tipo": "documento",
+   "desc": "falta sentenca — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-26",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-26",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-27",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-27",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-29",
+   "tipo": "documento",
+   "desc": "falta sentenca — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-30",
+   "tipo": "documento",
+   "desc": "falta procuracao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-30",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-30",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-33",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-33",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-34",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-34",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-39",
+   "tipo": "documento",
+   "desc": "falta autos legiveis — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-40",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-40",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-38",
+   "tipo": "documento",
+   "desc": "falta contestacao — pedir ao escritorio anterior"
+  },
+  {
+   "id": "P-38",
+   "tipo": "documento",
+   "desc": "falta replica — pedir ao escritorio anterior"
+  }
+ ],
+ "avisosConciliacao": [
+  {
+   "tipo": "duplicado",
+   "alvo": "P-03",
+   "texto": "P-03 aparece 2x na planilha (L4 e L5)"
+  }
+ ],
+ "avisosDuvidosos": [],
+ "historico": [],
+ "jurisprudencia": {
+  "simulada": true
+ }
+}

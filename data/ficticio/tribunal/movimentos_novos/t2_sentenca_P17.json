@@ -1,0 +1,13 @@
+{
+ "numeroProcesso": "9037785-31.2024.8.26.0100",
+ "movimento": {
+  "codigo": 51,
+  "nome": "sentenca",
+  "dataHora": "2026-12-05",
+  "texto": "Julgo PROCEDENTE o pedido. Condeno a re ao pagamento de R$ 8.000,00 a titulo de dano moral.",
+  "gera_prazo": {
+   "descricao": "prazo de recurso (apelacao)",
+   "data_limite": "2026-12-20"
+  }
+ }
+}

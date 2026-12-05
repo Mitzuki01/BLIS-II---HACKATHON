@@ -1,0 +1,14 @@
+{
+ "numeroProcesso": "3149952-73.2023.8.26.0100",
+ "movimento": {
+  "codigo": 32,
+  "nome": "despacho",
+  "dataHora": "2026-12-05",
+  "texto": "Designo audiencia de conciliacao.",
+  "partes": [
+   "Helga Prado Lima",
+   "Mercadinho Sol Ltda."
+  ],
+  "vara": "9a Vara Civel de Campinas"
+ }
+}

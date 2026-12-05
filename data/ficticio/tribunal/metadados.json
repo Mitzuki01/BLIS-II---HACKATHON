@@ -1,0 +1,1022 @@
+[
+ {
+  "numeroProcesso": "2758018-21.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "2a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-03",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2022-01-03"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "3803326-56.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "2a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-10",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2023-04-10"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "4848634-91.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "2a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-17",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2024-07-17"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "5901861-10.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-24",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2025-10-24"
+   },
+   {
+    "codigo": 999,
+    "nome": "audiencia de conciliacao",
+    "dataHora": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "6947169-58.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-04",
+  "movimentos": [
+   {
+    "codigo": 51,
+    "nome": "sentenca publicada",
+    "dataHora": "2022-01-04"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "7992477-93.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-11",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2023-04-11"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "9037785-31.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-18",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2024-07-18"
+   },
+   {
+    "codigo": 999,
+    "nome": "prazo para replica",
+    "dataHora": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "1083093-20.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-25",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2025-10-25"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "2057130-45.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Inclusao indevida em cadastro de inadimplentes"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "7a Vara Civel do Foro Regional de Pinheiros",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-05",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2022-01-05"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "3149952-63.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "7a Vara Civel do Foro Regional de Pinheiros",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-12",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2023-04-12"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "4139827-37.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-19",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2024-07-19"
+   },
+   {
+    "codigo": 999,
+    "nome": "contestacao em curso",
+    "dataHora": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "5193054-53.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "7a Vara Civel do Foro Regional de Pinheiros",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-26",
+  "movimentos": [
+   {
+    "codigo": 213,
+    "nome": "apelacao admitida",
+    "dataHora": "2025-10-26"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "6238362-04.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "7a Vara Civel do Foro Regional de Pinheiros",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-06",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2022-01-06"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "7283670-39.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "7a Vara Civel do Foro Regional de Pinheiros",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-13",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2023-04-13"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "8328978-74.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "7a Vara Civel do Foro Regional de Pinheiros",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-20",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2024-07-20"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "9382205-90.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-27",
+  "movimentos": [
+   {
+    "codigo": 888,
+    "nome": "penhora em conta",
+    "dataHora": "2025-10-27"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "1364161-50.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cobranca indevida no cartao da loja"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-07",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2022-01-07"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "2409469-85.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-14",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2023-04-14"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "3502291-06.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-21",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2024-07-21"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "4484247-96.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-28",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2025-10-28"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "5529555-47.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-08",
+  "movimentos": [
+   {
+    "codigo": 51,
+    "nome": "sentenca publicada",
+    "dataHora": "2022-01-08"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "6574863-82.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-15",
+  "movimentos": [
+   {
+    "codigo": 213,
+    "nome": "apelacao admitida",
+    "dataHora": "2023-04-15"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "7620171-20.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-22",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2024-07-22"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "8665479-55.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Atraso na entrega de produto"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-29",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2025-10-29"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "9710787-06.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Vicio do produto e troca recusada"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-09",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2022-01-09"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "1756095-92.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Vicio do produto e troca recusada"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-16",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2023-04-16"
+   },
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2026-08-01"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "2809322-11.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Vicio do produto e troca recusada"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "11a Vara Civel de Santo Amaro",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-23",
+  "movimentos": [
+   {
+    "codigo": 51,
+    "nome": "sentenca publicada",
+    "dataHora": "2024-07-23"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "3783359-23.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Vicio do produto e troca recusada"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-03",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2025-10-03"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "4828667-71.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Vicio do produto e troca recusada"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-10",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2022-01-10"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "5873975-09.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Vicio do produto e troca recusada"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-17",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2023-04-17"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "6919283-44.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cancelamento e estorno nao processado"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-24",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2024-07-24"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "7964591-79.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cancelamento e estorno nao processado"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-04",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2025-10-04"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "9009899-30.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cancelamento e estorno nao processado"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "1a Vara Civel de Guarulhos",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-11",
+  "movimentos": [
+   {
+    "codigo": 213,
+    "nome": "apelacao admitida",
+    "dataHora": "2022-01-11"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "1063126-97.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cancelamento e estorno nao processado"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "2a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-18",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2023-04-18"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "2116353-16.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Cancelamento e estorno nao processado"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "5a Vara Civel do Foro Central",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-25",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2024-07-25"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "3129985-30.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Juros e encargos abusivos do cartao"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-05",
+  "movimentos": [
+   {
+    "codigo": 246,
+    "nome": "certidao de arquivamento",
+    "dataHora": "2025-10-05"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "4127779-95.2022.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Juros e encargos abusivos do cartao"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2022-01-12",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2022-01-12"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "5220601-16.2023.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Casos fora de tese (alto valor, ACP, polo ativo)"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "3a Vara Civel de Osasco",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2023-04-19",
+  "movimentos": [
+   {
+    "codigo": 26,
+    "nome": "contestacao apresentada",
+    "dataHora": "2023-04-19"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "6210476-87.2024.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Casos fora de tese (alto valor, ACP, polo ativo)"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "11a Vara Civel de Santo Amaro",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2024-07-26",
+  "movimentos": [
+   {
+    "codigo": 213,
+    "nome": "apelacao admitida",
+    "dataHora": "2024-07-26"
+   }
+  ]
+ },
+ {
+  "numeroProcesso": "7255784-25.2025.8.26.0100",
+  "classe": {
+   "codigo": 436,
+   "nome": "Procedimento Comum Civel"
+  },
+  "assuntos": [
+   {
+    "codigo": 6226,
+    "nome": "Casos fora de tese (alto valor, ACP, polo ativo)"
+   }
+  ],
+  "orgaoJulgador": {
+   "nome": "11a Vara Civel de Santo Amaro",
+   "codigoMunicipioIBGE": 355030
+  },
+  "dataAjuizamento": "2025-10-06",
+  "movimentos": [
+   {
+    "codigo": 888,
+    "nome": "penhora em conta",
+    "dataHora": "2025-10-06"
+   }
+  ]
+ }
+]
