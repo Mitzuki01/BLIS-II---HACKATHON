@@ -39,6 +39,16 @@ class IdentidadeMCP:
 
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
+    import asyncio
+
+    from baliza.config import BACKEND
+
+    async def _aquecer():  # abre o TLS com o Aura e pré-calcula alertas antes da 1ª requisição
+        if BACKEND == "neo4j":
+            with contextlib.suppress(Exception):
+                await asyncio.to_thread(svc.alertas_litigancia, None)
+
+    asyncio.get_running_loop().create_task(_aquecer())
     async with mcp.session_manager.run():
         yield
 
