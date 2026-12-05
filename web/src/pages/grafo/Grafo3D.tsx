@@ -287,7 +287,7 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, catsOcultas, foco,
                   <span style={{ color: 'var(--gelo-3)' }}>{k}</span><span style={{ color: 'var(--gelo)', textAlign: 'right' }}>{v}</span>
                 </div>
               ))}
-              {hover.tipo === 'Processo' && <div className="eyebrow" style={{ color: 'var(--champ)', marginTop: 8, fontSize: 10 }}>Clique para aprofundar</div>}
+              {hover.tipo === 'Processo' && <div className="eyebrow" style={{ color: 'var(--champ)', marginTop: 8, fontSize: 10 }}>Clique para abrir o processo</div>}
             </motion.div>
           )}
         </AnimatePresence>

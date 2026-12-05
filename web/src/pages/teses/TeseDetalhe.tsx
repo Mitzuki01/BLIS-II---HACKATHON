@@ -63,8 +63,8 @@ export function TeseDetalhe({ id, resumo, carteira, onVoltar }: { id: string; re
         </div>
         <motion.div className="ts-hero-nums" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('marco', .4)}>
           <div><div className="v">{resumo ? <Contador valor={resumo.processos} /> : '—'}</div><div className="k">Processos</div></div>
-          <div><div className="v">{fmtBRLCurto(resumo?.valor_causa)}</div><div className="k">Valor da causa · referência</div></div>
-          <div><div className="v">{resumo?.exito_medio == null ? '—' : <Contador valor={resumo.exito_medio} formato={v => `${Math.round(v)}%`} />}</div><div className="k">Êxito médio Baliza</div></div>
+          <div><div className="v">{fmtBRLCurto(resumo?.valor_causa)}</div><div className="k">Valor da causa (referência)</div></div>
+          <div><div className="v">{resumo?.exito_medio == null ? '—' : <Contador valor={resumo.exito_medio} formato={v => `${Math.round(v)}%`} />}</div><div className="k">Êxito estimado (média)</div></div>
           <div style={{ alignSelf: 'end' }}>
             {resumo && <BarraEmpilhada atraso={.5} partes={RISCOS.map(r => ({ v: resumo.risco[r.k] ?? 0, cor: r.k === 'nao_estimavel' ? 'rgba(216,200,214,.25)' : `var(--${r.k === 'alto' ? 'raE' : r.k === 'medio' ? 'rmE' : 'rbE'})`, rot: r.rot }))} />}
             <div className="k">{resumo ? RISCOS.filter(r => resumo.risco[r.k]).map(r => `${resumo.risco[r.k]} ${r.rot}`).join(' · ') : 'Risco'}</div>
@@ -101,8 +101,8 @@ export function TeseDetalhe({ id, resumo, carteira, onVoltar }: { id: string; re
                 {jr.acordos != null && <><dt>Acordos · sem mérito</dt><dd>{fmtInt(jr.acordos)} · {fmtInt(jr.sem_merito)}</dd></>}
                 {jr.consultado_em && <><dt>Consultado em</dt><dd>{new Date(jr.consultado_em).toLocaleDateString('pt-BR')}</dd></>}
               </dl>
-              <p className="ts-nota">Frequência histórica orienta, não é a estimativa. Contagem por assunto e por ano de julgamento; o traço marca o intervalo de confiança de 95%.</p>
-            </> : <p className="ts-nota">Ainda sem consulta ao acervo real para esta tese. A estimativa da Baliza usa a base da demonstração.</p>}
+              <p className="ts-nota">Frequência histórica: orienta, não é a estimativa da Baliza. Contagem por assunto e ano de julgamento; o traço marca o intervalo de confiança de 95%.</p>
+            </> : <p className="ts-nota">Sem consulta ao acervo real para esta tese; a estimativa usa a base da demonstração.</p>}
           </div>
         </div>
       </motion.section>
@@ -139,7 +139,7 @@ export function TeseDetalhe({ id, resumo, carteira, onVoltar }: { id: string; re
       {t && (
         <motion.section className="ts-secao" {...sec(5)}>
           <span className="eyebrow">Mérito</span>
-          <h3>O que ajuda, o que pesa <em>e o que falta.</em></h3>
+          <h3>Pontos de mérito <em>da tese.</em></h3>
           <div className="ts-pcf">
             {[['A favor da empresa', t.pro, 'var(--rb)'], ['Contra a empresa', t.contra, 'var(--ra)'], ['Falta nos autos', t.falta, 'var(--rm)']].map(([rot, itens, cor]) => (
               <div key={rot as string}>
@@ -183,7 +183,7 @@ export function TeseDetalhe({ id, resumo, carteira, onVoltar }: { id: string; re
           {procs && procs.length === 0 && <div className="ts-vazio">Nenhum processo desta tese na carteira.</div>}
           {!procs && <div className="ts-vazio" style={{ opacity: .5 }}>Carregando processos…</div>}
         </div>
-        <p className="ts-nota" style={{ marginTop: 10 }}>Valor da causa é referência; não é perda esperada nem provisão. Divergência é pauta de revisão.</p>
+        <p className="ts-nota" style={{ marginTop: 10 }}>Valor da causa é referência, não perda esperada nem provisão. Divergência é pauta de revisão.</p>
       </motion.section>
     </div>
   )

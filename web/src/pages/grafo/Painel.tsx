@@ -53,7 +53,7 @@ export default function Painel({ contagem, ocultos, alternar, catsOcultas, alter
 
   return (
     <div style={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
-      <Secao titulo="Legenda e filtros" i={0} extra={<span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)' }}>{fmtInt(Object.values(contagem).reduce((a, b) => a + b, 0))} nós</span>}>
+      <Secao titulo="Legenda e filtros" i={0}>
         <LayoutGroup>
           {tipos.map(([t, cfg]) => {
             const on = !ocultos.has(t)
@@ -78,7 +78,7 @@ export default function Painel({ contagem, ocultos, alternar, catsOcultas, alter
             <span key={r} style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Glifo forma="esfera" cor={c} t={10} />{r}</span>
           ))}
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Glifo forma="anel" cor="#D8C8D6" t={10} />Não estimável</span>
-          <span style={{ gridColumn: '1 / -1', color: 'var(--gelo-3)', fontSize: 11.5 }}>Tamanho do processo ∝ log do valor da causa (referência).</span>
+          <span style={{ gridColumn: '1 / -1', color: 'var(--gelo-3)', fontSize: 11.5 }}>Tamanho do processo: valor da causa.</span>
         </div>
         <div className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10, margin: '18px 0 6px' }}>Ligações</div>
         {Object.entries(CATS).map(([c, cfg]) => {
@@ -94,7 +94,7 @@ export default function Painel({ contagem, ocultos, alternar, catsOcultas, alter
             </motion.button>
           )
         })}
-        <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'var(--gelo-3)', lineHeight: 1.45 }}>Passe o mouse num nó para acender as ligações dele, mesmo as ocultas.</p>
+        <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'var(--gelo-3)', lineHeight: 1.45 }}>Passe o mouse num item para ver todas as suas ligações.</p>
       </Secao>
 
       <Secao titulo="Alertas · Rec. CNJ 159" i={1} extra={<span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)' }}>{fmtInt(alertas.length)}</span>}>
@@ -104,21 +104,21 @@ export default function Painel({ contagem, ocultos, alternar, catsOcultas, alter
           return (
             <motion.button key={a.id} variants={surgir} custom={i} initial="oculto" animate="visivel" whileHover={{ x: 3 }} onClick={() => onAlerta(a)}
               style={{ display: 'block', width: '100%', textAlign: 'left', background: ativo ? 'rgba(224,122,106,.08)' : 'none', border: 0, borderLeft: `2px solid ${ativo ? '#E07A6A' : 'rgba(224,122,106,.45)'}`, padding: '10px 12px', marginBottom: 8, color: 'var(--gelo)', transition: 'background var(--t-rapido) var(--ease)' }}>
-              <div className="eyebrow" style={{ color: '#E07A6A', fontSize: 10 }}>{a.regra} · gravidade {a.gravidade}</div>
+              <div className="eyebrow" style={{ color: '#E07A6A', fontSize: 10 }}>{String(a.regra ?? '').replace(/^rec159-/, '')} · gravidade {a.gravidade === 'media' ? 'média' : a.gravidade}</div>
               <div style={{ fontSize: 13.5, lineHeight: 1.4, margin: '5px 0 4px' }}>{a.titulo}</div>
-              <div style={{ fontSize: 11.5, color: 'var(--gelo-3)' }}>{fmtInt(a.processos?.length ?? 0)} processo(s) · indício para revisão, não prova</div>
+              <div style={{ fontSize: 11.5, color: 'var(--gelo-3)' }}>{fmtInt(a.processos?.length ?? 0)} processo(s) · indício, não prova</div>
             </motion.button>
           )
         })}
       </Secao>
 
-      <Secao titulo="Rastrear entidade" i={2}>
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Nome, CNPJ, OAB…"
+      <Secao titulo="Rastrear parte ou advogado" i={2}>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Nome, CNPJ ou OAB"
           style={{ width: '100%', background: 'rgba(216,200,214,.05)', border: '1px solid var(--linhaE)', color: 'var(--porc)', padding: '10px 12px', fontSize: 13.5, outline: 'none' }}
           onFocus={e => (e.currentTarget.style.borderColor = 'rgba(210,190,140,.6)')} onBlur={e => (e.currentTarget.style.borderColor = 'var(--linhaE)')} />
         <div style={{ minHeight: 18, marginTop: 10 }}>
           {buscando && <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10 }}>Buscando…</span>}
-          {!buscando && res && res.length === 0 && <span style={{ fontSize: 12.5, color: 'var(--gelo-3)' }}>Nada encontrado.</span>}
+          {!buscando && res && res.length === 0 && <span style={{ fontSize: 12.5, color: 'var(--gelo-3)' }}>Nenhuma ocorrência nas carteiras.</span>}
         </div>
         <AnimatePresence mode="popLayout">
           {!buscando && res?.map((r, i) => {

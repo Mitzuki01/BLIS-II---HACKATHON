@@ -23,24 +23,25 @@ export const raioProcesso = (v?: number | null) => 1.6 + 1.15 * Math.log10(Math.
 
 export const cnjDe = (no: { id: string; rotulo: string }) => (no.rotulo && /\d{7}-\d{2}/.test(no.rotulo) ? no.rotulo : no.id.replace(/^p:/, ''))
 
+const PERFIL: Record<string, string> = { aquisicao: 'Auditoria de aquisição', migracao: 'Migração de carteira' }
+
 /** 2–3 linhas de propriedades formatadas para o tooltip editorial */
-export function linhasTooltip(no: NoGrafo, vizinhos: number): [string, string][] {
+export function linhasTooltip(no: NoGrafo, _vizinhos: number): [string, string][] {
   const p = no.props ?? {}
   switch (no.tipo) {
     case 'Processo': return [
-      ['Risco', RISCO_ROTULO[(p.risco as Risco) ?? 'nao_estimavel'] ?? 'Não estimável'],
-      ['Valor da causa · ref.', fmtBRL(p.valor_causa)],
-      p.diverge ? ['Divergência', 'Pauta de revisão'] : ['Êxito estimado', fmtPct(p.exito)],
+      ['Risco para o comprador', RISCO_ROTULO[(p.risco as Risco) ?? 'nao_estimavel'] ?? 'Não estimável'],
+      ['Valor da causa (ref.)', fmtBRL(p.valor_causa)],
+      p.diverge ? ['Avaliação anterior', 'Diverge: revisar'] : ['Êxito estimado', fmtPct(p.exito)],
     ]
-    case 'Tese': return [['Área', p.area ?? '—'], ['Tribunal', p.tribunal ?? '—'], ['Conexões', fmtInt(vizinhos)]]
-    case 'Departamento': return [['Conexões', fmtInt(vizinhos)]]
-    case 'Carteira': return [['Perfil', p.perfil ?? '—'], ['Data de corte', p.data_corte ?? '—'], ['Recebida em', p.recebida_em ?? '—']]
+    case 'Tese': return [['Departamento', p.area ?? '—'], ['Tribunal', p.tribunal ?? '—']]
+    case 'Departamento': return []
+    case 'Carteira': return [['Perfil', PERFIL[p.perfil] ?? p.perfil ?? '—'], ['Data de corte', p.data_corte ?? '—'], ['Recebida em', p.recebida_em ?? '—']]
     case 'Empresa': case 'GrupoEconomico': return [
-      ...(p.cnpj && !String(p.cnpj).startsWith('NOME:') ? [['CNPJ', String(p.cnpj)] as [string, string]] : []),
-      ['Conexões', fmtInt(vizinhos)]]
-    case 'Alerta': return [['Gravidade', p.gravidade ?? '—'], ['Regra', p.regra ?? '—'], ['Processos', fmtInt((p.processos ?? []).length)]]
-    case 'Advogado': return [['OAB', p.oab ?? '—'], ['Conexões', fmtInt(vizinhos)]]
-    default: return [['Conexões', fmtInt(vizinhos)]]
+      ...(p.cnpj && !String(p.cnpj).startsWith('NOME:') ? [['CNPJ', String(p.cnpj)] as [string, string]] : [])]
+    case 'Alerta': return [['Gravidade', p.gravidade === 'media' ? 'média' : p.gravidade ?? '—'], ['Regra', `Rec. CNJ 159 · ${String(p.regra ?? '—').replace(/^rec159-/, '')}`], ['Processos', fmtInt((p.processos ?? []).length)]]
+    case 'Advogado': return [['OAB', p.oab ?? '—']]
+    default: return []
   }
 }
 

@@ -47,10 +47,10 @@ export default function TesesPage() {
             <div key="grade">
               <motion.header className="ts-cab" initial="oculto" animate="visivel" variants={surgir}>
                 <div>
-                  <div className="eyebrow">Teses da carteira <span className="ts-fic">Dados fictícios</span></div>
-                  <h1 className="ts-titulo">{teses ? <>{fmtInt(teses.length)} teses, <em>cada uma com seu tribunal.</em></> : <span style={{ opacity: .3 }}>Agrupando por tese…</span>}</h1>
+                  <div className="eyebrow">Teses <span className="ts-fic">Dados fictícios</span></div>
+                  <h1 className="ts-titulo">{teses ? <>{fmtInt(teses.length)} teses <em>na carteira.</em></> : <span style={{ opacity: .3 }}>Carregando teses…</span>}</h1>
                 </div>
-                <p className="ts-sub">Processos que discutem a mesma coisa se movem juntos. Abra uma tese para ver a jurimetria, os precedentes e o que falta provar.</p>
+                <p className="ts-sub">Processos da mesma tese tendem ao mesmo desfecho. Abra uma tese para ver jurimetria, precedentes e o que falta provar.</p>
               </motion.header>
 
               <motion.div className="ts-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('marco', .15)}>
@@ -77,7 +77,6 @@ export default function TesesPage() {
 
 function Cartao({ t, i, onAbrir }: { t: TeseResumo; i: number; onAbrir: () => void }) {
   const reduzir = useReducedMotion()
-  const totalRisco = RISCOS.reduce((s, r) => s + (t.risco[r.k] ?? 0), 0)
   const atraso = 0.15 + Math.min(i, 10) * 0.05
   return (
     <motion.div layoutId={`tese-${t.id}`} className="ts-card" role="button" tabIndex={0}
@@ -95,10 +94,10 @@ function Cartao({ t, i, onAbrir }: { t: TeseResumo; i: number; onAbrir: () => vo
       <div className="ts-nums">
         <div><div className="v"><Contador valor={t.processos} /></div><div className="k">Processos</div></div>
         <div><div className="v">{fmtBRLCurto(t.valor_causa)}</div><div className="k">Valor da causa</div></div>
-        <div><div className="v">{t.exito_medio == null ? '—' : <Contador valor={t.exito_medio} formato={v => `${Math.round(v)}%`} />}</div><div className="k">Êxito médio</div></div>
+        <div><div className="v">{t.exito_medio == null ? '—' : <Contador valor={t.exito_medio} formato={v => `${Math.round(v)}%`} />}</div><div className="k">Êxito estimado (média)</div></div>
       </div>
       <div>
-        <div className="ts-barra-rot"><span>Risco do comprador</span><span>{fmtInt(totalRisco)}</span></div>
+        <div className="ts-barra-rot"><span>Risco para o comprador</span></div>
         <BarraEmpilhada atraso={atraso + .1} partes={RISCOS.map(r => ({ v: t.risco[r.k] ?? 0, cor: r.cor, rot: r.rot }))} />
         <div className="ts-leg">
           {RISCOS.filter(r => (t.risco[r.k] ?? 0) > 0).map(r => (
@@ -108,7 +107,7 @@ function Cartao({ t, i, onAbrir }: { t: TeseResumo; i: number; onAbrir: () => vo
       </div>
       {t.jurimetria && (
         <div>
-          <div className="ts-barra-rot"><span>Jurimetria · {fmtInt(t.jurimetria.casos)} casos</span><span>ilustrativa</span></div>
+          <div className="ts-barra-rot"><span>Jurimetria · {fmtInt(t.jurimetria.casos)} casos</span><span>fictícia</span></div>
           <BarraEmpilhada atraso={atraso + .2} partes={SENTIDOS.map(s => ({ v: t.jurimetria![s.k], cor: s.cor, rot: s.rot }))} />
           <div className="ts-leg">{SENTIDOS.map(s => <span key={s.k}><i style={{ background: s.cor }} />{s.rot} {fmtPct(t.jurimetria![s.k])}</span>)}</div>
         </div>
