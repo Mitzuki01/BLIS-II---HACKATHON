@@ -66,16 +66,21 @@ CASOS = [
     ("rastrear_entidade", lambda: {"consulta": "Alfa"}),
     ("alertas_litigancia", lambda: {}),
     ("status_importacao", lambda: {"job_id": "job-inexistente"}),
+    ("referencia", lambda: {"tema": "metodologia"}),
+    ("referencia", lambda: {"tema": "inexistente"}),
 ]
+RESOURCES = {"ontologia://schema", "baliza://glossario", "baliza://metodologia", "baliza://rec-cnj-159"}
+PROMPTS = {"due_diligence_carteira", "triagem_do_dia", "parecer_risco_processo", "precificacao_carteira",
+           "triagem_litigancia", "distribuir_casos"}
 
 
 def test_todas_as_tools_cobertas():
     nomes = {n for n, _ in CASOS} | {"importar_processo"}  # importar: coberto em test_api (precisa de conector)
     tools = {n for n in dir(m) if callable(getattr(m, n)) and getattr(getattr(m, n), "__module__", "") == m.__name__
-             and not n.startswith("_") and n not in {"ontologia", "due_diligence_carteira", "triagem_do_dia",
-                                                     "oab_do_token"}}
+             and not n.startswith("_") and n not in PROMPTS | {"ontologia", "glossario", "metodologia", "rec_cnj_159",
+                                                               "oab_do_token"}}
     assert tools <= nomes, tools - nomes
-    assert len(nomes) == 21
+    assert len(nomes) == 22
 
 
 @pytest.mark.parametrize("nome,args", CASOS, ids=[f"{n}-{i}" for i, (n, _) in enumerate(CASOS)])
@@ -117,7 +122,7 @@ def test_ver_processo_decisao_primeiro_e_campos_com_fonte():
 def test_alertas_indicio_e_item_da_recomendacao():
     env = json.loads(m.alertas_litigancia())
     assert any("Recomendação CNJ 159/2024" in f["ref"] for f in env["fontes"])
-    for a in env["dados"]:
+    for a in env["dados"]["alertas"]:
         assert a["natureza"] == "indício, não prova"
         assert "item" in a["recomendacao"]
         assert len(a["amostra"]) <= cx.MAX_PROCESSOS_POR_ITEM
@@ -126,3 +131,101 @@ def test_alertas_indicio_e_item_da_recomendacao():
 def test_url_doc():
     assert cx.url_doc("doc-ab12cd34#p3") == "/api/documentos/doc-ab12cd34#page=3"
     assert cx.url_doc("planilha#L2") is None
+
+
+# ---------------------------------------------------------------- leitura jurídica (CPC 25) e referências
+import asyncio  # noqa: E402
+
+from baliza import mcp_juridico as jur  # noqa: E402
+from baliza.contracts import LIMIAR_ALTO, LIMIAR_BAIXO, risco_por_exito  # noqa: E402
+
+
+def test_resources_e_prompts_listados_e_nao_vazios():
+    rs = asyncio.run(m.mcp.list_resources())
+    assert RESOURCES <= {str(r.uri) for r in rs}
+    for uri in RESOURCES - {"ontologia://schema"}:
+        conteudo = asyncio.run(m.mcp.read_resource(uri))
+        texto = "".join(str(getattr(c, "content", "") or getattr(c, "text", "")) for c in conteudo)
+        assert len(texto) > 300, uri
+    ps = asyncio.run(m.mcp.list_prompts())
+    assert PROMPTS <= {p.name for p in ps}
+    for p in ps:
+        args = {a.name: "x" for a in (p.arguments or [])}
+        r = asyncio.run(m.mcp.get_prompt(p.name, args))
+        assert r.messages and len(r.messages[0].content.text) > 100, p.name
+
+
+def test_instrucoes_protocolo_curto():
+    assert len(m.INSTRUCOES.strip().splitlines()) <= 40
+    for termo in ("CPC 25", "provável", "possível", "remota", "indício, não prova", "fictícios", "REVISÃO HUMANA",
+                  "escritório anterior"):
+        assert termo in m.INSTRUCOES, termo
+
+
+@pytest.mark.parametrize("exito", [None, 0, 20, LIMIAR_ALTO - 1, LIMIAR_ALTO, 45, LIMIAR_BAIXO, LIMIAR_BAIXO + 1, 100])
+def test_cpc25_consistente_com_a_regua_de_risco(exito):
+    """Mesma régua do risco para o comprador: alto ↔ provável, médio ↔ possível, baixo ↔ remota."""
+    esperado = {"alto": "provável", "medio": "possível", "baixo": "remota", "nao_estimavel": None}[risco_por_exito(exito)]
+    assert jur.cpc25_por_exito(exito) == esperado
+
+
+def test_cpc25_do_anterior_e_efeito():
+    assert jur.cpc25_do_anterior("Possível") == "possível"
+    assert jur.cpc25_do_anterior("PROVÁVEL") == "provável"
+    assert jur.cpc25_do_anterior("70% de perda") == "provável"
+    assert jur.cpc25_do_anterior(None) is None
+    assert jur.EFEITO["provável"].startswith("provisionar")
+    assert jur.EFEITO["possível"].startswith("divulgar em nota")
+    assert jur.EFEITO["remota"].startswith("não provisionar")
+
+
+def test_ver_processo_e_explicar_risco_trazem_leitura_juridica():
+    for fn in (m.ver_processo, m.explicar_risco):
+        env = json.loads(fn(CNJ))
+        lj = env["dados"]["leitura_juridica"]
+        sug = lj["classificacao_cpc25_sugerida"]
+        assert sug in (None, "provável", "possível", "remota", jur.NAO_APLICA)
+        if sug in jur.EFEITO:
+            assert lj["efeito_contabil"] == jur.EFEITO[sug]
+        assert "revisão humana" in lj["aviso"] and lj["revisao_humana"]
+        assert env["fontes"] and env["natureza_dos_dados"]["ficticio"]
+
+
+def test_resumo_carteira_exposicao_por_classificacao_soma_o_total():
+    env = json.loads(m.resumo_carteira("alfa-mini"))
+    exp = env["dados"]["exposicao_por_classificacao"]
+    faixas = exp["por_classificacao_sugerida"]
+    assert sum(f["processos"] for f in faixas.values()) == env["dados"]["processos"]
+    assert round(sum(f["valor_causa"] for f in faixas.values()), 2) == round(env["dados"]["valor_causa_total"], 2)
+    assert "não de provisão" in exp["leitura"]
+    assert "cpc25_sugerida" in json.loads(m.buscar_processos())["dados"][0]
+
+
+# ---------------------------------------------------------------- visualização e deep links
+def _checa_viz(v):
+    assert v["tipo"] in ("barras_empilhadas", "barras", "rosca")
+    assert v["titulo"] and v["fonte"] and v["unidade"] in ("R$", "processos", "%")
+    assert 0 < len(v["eixo_x"]) <= jur.MAX_CATEGORIAS
+    for s in v["series"]:
+        assert s["nome"] and len(s["valores"]) == len(v["eixo_x"])
+
+
+def test_visualizacao_e_abrir_no_baliza():
+    r = json.loads(m.resumo_carteira("alfa-mini"))["dados"]
+    for v in r["visualizacao"]:
+        _checa_viz(v)
+    cpc = r["visualizacao"][0]
+    faixas = r["exposicao_por_classificacao"]["por_classificacao_sugerida"]
+    for f, val in zip(cpc["eixo_x"], cpc["series"][0]["valores"]):
+        assert val == round(faixas.get(f, {}).get("valor_causa", 0))
+    assert r["abrir_no_baliza"].startswith(("https://", "http://")) and r["abrir_no_baliza"].endswith("/app/mapa")
+    j = json.loads(m.jurimetria_tese(_tese()))["dados"]
+    if j.get("visualizacao"):
+        _checa_viz(j["visualizacao"])
+    assert f"/app/teses/{_tese()}" in j["abrir_no_baliza"]
+    a = json.loads(m.alertas_litigancia())["dados"]
+    if a["visualizacao"]:
+        _checa_viz(a["visualizacao"])
+    v = json.loads(m.ver_processo(CNJ))["dados"]
+    assert "/app/carteira?p=" in v["abrir_no_baliza"]
+    assert "visualizacao" in m.INSTRUCOES

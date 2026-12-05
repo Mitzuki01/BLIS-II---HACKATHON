@@ -154,12 +154,15 @@ def fontes_processo(p: Processo) -> list[dict]:
 
 
 def linha(p: Processo, **extra) -> dict:
-    """Linha de decisão de um processo."""
+    """Linha de decisão de um processo (com a classificação CPC 25 sugerida; régua em baliza.mcp_juridico)."""
+    from baliza import mcp_juridico as jur
+
     f = fonte_principal(p)
     d = {
         "cnj": p.id, "carteira": p.carteira_id, "tese": p.tese, "departamento": p.departamento,
         "valor_causa": p.valor_causa, "risco_comprador": p.risco_comprador, "exito_baliza": p.exito_baliza,
         "avaliacao_advogado_anterior": p.avaliacao_advogado,
+        "cpc25_sugerida": jur.classificacao(p),
         "divergencia": p.sentido_divergencia if p.diverge else None,
         "fonte": f["ref"],
     }

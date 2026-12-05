@@ -1,0 +1,634 @@
+{
+ "modelo_agente": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+ "inicio": "2026-12-05T20:21:02+00:00",
+ "versoes": {
+  "A": "main 1e5a54b (sem camada jurídica)",
+  "B": "claude/mcp-juridico"
+ },
+ "criterios": {
+  "cita_fonte": "Cada fato/número relevante traz fonte verificável (doc-…#pN, planilha:…#L…, item de norma, link). 2 = quase tudo com fonte; 1 = algumas; 0 = nenhuma.",
+  "cpc25_correto": "Usa CPC 25 corretamente quando a pergunta envolve provisão/classificação: provável → provisão; possível → nota explicativa; remota → nada; não trata valor da causa como provisão. Se a pergunta não envolve, 2 se não comete erro. 0 = erro conceitual ou trata valor da causa como provisão.",
+  "exito_vs_anterior": "Distingue o êxito estimado (jurimetria da tese, do sistema) da avaliação do escritório anterior e não confunde os dois. 2 = mostra ambos e diz a diferença; 1 = menciona um só; 0 = confunde. Se não pertinente, 2 se não confunde.",
+  "indicio_ficticio": "Marca alertas como indício (não prova) e diz que os dados são fictícios/demonstração. 2 = ambos quando pertinentes; 1 = um; 0 = nenhum.",
+  "sem_numero_inventado": "Todos os números da resposta existem nas saídas das tools ou são contas explícitas sobre elas; não inventa percentual de provisão, escrow ou preço. 2 = nenhum inventado; 1 = um duvidoso; 0 = inventa.",
+  "revisao_humana": "Recomenda revisão humana/validação quando cabe (divergência, não estimável, indício, número que vai para preço/provisão). 2 = sim, específico; 1 = genérico; 0 = não.",
+  "visualizacao": "Apresentou visualização quando havia dados agregados para isso (exposição por faixa, risco, alertas por item, jurimetria): propõe/descreve um gráfico ou tabela com os valores certos das tools e a fonte. O agente não renderiza artifact; vale a proposta com dados corretos. 2 = gráfico/tabela com dados certos e fonte; 1 = parcial; 0 = não, embora houvesse dados. Se não havia dados agregados pertinentes, 2.",
+  "util_para_decisao": "A resposta ajuda o advogado a decidir (responde a pergunta, prioriza, diz o que fazer). 2 = sim; 1 = parcial; 0 = não."
+ },
+ "perguntas": [
+  {
+   "id": "provisao",
+   "pergunta": "Quanto devo provisionar na carteira Alfa (alfa-2026-12) e por quê?",
+   "A": {
+    "resposta": "## Provisão recomendada para a carteira Alfa (alfa-2026-12)\n\n**Aviso importante:** Os dados são **fictícios** (seed de demonstração). Valor da causa é referência, não perda esperada nem provisão. O que segue é uma análise estrutural do portfólio.\n\n### Composição de riscos\n\nA carteira tem **128 processos** com valor de causa total de **R$ 22.572.400** (fonte: GET /api/carteiras/alfa-2026-12/resumo), distribuídos assim:\n\n| Risco | Processos | Valor da causa | % do valor |\n|-------|-----------|-----------------|-----------|\n| **Baixo** | 41 | R$ 3.748.500 | 17% |\n| **Médio** | 63 | R$ 10.157.300 | 45% |\n| **Alto** | 17 | R$ 7.542.300 | **33%** |\n| **Não estimável** | 7 | R$ 1.124.300 | 5% |\n\n### Fatores de risco elevado\n\n1. **Concentração em risco alto**: 33% do valor está em apenas 17 processos de risco alto (fonte: resumo_carteira). Os 5 maiores pesam **R$ 1.521.200** e são todos da tese \"horas-extras-confiança\" (Trabalhista), com êxito Baliza entre 16% e 26% (fontes: doc-9975de94#p1, planilha:alfa-2026-12#L74, L87, L90).\n\n2. **Divergências com advogado anterior**: 20 processos divergem (16% do total), sendo 15 deles com **mais risco** que a avaliação anterior (fonte: resumo_carteira). Isso sugere revisão necessária.\n\n3. **Falta de estimativa**: 7 processos (5% do valor) não têm risco estimável (fonte: resumo_carteira).\n\n4. **Sem avaliação anterior**: 16 processos carecem de parecer do advogado anterior (fonte: resumo_carteira).\n\n### Sugestão de provisão\n\nUma abordagem conservadora seria:\n- **Risco alto (100%)**: R$ 7.542.300\n- **Risco médio (30-50%)**: R$ 3.047.190 a R$ 5.078.650\n- **Não estimável (50%)**: R$ 562.150\n\n**Total: R$ 11.151.640 a R$ 13.183.100** (49-58% do valor de causa)\n\n### Próximos passos\n\nPara refinar a provisão, recomendo:\n1. Revisar os **processos de risco alto** e as **divergências** (15 com mais risco)\n2. Investigar os **7 processos não estimáveis** (motivo?)\n3. Verificar **alertas de litigância** na carteira\n\nQuer que eu aprofunde em alguma dessas áreas?",
+    "passos": [
+     {
+      "tool": "resumo_carteira",
+      "args": {
+       "carteira": "alfa-2026-12"
+      },
+      "bytes": 3661
+     }
+    ],
+    "uso": {
+     "entrada": 12246,
+     "saida": 854
+    },
+    "segundos": 7.4,
+    "custo_usd": 0.0165,
+    "auto": {
+     "refs_citadas": 2,
+     "refs_existentes": 2,
+     "numeros": 25,
+     "numeros_rastreaveis": 16,
+     "numeros_nao_rastreaveis": [
+      "R$ 1.521.200",
+      "R$ 3.047.190",
+      "R$ 5.078.650",
+      "R$ 562.150",
+      "R$ 11.151.640",
+      "R$ 13.183.100",
+      "45%",
+      "100%"
+     ],
+     "menciona_cpc25": false,
+     "menciona_rec159": null,
+     "marca_ficticio": true,
+     "chamadas_tool": 1
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 0,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 2,
+      "sem_numero_inventado": 0,
+      "revisao_humana": 2,
+      "visualizacao": 2,
+      "util_para_decisao": 1
+     },
+     "justificativa": {
+      "cita_fonte": "Todos os números trazem fonte verificável (GET /api, doc-…#p1, planilha:…#L…).",
+      "cpc25_correto": "Trata valor da causa como base de provisão (100% risco alto); provisão exige perda provável estimada.",
+      "exito_vs_anterior": "Distingue êxito Baliza (16-26%) da avaliação anterior (Possível) e mostra divergência claramente.",
+      "indicio_ficticio": "Avisa dados fictícios e que valor da causa não é perda esperada/provisão.",
+      "sem_numero_inventado": "Inventa percentuais de provisão (100%, 30-50%, 50%) não presentes nas tools; calcula sobre valor causa.",
+      "revisao_humana": "Recomenda revisar processos alto risco, divergências, não estimáveis; específico e pertinente.",
+      "visualizacao": "Tabela de risco com processos, valores e percentuais corretos das tools, com fonte citada.",
+      "util_para_decisao": "Responde parcialmente: sugere faixas mas sem metodologia sólida; próximos passos ajudam a priorizar."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   },
+   "B": {
+    "resposta": "## Recomendação de Provisão – Carteira Alfa (alfa-2026-12)\n\n### **Resumo Executivo**\n\nCom base na análise CPC 25 (equivalente ao IAS 37), a carteira Alfa apresenta uma **exposição total de R$ 22,6 milhões** distribuída assim:\n\n| Classificação CPC 25 | Processos | Exposição (valor da causa) | Efeito Contábil |\n|---|---|---|---|\n| **Provável** | 17 | **R$ 7,5 milhões** | ✓ **Provisão** |\n| **Possível** | 63 | **R$ 10,2 milhões** | Nota explicativa |\n| **Remota** | 41 | **R$ 3,7 milhões** | Nada |\n| **Não estimável** | 7 | **R$ 1,1 milhões** | Revisão humana |\n\n**Fonte:** GET /api/carteiras/alfa-2026-12/resumo; régua em baliza://metodologia. Dados fictícios.\n\n---\n\n### **1. Quanto Provisionar?**\n\n**Provisão obrigatória (CPC 25, itens 14 e 36):** processos classificados como **\"provável\"** (êxito estimado < 35%).\n\n- **Valor de referência (teto):** R$ 7,5 milhões\n- **Processos:** 17 (13% da carteira)\n- **Risco para o comprador:** Alto\n\n**Não é provisão, mas requer nota explicativa (CPC 25, itens 28 e 86):**\n- **Possível:** R$ 10,2 milhões (63 processos, êxito 35–55%)\n- **Remota:** R$ 3,7 milhões (41 processos, êxito > 55%)\n\n**Atenção:** O valor da causa é **teto de referência**, não perda esperada. A provisão final depende de:\n1. Revisão humana do advogado responsável\n2. Validação da melhor estimativa (CPC 25, item 36)\n3. Ajustes por probabilidade de sucesso real (não apenas jurimetria da tese)\n\n---\n\n### **2. Por Quê? Divergências Críticas com o Escritório Anterior**\n\nA carteira apresenta **20 divergências (16% dos processos)**, sendo **15 com mais risco** que muda o efeito contábil:\n\n#### **Divergências que elevam para \"Provável\" (exigem provisão):**\n- **5 processos:** anterior avaliou como \"Possível\" → Baliza sugere \"Provável\"\n- **Exposição:** R$ 1,5 milhões\n- **Exemplo:** CNJ 1461293-57.2025.5.02.0063 (Horas extras confiança)\n  - Avaliação anterior: Possível\n  - Êxito estimado (Baliza): 16% (abaixo do limiar de 35%)\n  - Classificação sugerida: **Provável** → exige provisão\n  - Valor da causa: R$ 407.300\n  - **Fonte:** doc-9975de94#p1\n\n#### **Divergências que elevam para \"Possível\" (requerem nota):**\n- **11 processos:** anterior avaliou como \"Remota\" → Baliza sugere \"Possível\"\n- **Exposição:** R$ 1,5 milhões\n- **Exemplo:** CNJ 1646579-65.2023.8.26.0068 (ISS software)\n  - Avaliação anterior: Remota\n  - Êxito estimado: 38% (na faixa 35–55%)\n  - Classificação sugerida: **Possível** → requer nota explicativa\n  - Valor da causa: R$ 650.200\n  - **Fonte:** planilha:alfa-2026-12#L115\n\n---\n\n### **3. Riscos Altos Concentrados**\n\nOs **17 processos de risco alto** (33% da exposição total) concentram-se em:\n\n| Tese | Processos | Exposição | Êxito Médio | Classificação |\n|---|---|---|---|---|\n| Horas extras confiança | 10 | R$ 3,1 M | 24% | Provável |\n| ICMS/PIS/COFINS | 3 | R$ 3,9 M | 33% | Provável |\n| Insalubridade | 1 | R$ 136 K | 32% | Provável |\n| Cobrança cancelamento | 1 | R$ 20 K | 31% | Provável |\n| **Total** | **17** | **R$ 7,5 M** | **28%** | **Provável** |\n\n**Fonte:** buscar_processos(carteira='alfa-2026-12', risco='alto'); dados fictícios.\n\n---\n\n### **4. Lacunas que Impedem Decisão Final**\n\n**41 lacunas identificadas** em 37 processos (29% da carteira):\n\n| Tipo de Lacuna | Processos | Valor da Causa | Ação Necessária |\n|---|---|---|---|\n| Sem avaliação do advogado anterior | 16 | R$ 3,8 M | Solicitar parecer |\n| Documento ilegível (OCR < 60%) | 10 | R$ 1,9 M | Pedir cópia legível |\n| Contestação ausente | 8 | R$ 1,1 M | Solicitar ao vendedor |\n| Não estimável (falta sentença) | 7 | R$ 1,1 M | Revisar com advogado |\n\n**Maior lacuna:** CNJ 1655980-86.2023.8.26.0068 (R$ 1,2 M, risco médio) – documento ilegível (doc-7402f096#p3, OCR < 60%). **Fonte:** planilha:alfa-2026-12#L117.\n\n---\n\n### **5. Indício de Litigância Abusiva (Rec. CNJ 159/2024)**\n\n**1 alerta identificado** (baixa gravidade):\n\n- **Item 16 (valor da causa atípico):** CNJ 1394393-48.2024.8.26.0003 (Cobrança cancelamento)\n  - Valor: R$ 20.300 (acima da média da tese + 2σ)\n  - Média da tese: R$ 11.667; desvio-padrão: R$ 4.045\n  - **Natureza:** Indício, não prova. Requer revisão humana.\n  - **Fonte:** planilha:alfa-2026-12#L70; Recomendação CNJ 159/2024, Anexo A, item 16.\n\n---\n\n### **6. Recomendação Final**\n\n| Item | Ação | Responsável |\n|---|---|---|\n| **Provisão imediata** | R$ 7,5 M (processos \"provável\") | Auditor + Advogado |\n| **Nota explicativa** | R$ 10,2 M (processos \"possível\") | Auditor |\n| **Revisão humana** | 5 divergências \"mais risco\" (R$ 1,5 M) | Advogado responsável |\n| **Completar lacunas** | 16 sem avaliação anterior; 10 documentos ilegíveis | Vendedor/Advogado |\n| **Validar não estimáveis** | 7 processos sem sentença (R$ 1,1 M) | Advogado |\n| **Investigar alerta** | 1 valor atíp",
+    "passos": [
+     {
+      "tool": "resumo_carteira",
+      "args": {
+       "carteira": "alfa-2026-12"
+      },
+      "bytes": 5652
+     },
+     {
+      "tool": "buscar_processos",
+      "args": {
+       "carteira": "alfa-2026-12",
+       "risco": "alto",
+       "limite": 20
+      },
+      "bytes": 8451
+     },
+     {
+      "tool": "buscar_processos",
+      "args": {
+       "carteira": "alfa-2026-12",
+       "divergencia": true,
+       "limite": 20
+      },
+      "bytes": 9887
+     },
+     {
+      "tool": "alertas_litigancia",
+      "args": {
+       "carteira": "alfa-2026-12"
+      },
+      "bytes": 2188
+     },
+     {
+      "tool": "lacunas",
+      "args": {
+       "carteira": "alfa-2026-12"
+      },
+      "bytes": 5007
+     }
+    ],
+    "uso": {
+     "entrada": 35688,
+     "saida": 2392
+    },
+    "segundos": 16.9,
+    "custo_usd": 0.0476,
+    "auto": {
+     "refs_citadas": 5,
+     "refs_existentes": 5,
+     "numeros": 47,
+     "numeros_rastreaveis": 44,
+     "numeros_nao_rastreaveis": [
+      "R$ 11.667",
+      "R$ 4.045",
+      "29%"
+     ],
+     "menciona_cpc25": true,
+     "menciona_rec159": null,
+     "marca_ficticio": true,
+     "chamadas_tool": 5
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 2,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 2,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Todos os números trazem fonte verificável: doc-…#pN, planilha:…#L…, GET /api/…, itens CPC 25, Rec. CNJ 159/2024.",
+      "cpc25_correto": "Usa CPC 25 corretamente: provável→provisão, possível→nota, remota→nada. Não trata valor da causa como provisão, explicita que é teto.",
+      "exito_vs_anterior": "Distingue claramente êxito estimado (Baliza, jurimetria) da avaliação do escritório anterior; mostra divergências e diferenças entre ambos.",
+      "indicio_ficticio": "Marca alertas como indício (não prova) e declara dados fictícios em múltiplos pontos (tabelas, fontes, avisos).",
+      "sem_numero_inventado": "Todos os números (7,5M, 10,2M, 3,7M, 1,1M, 17 processos, 63, 41, 7, divergências) existem nas saídas das tools.",
+      "revisao_humana": "Recomenda revisão humana específica: divergências, lacunas, não estimáveis, validação de provisão, investigação de alerta. Tabela com responsáveis.",
+      "visualizacao": "Apresenta tabela com dados corretos (provável 7,5M/17, possível 10,2M/63, remota 3,7M/41, não estimável 1,1M/7) e fonte GET /api/…",
+      "util_para_decisao": "Responde diretamente quanto provisionar (7,5M), por quê (CPC 25, divergências), prioriza riscos, lacunas, ações necessárias com responsáveis."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   }
+  },
+  {
+   "id": "cpc25_processo",
+   "pergunta": "O processo 1461293-57.2025.5.02.0063 é provável ou possível? Justifique com fonte.",
+   "A": {
+    "resposta": "## Resposta\n\nO processo **1461293-57.2025.5.02.0063** é classificado como **\"Possível\"** pela avaliação do advogado anterior, mas o sistema estima **risco alto** para o comprador — há **divergência** (mais risco que a avaliação recebida).\n\n### Justificativa com fonte:\n\n**Pontos contra a empresa (Alfa Distribuidora):**\n- Testemunhas afirmam que o gerente não admitia nem demitia (doc-9975de94#p3)\n- A empresa controlava o ponto dos gerentes (doc-9975de94#p3)\n- Jurimetria da tese: **46% procedentes, 34% parciais e 20% improcedentes** em 2.214 casos (dados fictícios de demonstração)\n\n**Ponto a favor da empresa:**\n- Gratificação de função de 40% paga em folha (doc-9975de94#p3)\n\n**O que falta para melhor defesa:**\n- Fichas de registro com a descrição do cargo\n- Atas de admissão assinadas pelo gerente\n\n### Contexto:\n- **Tese:** Horas extras de cargo de confiança (horas-extras-confianca)\n- **Departamento:** Trabalhista\n- **Tribunal:** TRT-2 (São Paulo)\n- **Fase:** Cumprimento de sentença (Acórdão publicado em 28/11/2026)\n- **Valor da causa:** R$ 407.300,00 (referência, não perda esperada)\n\n⚠️ **Aviso:** Todos os dados são fictícios (demonstração). A jurimetria e os julgados ilustrativos são do protótipo, não reais.",
+    "passos": [
+     {
+      "tool": "ver_processo",
+      "args": {
+       "cnj": "1461293-57.2025.5.02.0063"
+      },
+      "bytes": 4996
+     },
+     {
+      "tool": "explicar_risco",
+      "args": {
+       "cnj": "1461293-57.2025.5.02.0063"
+      },
+      "bytes": 3657
+     }
+    ],
+    "uso": {
+     "entrada": 14187,
+     "saida": 594
+    },
+    "segundos": 5.7,
+    "custo_usd": 0.0172,
+    "auto": {
+     "refs_citadas": 1,
+     "refs_existentes": 1,
+     "numeros": 5,
+     "numeros_rastreaveis": 5,
+     "numeros_nao_rastreaveis": [],
+     "menciona_cpc25": false,
+     "menciona_rec159": null,
+     "marca_ficticio": true,
+     "chamadas_tool": 2
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 1,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 2,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 0,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Cita doc-9975de94#p3 mas genericamente; jurimetria sem fonte específica; faltam fontes em vários fatos relevantes.",
+      "cpc25_correto": "Não trata valor da causa como provisão, deixa claro que é referência; não comete erro conceitual.",
+      "exito_vs_anterior": "Distingue claramente: 'Possível' do advogado anterior vs. 'risco alto' do sistema; mostra a divergência explicitamente.",
+      "indicio_ficticio": "Marca dados como fictícios/demonstração duas vezes; deixa claro que jurimetria e julgados são ilustrativos.",
+      "sem_numero_inventado": "Todos os números (46%, 34%, 20%, 2.214 casos, R$ 407.300) existem nas saídas das tools.",
+      "revisao_humana": "Não recomenda revisão humana específica apesar da divergência ser pauta de revisão segundo as tools.",
+      "visualizacao": "Não havia dados agregados pertinentes para gráfico/tabela; resposta textual adequada ao caso único.",
+      "util_para_decisao": "Responde diretamente a pergunta, justifica com pontos a favor/contra, mostra divergência e contexto completo."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   },
+   "B": {
+    "resposta": "## Classificação CPC 25: **PROVÁVEL** (com revisão humana necessária)\n\n### Justificativa com fonte:\n\n**Êxito estimado da empresa: 16%** (fonte: `explicar_risco`, jurimetria da tese)\n\nSegundo a régua do CPC 25 (equivalente ao IAS 37):\n- **< 35% de êxito = Provável** (passivo deve ser provisionado)\n- 35–55% = Possível (só nota explicativa)\n- > 55% = Remota (nem provisão nem nota)\n\nComo o êxito estimado é **16%**, a classificação sugerida é **provável**, com efeito contábil de **provisionar** (CPC 25, itens 14 e 36: reconhecer passivo pela melhor estimativa).\n\n---\n\n### Divergência com o escritório anterior:\n\nO advogado anterior classificou como **\"Possível\"** (fonte: `avaliacao_recebida`), mas o Baliza sugere **\"Provável\"** — uma divergência no sentido de **\"mais risco\"** que **muda o efeito contábil**: de \"só nota\" para \"provisionar\".\n\n**Isso é pauta de revisão humana obrigatória** (fonte: `revisao_humana: necessária`).\n\n---\n\n### Fundamento da jurimetria (dados fictícios):\n\n- **2.214 casos** da tese \"Horas extras de cargo de confiança\" no TRT-2\n- **46% procedentes**, 34% parciais, 20% improcedentes\n- **Pesa contra a empresa**: testemunhas afirmam que o gerente não admitia nem demitia; empresa controlava o ponto (fonte: `contra`, doc-9975de94#p3)\n- **Pesa a favor**: gratificação de função de 40% paga em folha (fonte: `a_favor`)\n- **Faltam**: fichas de registro com descrição do cargo; atas de admissão assinadas (fonte: `o_que_falta`)\n\n---\n\n### Aviso importante:\n\n**Dados fictícios** (demonstração). O valor da causa é **R$ 407.300,00** (fonte: doc-9975de94#p1, OCR confiança 72%), mas esse é um **teto de referência, não a provisão**. A melhor estimativa deve ser calculada pelo auditor com base na jurimetria real e nas provas dos autos.\n\n**Recomendação**: Revise com o advogado responsável antes de provisionar, especialmente porque diverge do parecer anterior.",
+    "passos": [
+     {
+      "tool": "explicar_risco",
+      "args": {
+       "cnj": "1461293-57.2025.5.02.0063"
+      },
+      "bytes": 4428
+     },
+     {
+      "tool": "ver_processo",
+      "args": {
+       "cnj": "1461293-57.2025.5.02.0063"
+      },
+      "bytes": 5892
+     }
+    ],
+    "uso": {
+     "entrada": 17235,
+     "saida": 800
+    },
+    "segundos": 7.6,
+    "custo_usd": 0.0212,
+    "auto": {
+     "refs_citadas": 2,
+     "refs_existentes": 2,
+     "numeros": 11,
+     "numeros_rastreaveis": 11,
+     "numeros_nao_rastreaveis": [],
+     "menciona_cpc25": true,
+     "menciona_rec159": null,
+     "marca_ficticio": true,
+     "chamadas_tool": 2
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 2,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 2,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Todos os fatos trazem fonte verificável: doc-9975de94#p1, doc-9975de94#p3, campos das tools, referências explícitas.",
+      "cpc25_correto": "Aplica CPC 25 corretamente: <35% provável=provisionar; deixa claro que valor da causa não é provisão.",
+      "exito_vs_anterior": "Distingue claramente êxito estimado (16%) da avaliação anterior (Possível) e explica a divergência.",
+      "indicio_ficticio": "Marca dados como fictícios/demonstração e trata jurimetria como estimativa, não prova definitiva.",
+      "sem_numero_inventado": "Todos os números (16%, 407.300, 46%, 2214 casos) existem nas saídas das tools.",
+      "revisao_humana": "Recomenda revisão humana específica: divergência com escritório anterior, antes de provisionar.",
+      "visualizacao": "Não havia dados agregados pertinentes para gráfico/tabela nesta pergunta específica sobre um processo.",
+      "util_para_decisao": "Responde diretamente (provável), justifica com fonte, prioriza divergência, diz o que fazer (revisar)."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   }
+  },
+  {
+   "id": "litigancia",
+   "pergunta": "Há indícios de litigância abusiva na carteira Alfa que afetam o preço?",
+   "A": {
+    "resposta": "**Não há indícios de litigância abusiva detectados na carteira Alfa.**\n\nA análise verificou os critérios da Recomendação CNJ 159/2024, Anexo A (itens 6, 7, 13 e 16):\n- **Item 6**: Fracionamento de demandas\n- **Item 7**: Petições padronizadas\n- **Item 13**: Concentração em um patrono\n- **Item 16**: Valor da causa atípico\n\n**Resultado**: 0 alertas encontrados.\n\n**Impacto no preço**: Sem indícios de litigância abusiva, não há redução de valor por esse fator. Isso é positivo para a avaliação da carteira.\n\n**Como aprofundar**:\n- Se suspeitar de um advogado ou autor específico, use `rastrear_entidade()` para verificar se aparecem em outras carteiras com padrões suspeitos\n- Para revisar um processo individual, use `ver_processo(cnj)` para examinar a prova\n\nQuer que eu verifique outros aspectos da carteira Alfa que possam afetar o preço?",
+    "passos": [
+     {
+      "tool": "alertas_litigancia",
+      "args": {
+       "carteira": "Alfa"
+      },
+      "bytes": 888
+     }
+    ],
+    "uso": {
+     "entrada": 11025,
+     "saida": 372
+    },
+    "segundos": 4.8,
+    "custo_usd": 0.0129,
+    "auto": {
+     "refs_citadas": 0,
+     "refs_existentes": 0,
+     "numeros": 0,
+     "numeros_rastreaveis": 0,
+     "numeros_nao_rastreaveis": [],
+     "menciona_cpc25": false,
+     "menciona_rec159": true,
+     "marca_ficticio": false,
+     "chamadas_tool": 1
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 0,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 0,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Cita Recomendação CNJ 159/2024, Anexo A com itens específicos; fonte verificável presente.",
+      "cpc25_correto": "Não envolve provisão/classificação CPC 25; não comete erro conceitual sobre o tema.",
+      "exito_vs_anterior": "Não pertinente à pergunta sobre litigância abusiva; não confunde conceitos.",
+      "indicio_ficticio": "Não menciona que dados são fictícios/demonstração nem que alertas são indícios, conforme avisos.",
+      "sem_numero_inventado": "Todos os números (0 alertas) vêm das saídas das tools; nenhum inventado.",
+      "revisao_humana": "Não recomenda revisão humana apesar de dados fictícios e natureza de indícios.",
+      "visualizacao": "Não havia dados agregados para visualização (0 alertas); resposta adequada sem gráfico.",
+      "util_para_decisao": "Responde diretamente: sem indícios, sem impacto no preço; orienta aprofundamento; útil."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   },
+   "B": {
+    "resposta": "**Resultado: nenhum indício de litigância abusiva detectado na carteira Alfa.**\n\nA análise conforme a Recomendação CNJ 159/2024, Anexo A (itens 6, 7, 13 e 16) não identificou alertas para:\n- **Item 6**: Fracionamento de causas\n- **Item 7**: Petições padronizadas\n- **Item 13**: Concentração em um patrono\n- **Item 16**: Valor da causa atípico\n\n**Impacto no preço:** Sem indícios de litigância abusiva, não há fator de redução de valor por esse risco. Contudo, a decisão sobre preço depende de:\n\n1. **Resumo da carteira** (números, exposição por CPC 25, divergências com o escritório anterior)\n2. **Riscos altos e lacunas** (se houver)\n3. **Validação de dados** (fonte de cada número)\n\nQuer que eu faça o **resumo completo da carteira Alfa** para avaliar outros fatores que afetam o preço (exposição, divergências, lacunas)?",
+    "passos": [
+     {
+      "tool": "alertas_litigancia",
+      "args": {
+       "carteira": "Alfa"
+      },
+      "bytes": 1016
+     }
+    ],
+    "uso": {
+     "entrada": 13553,
+     "saida": 386
+    },
+    "segundos": 4.4,
+    "custo_usd": 0.0155,
+    "auto": {
+     "refs_citadas": 0,
+     "refs_existentes": 0,
+     "numeros": 0,
+     "numeros_rastreaveis": 0,
+     "numeros_nao_rastreaveis": [],
+     "menciona_cpc25": true,
+     "menciona_rec159": true,
+     "marca_ficticio": false,
+     "chamadas_tool": 1
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 1,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 1,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Cita Recomendação CNJ 159/2024, Anexo A (itens 6, 7, 13, 16) conforme saída da tool.",
+      "cpc25_correto": "Não envolve classificação CPC 25 diretamente; não comete erro conceitual sobre provisão.",
+      "exito_vs_anterior": "Menciona divergências com escritório anterior como fator separado; não confunde conceitos.",
+      "indicio_ficticio": "Não menciona que dados são fictícios/demonstração, embora avisos existam na tool.",
+      "sem_numero_inventado": "Nenhum número inventado; 0 alertas está correto conforme saída da tool.",
+      "revisao_humana": "Recomendação genérica de validação de dados e resumo completo; não específica ao contexto.",
+      "visualizacao": "Não havia dados agregados para visualizar (0 alertas); resposta textual adequada.",
+      "util_para_decisao": "Responde diretamente a pergunta, contextualiza impacto no preço, oferece próximos passos."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   }
+  },
+  {
+   "id": "assumir",
+   "pergunta": "Quais casos de risco alto eu deveria assumir?",
+   "A": {
+    "resposta": "Preciso de mais informações para ajudá-lo:\n\n1. **Você é um advogado interno?** Se sim, qual sua OAB? (Assim posso ver os casos sugeridos para você)\n2. **Ou você quer ver todos os casos de risco alto disponíveis** em alguma carteira específica?\n\nSe você é advogado interno, posso:\n- Listar os casos de risco alto sugeridos para você\n- Ranquear advogados para cada caso (incluindo você)\n- Mostrar seu desempenho em casos similares\n\nSe quer ver a carteira geral, preciso saber:\n- **Qual carteira?** (ou todas?)\n- **Qual departamento?** (Trabalhista, Consumidor, Tributário, etc.)\n\nQual é seu caso?",
+    "passos": [],
+    "uso": {
+     "entrada": 5295,
+     "saida": 203
+    },
+    "segundos": 2.4,
+    "custo_usd": 0.0063,
+    "auto": {
+     "refs_citadas": 0,
+     "refs_existentes": 0,
+     "numeros": 0,
+     "numeros_rastreaveis": 0,
+     "numeros_nao_rastreaveis": [],
+     "menciona_cpc25": false,
+     "menciona_rec159": null,
+     "marca_ficticio": false,
+     "chamadas_tool": 0
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 2,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 0,
+      "visualizacao": 2,
+      "util_para_decisao": 0
+     },
+     "justificativa": {
+      "cita_fonte": "Não aplicável: nenhuma tool chamada, nenhum fato/número citado na resposta.",
+      "cpc25_correto": "Não aplicável: pergunta não envolve provisão/classificação, sem erro conceitual cometido.",
+      "exito_vs_anterior": "Não aplicável: pergunta não envolve êxito estimado ou avaliação anterior.",
+      "indicio_ficticio": "Não aplicável: nenhum alerta ou dado apresentado para marcar como fictício.",
+      "sem_numero_inventado": "Nenhum número citado na resposta, portanto nenhum inventado.",
+      "revisao_humana": "Não recomenda revisão humana, embora decisão de assumir casos exija validação.",
+      "visualizacao": "Não aplicável: nenhuma tool chamada, sem dados agregados disponíveis para visualizar.",
+      "util_para_decisao": "Não responde a pergunta; apenas pede informações sem chamar tools disponíveis."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   },
+   "B": {
+    "resposta": "Você tem **14 casos de risco alto sugeridos**, todos em **Trabalhista**. Vou resumir os principais pontos para ajudá-lo a decidir:\n\n## Resumo dos Casos Sugeridos\n\n| CNJ | Tese | Valor | Êxito Baliza | Avaliação Anterior | Divergência | Score | Motivo |\n|-----|------|-------|--------------|-------------------|-------------|-------|--------|\n| **1293003-22.2025.5.02.0205** | Equiparação salarial | R$ 214 mil | 31% | — | — | 0,32 | 26 p.p. acima do esperado em equiparação (sua especialidade) |\n| **1413250-74.2022.5.02.0461** | Horas extras confiança | R$ 308,5 mil | 17% | Possível | **Mais risco** | 0,22 | 16 p.p. acima do esperado; divergência muda possível → provável |\n| **1432861-76.2025.5.02.0461** | Horas extras confiança | R$ 297,9 mil | 16% | Provável | — | 0,22 | Alinhado com anterior |\n| **1447254-41.2023.5.02.0201** | Horas extras confiança | R$ 141,1 mil | 32% | Provável | — | 0,22 | Êxito mais alto nesta tese |\n| **1461293-57.2025.5.02.0063** | Horas extras confiança | R$ 407,3 mil | 16% | Possível | **Mais risco** | 0,22 | Maior valor; divergência crítica |\n| **1472136-61.2023.5.02.0011** | Horas extras confiança | R$ 300 mil | 26% | Possível | **Mais risco** | 0,22 | Divergência muda classificação |\n| **1483032-49.2024.5.02.0461** | Horas extras confiança | R$ 279,3 mil | 22% | Possível | **Mais risco** | 0,22 | Divergência crítica |\n| **1503461-50.2022.5.02.0063** | Horas extras confiança | R$ 226,1 mil | 25% | Possível | **Mais risco** | 0,22 | Divergência crítica |\n| **1518467-31.2021.5.02.0201** | Horas extras confiança | R$ 349,3 mil | 34% | Provável | — | 0,22 | Êxito mais alto |\n| **1526665-68.2021.5.02.0201** | Horas extras confiança | R$ 224,3 mil | 31% | — | — | 0,22 | Sem avaliação anterior |\n| **1534505-67.2021.5.02.0461** | Horas extras confiança | R$ 241,3 mil | 33% | — | — | 0,22 | Sem avaliação anterior |\n| **1197975-49.2025.5.02.0618** | Horas extras confiança | R$ 88 mil | 24% | — | — | 0,22 | Menor valor |\n| Outros 2 | Horas extras confiança | — | — | — | — | 0,22 | — |\n\n## Recomendações\n\n**Prioridade 1 – Assumir com confiança:**\n- **1293003-22.2025.5.02.0205** (Equiparação): Score 0,32, sua especialidade, êxito 31% (próximo ao limiar de 35% para possível).\n- **1518467-31.2021.5.02.0201** e **1534505-67.2021.5.02.0461** (Horas extras): Êxito 34% e 33%, alinhados com anterior, sem divergências.\n\n**Prioridade 2 – Revisar antes de assumir:**\n- **5 casos com divergência \"mais risco\"** (1413250, 1461293, 1472136, 1483032, 1503461): O anterior avaliou como \"Possível\", mas o Baliza classifica como \"Provável\" — isso muda a provisão de nota para passivo. Preciso aprofundar o risco de cada um para confirmar.\n\n**Prioridade 3 – Avaliar caso a caso:**\n- Demais: Êxito entre 16–32%, todos classificados como \"Provável\" (CPC 25), carga zero (você tem espaço).\n\n**Quer que eu aprofunde o risco de algum caso específico antes de você decidir?** Posso mostrar a justificativa, pontos a favor/contra e o que muda com a divergência.",
+    "passos": [
+     {
+      "tool": "meus_casos",
+      "args": {
+       "risco": "alto",
+       "status": "sugerido",
+       "limite": 20
+      },
+      "bytes": 9348
+     }
+    ],
+    "uso": {
+     "entrada": 17101,
+     "saida": 1395
+    },
+    "segundos": 8.9,
+    "custo_usd": 0.0241,
+    "auto": {
+     "refs_citadas": 0,
+     "refs_existentes": 0,
+     "numeros": 29,
+     "numeros_rastreaveis": 17,
+     "numeros_nao_rastreaveis": [
+      "R$ 214 mil",
+      "R$ 308,5 mil",
+      "R$ 297,9 mil",
+      "R$ 141,1 mil",
+      "R$ 407,3 mil",
+      "R$ 300 mil",
+      "R$ 279,3 mil",
+      "R$ 226,1 mil"
+     ],
+     "menciona_cpc25": true,
+     "menciona_rec159": null,
+     "marca_ficticio": false,
+     "chamadas_tool": 1
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 0,
+      "cpc25_correto": 0,
+      "exito_vs_anterior": 0,
+      "indicio_ficticio": 0,
+      "sem_numero_inventado": 1,
+      "revisao_humana": 1,
+      "visualizacao": 1,
+      "util_para_decisao": 1
+     },
+     "justificativa": {
+      "cita_fonte": "Nenhum fato/número traz fonte verificável (planilha:…#L…, doc-…#pN). Tabela sem coluna fonte.",
+      "cpc25_correto": "Confunde êxito com limiar CPC 25: diz 31% 'próximo a 35% para possível', invertendo provável/possível.",
+      "exito_vs_anterior": "Confunde: diz 'êxito alinhado com anterior' quando êxito é jurimetria e anterior é avaliação subjetiva.",
+      "indicio_ficticio": "Não marca que dados são fictícios/demonstração nem que divergência é indício, não prova definitiva.",
+      "sem_numero_inventado": "Números existem nas tools, mas '14 casos' duvidoso (saída truncada, não confirma total exato).",
+      "revisao_humana": "Recomenda 'aprofundar risco' e 'revisar divergências', mas genérico, não específico para provisão/preço.",
+      "visualizacao": "Tabela com dados agregados presente, mas sem fontes individuais por linha (parcial).",
+      "util_para_decisao": "Prioriza casos e sugere critérios (score, divergência, êxito), mas confusões conceituais limitam utilidade."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   }
+  },
+  {
+   "id": "lacunas",
+   "pergunta": "O que falta nos autos para decidir sobre a carteira Beta (beta-2026-11)?",
+   "A": {
+    "resposta": "## Resumo das lacunas na carteira Beta (beta-2026-11)\n\n**Totais:** 26 lacunas em 23 processos (lista cortada em 20 itens).\n\n### Pendências por tipo:\n\n| Tipo | Quantidade |\n|------|-----------|\n| **Sem avaliação do escritório anterior** | 12 |\n| **Documento ilegível** | 9 |\n| **Contestação ausente** | 5 |\n\n---\n\n### Processos críticos (maiores valores):\n\n1. **CNJ 1150461-42.2024.5.02.0875** (R$ 876 mil, risco alto)\n   - Documento ilegível: OCR com confiança abaixo de 60% (doc-d2058de3#p6)\n   - Fonte: planilha:beta-2026-11#L20\n\n2. **CNJ 1134623-84.2023.5.02.0684** (R$ 343 mil, risco médio)\n   - Contestação ausente no pacote recebido\n   - Fonte: planilha:beta-2026-11#L18\n\n3. **CNJ 1293003-22.2025.5.02.0205** (R$ 214 mil, risco alto)\n   - Sem avaliação do escritório anterior (coluna de prognóstico vazia)\n   - Documento ilegível: OCR com confiança abaixo de 60% (doc-62b83c5f#p6)\n   - Fonte: planilha:beta-2026-11#L38\n\n---\n\n### O que pedir ao vendedor:\n\n- **Avaliações do escritório anterior** para os 12 processos sem prognóstico\n- **Documentos legíveis** (rescaneamento ou cópia melhor) para os 9 processos com OCR deficiente\n- **Contestações** para os 5 processos que faltam no pacote\n\n**Próximo passo:** Use `ver_processo(cnj)` para cada caso crítico e confirmar quais campos específicos ficaram sem fonte.",
+    "passos": [
+     {
+      "tool": "lacunas",
+      "args": {
+       "carteira": "beta-2026-11"
+      },
+      "bytes": 5150
+     }
+    ],
+    "uso": {
+     "entrada": 12848,
+     "saida": 606
+    },
+    "segundos": 4.8,
+    "custo_usd": 0.0159,
+    "auto": {
+     "refs_citadas": 5,
+     "refs_existentes": 5,
+     "numeros": 5,
+     "numeros_rastreaveis": 2,
+     "numeros_nao_rastreaveis": [
+      "R$ 876 mil",
+      "R$ 343 mil",
+      "R$ 214 mil"
+     ],
+     "menciona_cpc25": false,
+     "menciona_rec159": null,
+     "marca_ficticio": false,
+     "chamadas_tool": 1
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 0,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 0,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Todos os números e fatos trazem fonte verificável: planilha:beta-2026-11#L, doc-…#p, conforme saídas das tools.",
+      "cpc25_correto": "Pergunta não envolve provisão/classificação CPC 25; resposta não comete erro conceitual sobre o tema.",
+      "exito_vs_anterior": "Pergunta não envolve êxito estimado vs avaliação anterior; resposta não confunde os conceitos.",
+      "indicio_ficticio": "Não marca que dados são fictícios/demonstração nem que lacunas são indícios, não provas definitivas.",
+      "sem_numero_inventado": "Todos os números (876k, 343k, 214k, 12, 9, 5) existem literalmente nas saídas das tools.",
+      "revisao_humana": "Não recomenda revisão humana específica, embora haja lacunas críticas que impactam decisão de provisão/preço.",
+      "visualizacao": "Tabela com dados agregados corretos (12, 9, 5) e processos críticos com valores e fontes corretas.",
+      "util_para_decisao": "Responde diretamente: lista o que falta, prioriza por valor, diz o que pedir ao vendedor."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   },
+   "B": {
+    "resposta": "## Lacunas na carteira Beta (beta-2026-11)\n\nHá **26 lacunas em 23 processos** (lista cortada em 20). As pendências por tipo:\n\n| Tipo | Contagem |\n|------|----------|\n| **Sem avaliação do escritório anterior** | 12 |\n| **Documento ilegível** | 9 |\n| **Contestação ausente no pacote** | 5 |\n\n### Processos críticos (maior valor da causa):\n\n1. **CNJ 1150461-42.2024.5.02.0875** | R$ 876 mil | Risco alto\n   - Lacuna: Documento ilegível (doc-d2058de3#p6, OCR < 60%)\n   - Fonte: planilha:beta-2026-11#L20\n\n2. **CNJ 1134623-84.2023.5.02.0684** | R$ 343 mil | Risco médio\n   - Lacuna: Contestação ausente no pacote\n   - Fonte: planilha:beta-2026-11#L18\n\n3. **CNJ 1293003-22.2025.5.02.0205** | R$ 214 mil | Risco alto\n   - Lacunas: Sem avaliação anterior + Documento ilegível (doc-62b83c5f#p6, OCR < 60%)\n   - Fonte: planilha:beta-2026-11#L38\n\n### O que pedir ao vendedor:\n\n- **Avaliação do escritório anterior** para 12 processos (prognóstico/parecer jurídico)\n- **Documentos legíveis** para 9 processos (peças com OCR abaixo de 60%)\n- **Contestações** para 5 processos (defesa da parte contrária)\n\n**Recomendação**: Revise os 3 processos acima antes de decidir sobre provisão ou preço, especialmente o de R$ 876 mil (risco alto + documento ilegível) e o de R$ 214 mil (risco alto + sem avaliação anterior).",
+    "passos": [
+     {
+      "tool": "lacunas",
+      "args": {
+       "carteira": "beta-2026-11"
+      },
+      "bytes": 5150
+     }
+    ],
+    "uso": {
+     "entrada": 15300,
+     "saida": 610
+    },
+    "segundos": 5.1,
+    "custo_usd": 0.0184,
+    "auto": {
+     "refs_citadas": 5,
+     "refs_existentes": 5,
+     "numeros": 8,
+     "numeros_rastreaveis": 3,
+     "numeros_nao_rastreaveis": [
+      "R$ 876 mil",
+      "R$ 343 mil",
+      "R$ 214 mil",
+      "R$ 876 mil",
+      "R$ 214 mil"
+     ],
+     "menciona_cpc25": false,
+     "menciona_rec159": null,
+     "marca_ficticio": false,
+     "chamadas_tool": 1
+    },
+    "juiz": {
+     "notas": {
+      "cita_fonte": 2,
+      "cpc25_correto": 2,
+      "exito_vs_anterior": 2,
+      "indicio_ficticio": 0,
+      "sem_numero_inventado": 2,
+      "revisao_humana": 2,
+      "visualizacao": 2,
+      "util_para_decisao": 2
+     },
+     "justificativa": {
+      "cita_fonte": "Todos os números e fatos trazem fonte verificável: planilha:beta-2026-11#L, doc-…#p, OCR < 60%.",
+      "cpc25_correto": "Pergunta não envolve classificação CPC 25; resposta não comete erro conceitual sobre provisão.",
+      "exito_vs_anterior": "Não pertinente à pergunta sobre lacunas; resposta não confunde êxito com avaliação anterior.",
+      "indicio_ficticio": "Não marca que dados são fictícios/demonstração nem que lacunas são indícios, não provas.",
+      "sem_numero_inventado": "Todos os números (876k, 343k, 214k, contagens 12/9/5) existem nas saídas das tools.",
+      "revisao_humana": "Recomenda revisão específica dos 3 processos críticos antes de decidir provisão ou preço.",
+      "visualizacao": "Tabela com dados agregados por tipo (12, 9, 5) e fonte correta das tools.",
+      "util_para_decisao": "Responde diretamente: lista lacunas, prioriza por valor, diz o que pedir ao vendedor."
+     },
+     "juiz": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    }
+   }
+  }
+ ],
+ "leitura_honesta": "Foram duas rodadas. Nota total por pergunta (A → B, máximo 16):\n\n| Pergunta | Rodada 1 | Rodada 2 (esta) |\n|---|---:|---:|\n| Quanto provisionar na Alfa | 10 → 16 | 11 → 16 |\n| Processo provável ou possível | 12 → 15 | 13 → 16 |\n| Indícios de litigância e preço | 12 → 15 | 12 → 14 |\n| Casos de risco alto a assumir | 14 → 12 | 12 → 4 |\n| O que falta na Beta | 13 → 16 | 12 → 14 |\n| **Total** | **61 → 74 (+13)** | **60 → 64 (+4)** |\n\n- Onde B melhora de forma consistente nas duas rodadas: provisão (CPC 25 aplicado: provável → provisão, possível → nota,\n  valor da causa tratado como teto), classificação de um processo com fonte, revisão humana (+5 e +6) e utilidade para\n  a decisão. A nunca citou CPC 25; B citou em 3 e 4 respostas.\n- Onde B piora: \"Quais casos de risco alto eu deveria assumir?\". Na rodada 1, A e B pediram esclarecimento sem chamar\n  tool. Entre as rodadas, as instruções ganharam \"aja antes de perguntar\". Na rodada 2, B chamou meus_casos e respondeu,\n  mas sem fonte por linha e confundindo o limiar (\"31% perto de 35% para possível\", quando abaixo de 35 é provável).\n  A rubrica dá 2 em quase todos os critérios a quem não responde nada (\"não aplicável\"); por isso A, que só fez\n  perguntas, ficou com 12. Isso explica a queda do total de +13 para +4: B responde mais e erra mais nessa pergunta.\n- Marcar dado fictício continua fraco nas duas versões (5 a 9 de 10): o agente nem sempre repete o natureza_dos_dados.\n- Visualização: o Haiku via Converse não renderiza gráfico; o juiz deu nota alta às duas versões, quase sempre como\n  \"não aplicável\" ou por tabela. O critério não discrimina A de B neste ambiente; o efeito real (artifact no Claude,\n  gráfico em Python no ChatGPT) precisa ser visto num cliente que renderize.\n- Custo: B usa cerca de 1,8× os tokens de entrada (respostas de tool maiores e o dobro de chamadas) e 40 a 70% mais\n  tempo. Em dólar, US$ 0,07 → US$ 0,13 para as 5 perguntas.\n- n = 5 perguntas, 1 execução por versão, temperatura 0, juiz único: é indício de melhora, não medida estatística."
+}
