@@ -30,7 +30,7 @@ export default function AppShell() {
   const nav = useNavigate()
   const aberto = params.get('p')
 
-  useEffect(() => { api.carteiras().then(e => setCarteiras(e.dados)).catch(() => {}) }, [])
+  useEffect(() => { api.carteiras().then(e => setCarteiras(e.dados)).catch(() => {}) }, [carteira]) // recarrega ao trocar (inclui carteiras novas do upload)
   const abrirProcesso = (cnj: string) => { const p = new URLSearchParams(params); p.set('p', cnj); setParams(p) }
   const fechar = () => { const p = new URLSearchParams(params); p.delete('p'); setParams(p) }
 

@@ -48,9 +48,15 @@ def _montar(nos) -> Grafo:
                           for r in rels])
 
 
+_ALERTAS_EM: dict[str, float] = {}
+
+
 def grafo(carteira: Optional[str] = None, foco: Optional[str] = None, limite: int = 600) -> Grafo:
     escopo = carteira or "todas"
-    alertas(carteira)  # garante os nós Alerta do escopo
+    import time as _t
+    if _t.time() - _ALERTAS_EM.get(escopo, 0) > 120:  # recalcula alertas no máx. a cada 2 min por escopo
+        alertas(carteira)  # garante os nós Alerta do escopo
+        _ALERTAS_EM[escopo] = _t.time()
     if foco:
         tipo, chave = None, foco
         if ":" in foco and foco.split(":", 1)[0] in _PREF_TIPO:

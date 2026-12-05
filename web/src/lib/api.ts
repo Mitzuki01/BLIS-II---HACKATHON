@@ -62,8 +62,13 @@ export const api = {
   },
   /** SSE dos eventos do job */
   eventos: (jobId: string, onEvento: (e: EventoJob) => void) => {
+    // o backend nomeia cada evento SSE com a etapa (event: <etapa>), então escutamos todas
     const es = new EventSource(`/api/jobs/${jobId}/eventos`)
-    es.onmessage = m => { try { onEvento(JSON.parse(m.data)) } catch { /* ignora */ } }
+    const h = (m: MessageEvent) => { try { onEvento(JSON.parse(m.data)) } catch { /* ignora */ } }
+    es.onmessage = h
+    ;['recebimento', 'leitura', 'ocr', 'extracao', 'classificacao', 'jurimetria', 'estimativa', 'grafo', 'fim', 'erro']
+      .forEach(et => es.addEventListener(et, h as EventListener))
+    es.addEventListener('fim', () => es.close()); es.addEventListener('erro', () => es.close())
     return () => es.close()
   },
 }

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Optional
 
 from baliza import config
-from baliza.contracts import Carteira, DocumentoRef, EventoJob, Processo, ProcessoBruto, Tese
+from baliza.contracts import Assunto, Carteira, DocumentoRef, EventoJob, ParteBruta, Processo, ProcessoBruto, Tese
 from baliza.services import estado
 
 log = logging.getLogger(__name__)
@@ -98,7 +98,84 @@ def _ler_fallback(caminho: Path) -> list[ProcessoBruto]:
             if f.is_file() and f.suffix.lower() in EXTENSOES - {".zip"} and not f.name.startswith("."):
                 out.extend(ler_arquivo(f))
         return out
-    raise ValueError(f"{caminho.name}: leitura de {ext} depende do conector de arquivo (D3), ainda indisponível.")
+    if ext in (".csv", ".xlsx", ".xls"):
+        return _planilha_fallback(caminho)
+    raise ValueError(f"{caminho.name}: formato {ext} não suportado.")
+
+
+_SINONIMOS = {
+    "cnj": ("processo", "numero", "cnj", "n processo", "no processo", "numero do processo"),
+    "valor_causa": ("valor da causa", "valor"),
+    "avaliacao_advogado": ("prognostico", "avaliacao", "risco", "probabilidade"),
+    "autor": ("autor", "parte contraria", "reclamante", "requerente"),
+    "orgao_julgador": ("vara", "orgao", "orgao julgador", "juizo"),
+    "fase": ("fase",),
+    "assunto": ("assunto", "tese", "materia"),
+}
+
+
+def _norm_col(s: str) -> str:
+    import unicodedata
+
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9 ]", " ", s).split("(")[0].strip().replace("  ", " ")
+
+
+def _valor(s) -> Optional[float]:
+    if s is None or s == "":
+        return None
+    if isinstance(s, (int, float)):
+        return float(s)
+    t = re.sub(r"[^\d,.\-]", "", str(s))
+    if "," in t and t.rfind(",") > t.rfind("."):
+        t = t.replace(".", "").replace(",", ".")
+    else:
+        t = t.replace(",", "")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def _planilha_fallback(caminho: Path) -> list[ProcessoBruto]:
+    """Leitor mínimo de planilha (até o conector D3 chegar): colunas por sinônimo, avaliação como veio."""
+    import csv
+
+    if caminho.suffix.lower() == ".csv":
+        texto = caminho.read_text(encoding="utf-8-sig", errors="replace")
+        dialeto = csv.Sniffer().sniff(texto[:2000], delimiters=",;\t")
+        linhas = list(csv.reader(texto.splitlines(), dialeto))
+    else:
+        from openpyxl import load_workbook
+
+        ws = load_workbook(caminho, read_only=True, data_only=True).active
+        linhas = [list(r) for r in ws.iter_rows(values_only=True)]
+    if not linhas:
+        return []
+    cab = [_norm_col(c) for c in linhas[0]]
+    idx: dict[str, int] = {}
+    for campo, sins in _SINONIMOS.items():
+        for i, c in enumerate(cab):
+            if c in sins or any(c.startswith(s) for s in sins):
+                idx.setdefault(campo, i)
+                break
+    out = []
+    for n, row in enumerate(linhas[1:], start=2):
+        if not any(row):
+            continue
+        g = lambda k: (row[idx[k]] if k in idx and idx[k] < len(row) else None)  # noqa: E731
+        cnj = _cnj_do_nome(str(g("cnj") or "")) or (str(g("cnj")).strip() if g("cnj") else None)
+        autor = g("autor")
+        out.append(ProcessoBruto(
+            cnj=cnj, fonte="planilha", valor_causa=_valor(g("valor_causa")),
+            avaliacao_advogado=str(g("avaliacao_advogado")).strip() if g("avaliacao_advogado") else None,
+            orgao_julgador=str(g("orgao_julgador")) if g("orgao_julgador") else None,
+            fase=str(g("fase")) if g("fase") else None,
+            assuntos=[Assunto(nome=str(g("assunto")))] if g("assunto") else [],
+            partes=[ParteBruta(nome=str(autor), polo="ativo")] if autor else [],
+            linha_planilha=n,
+        ))
+    return out
 
 
 def ler_arquivo(caminho: Path) -> list[ProcessoBruto]:
