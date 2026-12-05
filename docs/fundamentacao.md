@@ -1,39 +1,39 @@
 ---
-titulo: "Baliza · fundamentação — a base numérica do pitch"
+titulo: "Baliza · fundamentação: a base numérica do pitch"
 descricao: "Os números que sustentam o pitch do Baliza: estoque de processos, perda visível, perda invisível, tempo, litigância abusiva e mercado. Cada número traz a fonte; o que não tem fonte entra como premissa declarada."
 data: 2026-12-05
 tipo: pitch-fundamentacao
 ---
 
-# Fundamentação — a base numérica do pitch
+# Fundamentação: a base numérica do pitch
 
 ## O problema
 
-O Judiciário brasileiro encerrou 2025 com **75,5 milhões de processos pendentes** — dos quais **59 milhões em tramitação efetiva**. Um ano antes, eram **80,6 milhões** pendentes no fim de 2024. Manter essa máquina custou **R$ 146,5 bilhões em 2024**, cerca de **1,2% do PIB**.
+O Judiciário brasileiro encerrou 2025 com **75,5 milhões de processos pendentes**, dos quais **59 milhões em tramitação efetiva**. Um ano antes, eram **80,6 milhões** pendentes no fim de 2024. Manter essa máquina custou **R$ 146,5 bilhões em 2024**, cerca de **1,2% do PIB**.
 
-Dentro desse estoque estão as carteiras que trocam de mão: quando uma empresa troca de escritório ou é vendida, a carteira judicial chega como planilha, autos em PDF e e-mails — e a avaliação de risco embutida nela é de quem tinha interesse no resultado.
+Parte desse estoque está em carteiras que mudam de mão. Quando uma empresa troca de escritório ou é vendida, a carteira chega como planilha, autos em PDF e e-mails, e a avaliação de risco que vem junto foi feita por quem a montou.
 
 ## Perda visível
 
 O que aparece no balanço e ainda assim chega errado:
 
-- **CPC 25** separa a contingência em três faixas: **provável** vira provisão no passivo; **possível** vai só para nota explicativa; **remoto** não é divulgado. A classificação errada muda o balanço — e o preço do deal.
-- **Aderência de divulgação no IBrX-100:** apenas **78%** das companhias divulgam provisões e **76%** divulgam contingências conforme o CPC 25. Ou seja, mesmo a parte "visível" da perda judicial é sub-relatada por uma fatia relevante das maiores empresas do país.
-- **Escrow e holdback em M&A:** os mecanismos usados para repartir o risco de contingências judiciais são retidos do preço de compra — não existe percentual público confiável de quanto fica retido; é **caso a caso**.
-- **Precatórios:** o estoque alcançou **R$ 330,4 bilhões** (Mapa Anual do CNJ 2025), com **R$ 113,4 bilhões pagos em 2025** — um mercado inteiro de ativos judiciais cujo preço depende de avaliar risco processual em escala, e onde a disputa por dados é aberta (FIDCs de precatórios em alta).
+- **CPC 25** separa a contingência em três faixas: **provável** vira provisão no passivo; **possível** vai só para nota explicativa; **remoto** não é divulgado. A classificação errada muda o balanço e o preço da operação.
+- **Aderência de divulgação no IBrX-100:** apenas **78%** das companhias divulgam provisões e **76%** divulgam contingências conforme o CPC 25. Mesmo a perda que deveria aparecer no balanço deixa de ser divulgada por parte das maiores companhias.
+- **Escrow e holdback em M&A:** os mecanismos usados para repartir o risco de contingências judiciais são retidos do preço de compra. Não há percentual público confiável de quanto fica retido: é **caso a caso**.
+- **Precatórios:** o estoque alcançou **R$ 330,4 bilhões** (Mapa Anual do CNJ 2025), com **R$ 113,4 bilhões pagos em 2025**. É um mercado de ativos judiciais cujo preço depende de avaliar risco processual em escala (FIDCs de precatórios em alta).
 
 ## Perda invisível
 
-Hipótese de trabalho — não há número público, então a seção é qualitativa por desenho:
+Hipótese de trabalho. Não há número público, por isso a seção é só qualitativa:
 
-- **Prazos e urgências escondidos na carteira herdada:** prazo em curso, audiência próxima e procuração faltando não aparecem na planilha do escritório anterior; quem recebe descobre depois — às vezes tarde demais (revelia, recurso deserto, audiência sem preposto).
-- **"Possível" que na verdade é "provável":** se a avaliação do anterior subestimou o risco, a provisão fica abaixo do necessário e a surpresa desembarca no balanço do comprador após o fechamento — sem escrow que a cubra.
-- **Caso difícil entregue ao advogado errado:** sem leitura da carteira por tese e por departamento, o processo mais difícil pode ir para quem nunca venceu aquela tese — a perda entra no histórico, não no diagnóstico.
+- **Prazos e urgências escondidos na carteira herdada:** prazo em curso, audiência próxima e procuração faltando não aparecem na planilha do escritório anterior; quem recebe descobre depois, às vezes tarde (revelia, recurso deserto, audiência sem preposto).
+- **"Possível" que na verdade é "provável":** se a avaliação do anterior subestimou o risco, a provisão fica abaixo do necessário e a diferença aparece no balanço do comprador depois do fechamento, sem escrow que a cubra.
+- **Caso difícil entregue ao advogado errado:** sem leitura da carteira por tese e por departamento, o processo mais difícil pode ir para quem nunca venceu aquela tese.
 
 ## Tempo
 
-- **Tempo médio no Judiciário:** **3 anos e 7 meses** para processos pendentes e **2 anos e 4 meses** para os baixados. Cada caso na carteira recebida é, em média, uma obrigação de anos — não de meses.
-- **Custo direto de uma reclamação trabalhista:** **R$ 8 a 25 mil** (estimativa comercial) — o piso do que cada processo já custa antes de qualquer condenação.
+- **Tempo médio no Judiciário:** **3 anos e 7 meses** para processos pendentes e **2 anos e 4 meses** para os baixados. Um processo da carteira recebida tende a durar anos.
+- **Custo direto de uma reclamação trabalhista:** **R$ 8 a 25 mil** por processo, sem contar condenação (estimativa comercial, não estatística oficial).
 
 ### A conta da triagem manual
 
@@ -47,27 +47,27 @@ Premissas declaradas (ver seção homônima): triagem manual de **1 a 3 horas po
 | 5.000 | 5.000 – 15.000 | R$ 970.000 | R$ 11.475.000 |
 | 50.000 | 50.000 – 150.000 | R$ 9.700.000 | R$ 114.750.000 |
 
-Uma carteira de 5.000 processos gasta entre **5 mil e 15 mil horas** só para saber o que existe — entre **R$ 970 mil e R$ 11,4 milhões** em hora de advogado, antes de qualquer decisão jurídica.
+Uma carteira de 5.000 processos consome entre **5 mil e 15 mil horas** de triagem, entre **R$ 970 mil e R$ 11,5 milhões** em hora de advogado, antes de qualquer decisão.
 
 ## Litigância abusiva
 
-- **Recomendação CNJ nº 159/2024:** marco oficial contra a litigância predatória e abusiva. O Anexo A lista os sinais — o Baliza detecta os itens **6, 7, 13 e 16** na carteira que recebe.
-- **Nota Técnica 1/2022 do CI-TJMG:** mais de **R$ 10,7 bilhões de prejuízo em 2020**, computados em apenas **2 assuntos** — a litigância predatória tem custo mensurável e concentração temática.
+- **Recomendação CNJ nº 159/2024:** recomenda medidas contra a litigância abusiva. O Anexo A lista as condutas que servem de indício; o Baliza sinaliza os itens **6, 7, 13 e 16** na carteira recebida, como indício para revisão.
+- **Nota Técnica 1/2022 do CI-TJMG:** mais de **R$ 10,7 bilhões de prejuízo em 2020**, computados em apenas **2 assuntos**: o custo é mensurável e concentrado em poucos temas.
 - O dano que não entra na contabilidade é tratado pela imprensa especializada como **"custo invisível"** da litigância predatória.
 
 ## Mercado
 
-- **Precatórios como ativo:** estoque de R$ 330,4 bi e R$ 113,4 bi pagos em 2025 sustentam um mercado secundário crescente — FIDCs de precatórios em alta —, que depende de avaliação de risco processual em escala.
-- **Dados como o gargalo:** a disputa no mercado de ativos judiciais é, antes de tudo, uma **disputa pelos dados** — quem tem a carteira conferida com fonte decide melhor e mais rápido.
-- **O custo de manter o sistema:** R$ 146,5 bi/ano (1,2% do PIB) é o preço de 75,5 milhões de processos sem triagem prévia confiável.
+- **Precatórios como ativo:** estoque de R$ 330,4 bi e R$ 113,4 bi pagos em 2025, com mercado secundário em crescimento (FIDCs de precatórios), que depende de avaliar risco processual em escala.
+- **Dados:** a imprensa especializada descreve o mercado de ativos judiciais como uma disputa pelos dados (Migalhas, nas fontes).
+- **Custo do sistema:** o Judiciário custou R$ 146,5 bi em 2024 (1,2% do PIB).
 
 ## Premissas declaradas
 
-Números usados no pitch que **não têm fonte publicável** — são premissas do produto, apresentadas como tal:
+Números usados no pitch que **não têm fonte publicável**: são premissas do produto, apresentadas como tal:
 
 - **Triagem manual:** entre **1 e 3 horas por processo** para abrir, situar e priorizar um processo recebido. Uma carteira de 5.000 processos leva de **5 mil a 15 mil horas**.
 - **Hora de advogado:** entre **R$ 194 e R$ 765** (tabela OAB-SP; conferir o ano vigente na fonte listada).
-- **Perda invisível:** qualitativa por desenho — prazos e urgências ocultos na carteira, provisão subestimada ("possível" que era "provável") e mau casamento advogado↔caso. Não existe estatística pública confiável para esses três efeitos.
+- **Perda invisível:** só qualitativa: prazos e urgências ocultos na carteira, provisão subestimada ("possível" que era "provável") e caso entregue a advogado sem histórico na tese. Não existe estatística pública confiável para esses três efeitos.
 
 ## Fontes
 

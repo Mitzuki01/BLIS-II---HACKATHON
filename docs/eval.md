@@ -1,4 +1,4 @@
-# Eval da extração: a IA melhora? (H4)
+# Eval da extração: regras, regras + IA e só IA
 
 Rodado em 05/12/2026 contra **Bedrock e Textract reais** (us-east-1). Reproduzir:
 
@@ -72,17 +72,17 @@ recebe `AccessDeniedException` no `InvokeModel`; ficou fora do eval.
 
 **Recomendação:** manter o **Haiku 4.5** e corrigir o formato da chamada (abaixo), em vez de pagar 3,2× pelo Sonnet.
 Confirmado após a correção: o Haiku no B foi a 100% nos médios/difíceis, acima do Sonnet sem correção, a ~38% do custo.
-O ganho do Sonnet no cenário B vem quase todo de ele quebrar menos o tool use, não de ler melhor: no cenário C,
+O ganho do Sonnet no cenário B vem quase todo de ele quebrar menos o tool use: no cenário C,
 com o mesmo texto, o Haiku acerta 100% e o Sonnet 98,8% (errou a tese de um caso, criando `nova:` em vez de usar
-`insalubridade` do catálogo). A US$ 3–7 por mil documentos, custo não decide; latência e confiabilidade do formato decidem.
+`insalubridade` do catálogo). A US$ 3–7 por mil documentos, o custo pesa pouco; latência e confiabilidade do formato pesam mais.
 
-## Conclusões honestas
+## Conclusões
 
-1. **A IA melhora, e muito, onde não há âncora.** Só regras acertam 56% dos médios e 62% dos difíceis; com a IA abaixo
+1. **A IA melhora a extração onde o texto não tem âncora.** Só regras acertam 56% dos médios e 62% dos difíceis; com a IA abaixo
    do limiar (B), 92% e 81%. Autor e réu sem rótulo `AUTOR:` são o grande buraco das regras (50% e 45%). Nos fáceis a
    IA não acrescenta nada (98% → 98%) e quase não é chamada, que é o comportamento desejado. Vara, departamento e tese já
    estavam bons nas regras/catálogo neste conjunto e a IA não mudou nada ali.
-2. **O cenário B perde para o "só IA" por um defeito de formato, não de inteligência.** Em 3 de 26 chamadas o Haiku
+2. **O cenário B ficou abaixo do "só IA" por um defeito no formato da resposta.** Em 3 de 26 chamadas o Haiku
    devolveu o tool use quebrado: em vez de `{campo: {valor, fonte, trecho}}`, veio
    `{"valor_causa": "\n<parameter name=\"valor\">12000.75", "fonte": ..., "trecho": ...}` e os demais campos sumiram.
    `llm.completar` tratava isso como "IA não encontrou" e o processo ficava com lacunas (doc 13 perdeu 4 campos). O defeito
