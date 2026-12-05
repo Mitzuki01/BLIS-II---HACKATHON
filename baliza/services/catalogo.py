@@ -1,0 +1,270 @@
+"""Camada de serviços: o que a plataforma faz. API REST e MCP chamam SÓ estas funções.
+
+C1: implementação em memória sobre a seed. C2/C3 trocam o miolo por Neo4j mantendo as assinaturas.
+Toda função devolve um Envelope (docs/06): {dados, fontes, avisos, lacunas, atualizado_em}.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from typing import Optional
+
+from baliza.contracts import (
+    ArestaGrafo, Envelope, FonteRef, Grafo, Match, NoGrafo, Processo, Tese,
+)
+from baliza.services import seed
+
+AVISO_FICTICIO = "Dados fictícios. Valor da causa é referência, não perda esperada nem provisão."
+
+# estado mutável de demo (matching/aceite) — C5 move para o grafo
+_MATCHES: dict[tuple[str, str], Match] = {}
+
+
+def _dados():
+    return seed.carregar()
+
+
+def _processos(carteira: Optional[str] = None) -> list[Processo]:
+    cs, _, _ = _dados()
+    return [p for c in cs if carteira in (None, c.id) for p in c.processos]
+
+
+def _teses() -> dict[str, Tese]:
+    return {t.id: t for t in _dados()[1]}
+
+
+def _env(dados, **kw) -> Envelope:
+    kw.setdefault("avisos", [AVISO_FICTICIO])
+    return Envelope(dados=dados, **kw)
+
+
+def _digitos(s: str) -> str:
+    return re.sub(r"\D", "", s or "")
+
+
+# ---------------------------------------------------------------- carteiras
+def listar_carteiras() -> Envelope:
+    cs, _, _ = _dados()
+    return _env([
+        {"id": c.id, "nome": c.nome, "perfil": c.perfil, "processos": len(c.processos),
+         "empresa_alvo": c.empresa_alvo.nome if c.empresa_alvo else None,
+         "escritorio_origem": c.escritorio_origem.nome if c.escritorio_origem else None}
+        for c in cs
+    ])
+
+
+def resumo_carteira(carteira: str) -> Envelope:
+    ps = _processos(carteira)
+    if not ps:
+        return _env(None, avisos=[f"Carteira {carteira} não encontrada."])
+    por_risco = defaultdict(lambda: {"processos": 0, "valor_causa": 0.0})
+    for p in ps:
+        por_risco[p.risco_comprador]["processos"] += 1
+        por_risco[p.risco_comprador]["valor_causa"] += p.valor_causa or 0
+    total = sum(p.valor_causa or 0 for p in ps)
+    div = [p for p in ps if p.diverge]
+    return _env({
+        "carteira": carteira,
+        "processos": len(ps),
+        "valor_causa_total": total,
+        "por_departamento": Counter(p.departamento or "Não classificado" for p in ps),
+        "por_tese": Counter(p.tese or "sem tese" for p in ps),
+        "risco": por_risco,
+        "divergencias": len(div),
+        "divergencias_mais_risco": sum(1 for p in div if p.sentido_divergencia == "mais risco"),
+        "sem_estimativa": sum(1 for p in ps if p.risco_comprador == "nao_estimavel"),
+        "sem_avaliacao_advogado": sum(1 for p in ps if not p.avaliacao_advogado),
+        "pct_valor_risco_alto": round(100 * por_risco["alto"]["valor_causa"] / total) if total else 0,
+        "pct_processos_divergem": round(100 * len(div) / len(ps)),
+    })
+
+
+# ---------------------------------------------------------------- processos
+def buscar_processos(
+    carteira: Optional[str] = None, risco: Optional[str] = None, departamento: Optional[str] = None,
+    tese: Optional[str] = None, texto: Optional[str] = None, divergencia: Optional[bool] = None,
+    valor_min: Optional[float] = None, limite: int = 50,
+) -> Envelope:
+    ps = _processos(carteira)
+    if risco:
+        ps = [p for p in ps if p.risco_comprador == risco]
+    if departamento:
+        ps = [p for p in ps if (p.departamento or "").lower() == departamento.lower()]
+    if tese:
+        ps = [p for p in ps if p.tese == tese]
+    if divergencia is not None:
+        ps = [p for p in ps if p.diverge == divergencia]
+    if valor_min is not None:
+        ps = [p for p in ps if (p.valor_causa or 0) >= valor_min]
+    if texto:
+        t = texto.lower()
+        ps = [p for p in ps if t in " ".join(filter(None, [
+            p.id, p.comarca, p.tese, p.resumo, p.parte_contraria.nome if p.parte_contraria else None])).lower()]
+    ps.sort(key=lambda p: (-(p.valor_causa or 0)))
+    linhas = [p.model_dump(include={"id", "carteira_id", "tese", "departamento", "comarca", "valor_causa",
+                                    "avaliacao_advogado", "exito_baliza", "risco_comprador", "diverge",
+                                    "sentido_divergencia", "fase"}) for p in ps[:limite]]
+    return _env({"total": len(ps), "processos": linhas})
+
+
+def ver_processo(cnj: str) -> Envelope:
+    alvo = _digitos(cnj)
+    for p in _processos():
+        if _digitos(p.id) == alvo:
+            fontes = [FonteRef(ref=c.fonte, trecho=c.trecho) for c in p.campos.values() if c.fonte]
+            tese = _teses().get(p.tese or "")
+            return _env({"processo": p.model_dump(), "tese": tese.model_dump() if tese else None},
+                        fontes=fontes, lacunas=p.lacunas)
+    return _env(None, avisos=[f"Processo {cnj} não está em nenhuma carteira carregada."])
+
+
+def explicar_risco(cnj: str) -> Envelope:
+    e = ver_processo(cnj)
+    if not e.dados:
+        return e
+    p, t = e.dados["processo"], e.dados["tese"] or {}
+    e.dados = {
+        "processo": p["id"], "exito_baliza": p["exito_baliza"], "risco_comprador": p["risco_comprador"],
+        "avaliacao_recebida": p["avaliacao_advogado"], "diverge": p["diverge"],
+        "sentido_divergencia": p["sentido_divergencia"], "nao_estimavel_motivo": p["nao_estimavel_motivo"],
+        "justificativa": p["justificativa"], "a_favor": t.get("pro", []), "contra": t.get("contra", []),
+        "o_que_falta": t.get("falta", []), "jurimetria": t.get("jurimetria"), "julgados": t.get("julgados", []),
+    }
+    e.avisos.append("Divergência é pauta de revisão, não prova de erro do outro advogado.")
+    return e
+
+
+# ---------------------------------------------------------------- teses e departamentos
+def listar_teses(carteira: Optional[str] = None) -> Envelope:
+    ps, teses = _processos(carteira), _teses()
+    grupos: dict[str, list[Processo]] = defaultdict(list)
+    for p in ps:
+        grupos[p.tese or "sem-tese"].append(p)
+    out = []
+    for tid, lst in sorted(grupos.items(), key=lambda kv: -len(kv[1])):
+        t = teses.get(tid)
+        out.append({
+            "id": tid, "nome": t.nome if t else tid, "departamento": t.area if t else None,
+            "processos": len(lst), "valor_causa": sum(p.valor_causa or 0 for p in lst),
+            "risco": Counter(p.risco_comprador for p in lst),
+            "exito_medio": round(sum(p.exito_baliza for p in lst if p.exito_baliza is not None)
+                                 / max(1, sum(1 for p in lst if p.exito_baliza is not None))),
+            "jurimetria": t.jurimetria.model_dump() if t and t.jurimetria else None,
+            "nova": t.nova if t else True,
+        })
+    return _env(out)
+
+
+def processos_da_tese(tese: str, carteira: Optional[str] = None) -> Envelope:
+    return buscar_processos(carteira=carteira, tese=tese, limite=500)
+
+
+def jurimetria_tese(tese: str) -> Envelope:
+    t = _teses().get(tese)
+    if not t:
+        return _env(None, avisos=[f"Tese {tese} não encontrada."])
+    return _env(t.model_dump(), avisos=[AVISO_FICTICIO, "Frequência histórica orienta, não é a estimativa."])
+
+
+def listar_departamentos(carteira: Optional[str] = None) -> Envelope:
+    ps = _processos(carteira)
+    c = Counter(p.departamento or "Não classificado" for p in ps)
+    return _env([{"departamento": k, "processos": v} for k, v in c.most_common()])
+
+
+def lacunas(carteira: Optional[str] = None) -> Envelope:
+    out = []
+    for p in _processos(carteira):
+        for l in p.lacunas:
+            out.append({"processo": p.id, "lacuna": l})
+        if p.risco_comprador == "nao_estimavel":
+            out.append({"processo": p.id, "lacuna": f"Não estimável: {p.nao_estimavel_motivo or 'motivo não informado'}"})
+        if not p.avaliacao_advogado:
+            out.append({"processo": p.id, "lacuna": "Sem avaliação do advogado anterior"})
+    return _env(out)
+
+
+# ---------------------------------------------------------------- advogados e matching (C5 substitui)
+def perfil_advogado(oab: str) -> Envelope:
+    advs = {a.oab: a for a in _dados()[2]}
+    a = advs.get(oab.upper().replace("/", "").replace(" ", ""))
+    if not a:
+        return _env(None, avisos=[f"Advogado {oab} não encontrado (seed de advogados ainda não carregada?)."])
+    return _env({"oab": a.oab, "nome": a.nome, "casos": len(a.historico), "departamentos": a.departamentos},
+                avisos=["Ganhabilidade ainda não calculada (C5)."])
+
+
+def sugerir_advogados(cnj: str, limite: int = 3) -> Envelope:
+    return _env([], avisos=["Matching ainda não implementado (C5)."])
+
+
+def meus_casos(oab: str) -> Envelope:
+    ms = [m.model_dump() for (c, o), m in _MATCHES.items() if o == oab]
+    return _env(ms)
+
+
+def aceitar_caso(cnj: str, oab: str) -> Envelope:
+    m = _MATCHES.get((cnj, oab)) or Match(cnj=cnj, oab=oab, score=0, motivo="aceite direto")
+    m.status = "aceito"
+    _MATCHES[(cnj, oab)] = m
+    return _env(m.model_dump())
+
+
+def recusar_caso(cnj: str, oab: str, motivo: str = "") -> Envelope:
+    m = _MATCHES.get((cnj, oab)) or Match(cnj=cnj, oab=oab, score=0, motivo=motivo)
+    m.status = "recusado"
+    _MATCHES[(cnj, oab)] = m
+    return _env(m.model_dump())
+
+
+# ---------------------------------------------------------------- grafo, rastreio, alertas (C2 substitui)
+def grafo(carteira: Optional[str] = None, foco: Optional[str] = None, limite: int = 600) -> Envelope:
+    g = Grafo()
+    vistos: set[str] = set()
+
+    def no(id_, tipo, rot, **props):
+        if id_ not in vistos:
+            vistos.add(id_)
+            g.nos.append(NoGrafo(id=id_, tipo=tipo, rotulo=rot, props=props))
+
+    cs, teses, _ = _dados()
+    for c in cs:
+        if carteira and c.id != carteira:
+            continue
+        no(f"c:{c.id}", "Carteira", c.nome)
+        if c.empresa_alvo:
+            no(f"e:{c.empresa_alvo.nome}", "Empresa", c.empresa_alvo.nome)
+            g.arestas.append(ArestaGrafo(origem=f"c:{c.id}", destino=f"e:{c.empresa_alvo.nome}", tipo="ALVO"))
+        for p in c.processos[:limite]:
+            no(f"p:{p.id}", "Processo", p.id, risco=p.risco_comprador, valor_causa=p.valor_causa,
+               exito=p.exito_baliza, diverge=p.diverge)
+            g.arestas.append(ArestaGrafo(origem=f"p:{p.id}", destino=f"c:{c.id}", tipo="NA_CARTEIRA"))
+            if p.tese:
+                t = next((x for x in teses if x.id == p.tese), None)
+                no(f"t:{p.tese}", "Tese", t.nome if t else p.tese)
+                g.arestas.append(ArestaGrafo(origem=f"p:{p.id}", destino=f"t:{p.tese}", tipo="SOBRE_TESE"))
+            if p.departamento:
+                no(f"d:{p.departamento}", "Departamento", p.departamento)
+                g.arestas.append(ArestaGrafo(origem=f"p:{p.id}", destino=f"d:{p.departamento}", tipo="DO_DEPARTAMENTO"))
+    if foco:
+        alvo = {n.id for n in g.nos if foco in n.id}
+        viz = alvo | {a.destino for a in g.arestas if a.origem in alvo} | {a.origem for a in g.arestas if a.destino in alvo}
+        g.nos = [n for n in g.nos if n.id in viz]
+        g.arestas = [a for a in g.arestas if a.origem in viz and a.destino in viz]
+    return _env(g.model_dump())
+
+
+def rastrear_entidade(consulta: str) -> Envelope:
+    q = consulta.lower()
+    achados = defaultdict(set)
+    for c in _dados()[0]:
+        for p in c.processos:
+            for pessoa in filter(None, [p.empresa, p.parte_contraria]):
+                if q in pessoa.nome.lower() or (pessoa.documento and _digitos(consulta) and _digitos(consulta)[:8] == _digitos(pessoa.documento)[:8]):
+                    achados[(pessoa.nome, c.id)].add(p.id)
+    return _env([{"entidade": n, "carteira": c, "processos": sorted(ps)} for (n, c), ps in achados.items()],
+                avisos=["Rastreio por raiz de CNPJ e nome. Versão em grafo no C2."])
+
+
+def alertas_litigancia(carteira: Optional[str] = None) -> Envelope:
+    return _env([], avisos=["Alertas da Rec. CNJ 159/2024 ainda não implementados (C2)."])

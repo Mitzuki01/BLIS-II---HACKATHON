@@ -1,0 +1,7 @@
+# Neo4j local de reserva (o principal é o Aura)
+services:
+  neo4j:
+    image: neo4j:5
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/baliza-local
