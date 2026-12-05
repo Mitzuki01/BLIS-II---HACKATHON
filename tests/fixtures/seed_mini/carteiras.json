@@ -1,0 +1,775 @@
+[
+ {
+  "id": "alfa-mini",
+  "nome": "Carteira Alfa (mini)",
+  "perfil": "aquisicao",
+  "escritorio_origem": {
+   "nome": "Moura & Teles Advogados",
+   "cnpj": null
+  },
+  "empresa_alvo": {
+   "nome": "Alfa Distribuidora S.A.",
+   "documento": "11222333000181",
+   "tipo": "empresa"
+  },
+  "recebida_em": null,
+  "data_corte": null,
+  "metodo_versao": "0.2",
+  "processos": [
+   {
+    "id": "1000001-01.2024.8.26.0100",
+    "carteira_id": "alfa-mini",
+    "tese": "horas-extras-gerente",
+    "departamento": "Trabalhista",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "São Paulo",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Empregado 0",
+     "documento": null,
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora S.A.",
+     "documento": "11222333000181",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dra. Local Um",
+     "oab": "SP200001",
+     "polo": null
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 50000.0,
+    "resumo": "Ex-gerente 0 pede horas extras.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 40,
+    "risco_comprador": "medio",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 50000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L1",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000002-02.2024.8.26.0100",
+    "carteira_id": "alfa-mini",
+    "tese": "horas-extras-gerente",
+    "departamento": "Trabalhista",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "São Paulo",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Empregado 1",
+     "documento": null,
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora S.A.",
+     "documento": "11222333000181",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dra. Local Um",
+     "oab": "SP200001",
+     "polo": null
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 51000.0,
+    "resumo": "Ex-gerente 1 pede horas extras.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 41,
+    "risco_comprador": "medio",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 51000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L2",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000003-03.2024.8.26.0100",
+    "carteira_id": "alfa-mini",
+    "tese": "horas-extras-gerente",
+    "departamento": "Trabalhista",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "São Paulo",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Empregado 2",
+     "documento": null,
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora S.A.",
+     "documento": "11222333000181",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dra. Local Um",
+     "oab": "SP200001",
+     "polo": null
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 52000.0,
+    "resumo": "Ex-gerente 2 pede horas extras.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 42,
+    "risco_comprador": "medio",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 52000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L3",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   }
+  ]
+ },
+ {
+  "id": "beta-mini",
+  "nome": "Carteira Beta Varejo (mini)",
+  "perfil": "aquisicao",
+  "escritorio_origem": {
+   "nome": "Prado Rocha Sociedade de Advogados",
+   "cnpj": null
+  },
+  "empresa_alvo": {
+   "nome": "Beta Varejo S.A.",
+   "documento": "44555666000199",
+   "tipo": "empresa"
+  },
+  "recebida_em": null,
+  "data_corte": null,
+  "metodo_versao": "0.2",
+  "processos": [
+   {
+    "id": "1000004-04.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 0",
+     "documento": "90000000000",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L4",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000005-05.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 1",
+     "documento": "90000000001",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L5",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000006-06.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 2",
+     "documento": "90000000002",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L6",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000007-07.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 3",
+     "documento": "90000000003",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L7",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000008-08.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 4",
+     "documento": "90000000004",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L8",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000009-09.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 5",
+     "documento": "90000000005",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L9",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000010-10.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 6",
+     "documento": "90000000006",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L10",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000011-11.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 7",
+     "documento": "90000000007",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L11",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000012-12.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "Campinas",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "Autor Repetido 8",
+     "documento": "90000000008",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Alfa Distribuidora Filial Campinas",
+     "documento": "11222333000262",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Fictício Repetido",
+     "oab": "MG999001",
+     "polo": "ativo"
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 10000.0,
+    "resumo": "Autor alega inscrição indevida em cadastro de inadimplentes por dívida desconhecida e pede danos morais de dez mil reais.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 30,
+    "risco_comprador": "alto",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 10000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L12",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000013-13.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "São Paulo",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "J. R. Fracionado",
+     "documento": "12345678901",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Beta Varejo S.A.",
+     "documento": "44555666000199",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Local Dois",
+     "oab": "SP200002",
+     "polo": null
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 11000.0,
+    "resumo": "Fracionamento parte 0.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 50,
+    "risco_comprador": "medio",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 11000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L13",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000014-14.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "São Paulo",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "J. R. Fracionado",
+     "documento": "12345678901",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Beta Varejo S.A.",
+     "documento": "44555666000199",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Local Dois",
+     "oab": "SP200002",
+     "polo": null
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 12000.0,
+    "resumo": "Fracionamento parte 1.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 50,
+    "risco_comprador": "medio",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 12000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L14",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   },
+   {
+    "id": "1000015-15.2024.8.26.0100",
+    "carteira_id": "beta-mini",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "area": null,
+    "tribunal": "TJSP",
+    "comarca": "São Paulo",
+    "vara": null,
+    "parte_contraria": {
+     "nome": "J. R. Fracionado",
+     "documento": "12345678901",
+     "tipo": "pessoa"
+    },
+    "empresa": {
+     "nome": "Beta Varejo S.A.",
+     "documento": "44555666000199",
+     "tipo": "empresa"
+    },
+    "polo_empresa": "Ré",
+    "advogado_adverso": {
+     "nome": "Dr. Local Dois",
+     "oab": "SP200002",
+     "polo": null
+    },
+    "distribuicao": null,
+    "fase": null,
+    "valor_causa": 500000.0,
+    "resumo": "Fracionamento parte 2.",
+    "avaliacao_advogado": "Possível",
+    "exito_baliza": 50,
+    "risco_comprador": "medio",
+    "diverge": false,
+    "sentido_divergencia": null,
+    "nao_estimavel_motivo": null,
+    "documentos": [],
+    "andamento": [],
+    "justificativa": null,
+    "campos": {
+     "valor_causa": {
+      "valor": 500000,
+      "confianca": 1.0,
+      "origem": "planilha",
+      "fonte": "planilha#L15",
+      "trecho": null
+     }
+    },
+    "lacunas": []
+   }
+  ]
+ }
+]

@@ -228,52 +228,29 @@ def recusar_caso(cnj: str, oab: str, motivo: str = "") -> Envelope:
 
 # ---------------------------------------------------------------- grafo, rastreio, alertas (C2 substitui)
 def grafo(carteira: Optional[str] = None, foco: Optional[str] = None, limite: int = 600) -> Envelope:
-    g = Grafo()
-    vistos: set[str] = set()
+    from baliza import config
+    from baliza.graph import memoria, queries
 
-    def no(id_, tipo, rot, **props):
-        if id_ not in vistos:
-            vistos.add(id_)
-            g.nos.append(NoGrafo(id=id_, tipo=tipo, rotulo=rot, props=props))
-
-    cs, teses, _ = _dados()
-    for c in cs:
-        if carteira and c.id != carteira:
-            continue
-        no(f"c:{c.id}", "Carteira", c.nome)
-        if c.empresa_alvo:
-            no(f"e:{c.empresa_alvo.nome}", "Empresa", c.empresa_alvo.nome)
-            g.arestas.append(ArestaGrafo(origem=f"c:{c.id}", destino=f"e:{c.empresa_alvo.nome}", tipo="ALVO"))
-        for p in c.processos[:limite]:
-            no(f"p:{p.id}", "Processo", p.id, risco=p.risco_comprador, valor_causa=p.valor_causa,
-               exito=p.exito_baliza, diverge=p.diverge)
-            g.arestas.append(ArestaGrafo(origem=f"p:{p.id}", destino=f"c:{c.id}", tipo="NA_CARTEIRA"))
-            if p.tese:
-                t = next((x for x in teses if x.id == p.tese), None)
-                no(f"t:{p.tese}", "Tese", t.nome if t else p.tese)
-                g.arestas.append(ArestaGrafo(origem=f"p:{p.id}", destino=f"t:{p.tese}", tipo="SOBRE_TESE"))
-            if p.departamento:
-                no(f"d:{p.departamento}", "Departamento", p.departamento)
-                g.arestas.append(ArestaGrafo(origem=f"p:{p.id}", destino=f"d:{p.departamento}", tipo="DO_DEPARTAMENTO"))
-    if foco:
-        alvo = {n.id for n in g.nos if foco in n.id}
-        viz = alvo | {a.destino for a in g.arestas if a.origem in alvo} | {a.origem for a in g.arestas if a.destino in alvo}
-        g.nos = [n for n in g.nos if n.id in viz]
-        g.arestas = [a for a in g.arestas if a.origem in viz and a.destino in viz]
+    g = (queries if config.BACKEND == "neo4j" else memoria).grafo(carteira, foco, limite)
     return _env(g.model_dump())
 
 
 def rastrear_entidade(consulta: str) -> Envelope:
-    q = consulta.lower()
-    achados = defaultdict(set)
-    for c in _dados()[0]:
-        for p in c.processos:
-            for pessoa in filter(None, [p.empresa, p.parte_contraria]):
-                if q in pessoa.nome.lower() or (pessoa.documento and _digitos(consulta) and _digitos(consulta)[:8] == _digitos(pessoa.documento)[:8]):
-                    achados[(pessoa.nome, c.id)].add(p.id)
-    return _env([{"entidade": n, "carteira": c, "processos": sorted(ps)} for (n, c), ps in achados.items()],
-                avisos=["Rastreio por raiz de CNPJ e nome. Versão em grafo no C2."])
+    from baliza import config
+    from baliza.graph import memoria, queries
+
+    achados = (queries.rastrear_entidade if config.BACKEND == "neo4j" else memoria.rastrear)(consulta)
+    avisos = [AVISO_FICTICIO] + [a["destaque"] for a in achados if a.get("destaque")]
+    if not achados:
+        avisos.append(f"Nada encontrado para '{consulta}' (raiz de CNPJ, CPF, OAB ou nome).")
+    return _env(achados, avisos=avisos)
 
 
 def alertas_litigancia(carteira: Optional[str] = None) -> Envelope:
-    return _env([], avisos=["Alertas da Rec. CNJ 159/2024 ainda não implementados (C2)."])
+    from baliza import config
+    from baliza.graph import memoria, queries
+
+    als = (queries if config.BACKEND == "neo4j" else memoria).alertas(carteira)
+    return _env([a.model_dump() for a in als],
+                fontes=[FonteRef(ref="Recomendação CNJ 159/2024, Anexo A (itens 6, 7, 13 e 16)")],
+                avisos=[AVISO_FICTICIO, "Alertas são indícios para revisão, não prova de litigância abusiva."])

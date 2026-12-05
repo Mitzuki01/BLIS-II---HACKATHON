@@ -1,0 +1,28 @@
+[
+ {
+  "id": "horas-extras-gerente",
+  "nome": "Horas extras de gerente",
+  "area": "Trabalhista",
+  "tribunal": null,
+  "resumo": null,
+  "jurimetria": null,
+  "julgados": [],
+  "pro": [],
+  "contra": [],
+  "falta": [],
+  "nova": false
+ },
+ {
+  "id": "negativacao-indevida",
+  "nome": "Negativação indevida",
+  "area": "Consumidor",
+  "tribunal": null,
+  "resumo": null,
+  "jurimetria": null,
+  "julgados": [],
+  "pro": [],
+  "contra": [],
+  "falta": [],
+  "nova": false
+ }
+]
