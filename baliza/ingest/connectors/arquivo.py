@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------- sinônimos
 SINONIMOS: dict[str, set[str]] = {
-    "cnj": {"processo", "numero", "numero do processo", "numero processo", "n processo",
+    "cnj": {"processo", "numero", "numero do processo", "n do processo", "nº do processo", "no do processo", "n. do processo", "nr do processo", "num do processo", "n processo judicial", "numero processo", "n processo",
             "no processo", "processo n", "cnj", "processo judicial"},
     "valor_causa": {"valor da causa", "valor", "valor causa", "valor_da_causa", "valor em risco"},
     "avaliacao_advogado": {"prognostico", "avaliacao", "avaliacao do advogado", "avaliacao advogado",

@@ -396,5 +396,48 @@ def processar(
            + (f" · {motivo}" if motivo else "") + (f" · avisos: {len(avisos)}" if avisos else ""),
            i + 1, proc.id, estado_ponto=estado, risco=risco)
 
+    saida = _mesclar_por_cnj(saida)
     ev("fim", f"{len(saida)} processo(s) processado(s)", total)
     return saida
+
+
+def _mesclar_por_cnj(procs: list[Processo]) -> list[Processo]:
+    """Mesmo CNJ vindo de PDF e de planilha vira um processo só: o lido dos autos é a base; da planilha entram a
+    avaliação do escritório anterior, o próximo prazo e a fase (com a fonte da linha), e a divergência é recalculada."""
+    chave = lambda p: re.sub(r"\D", "", p.id or "")  # noqa: E731
+    grupos: dict[str, list[Processo]] = {}
+    ordem: list[str] = []
+    for p in procs:
+        k = chave(p)
+        if len(k) != 20:
+            k = f"__{id(p)}"
+        if k not in grupos:
+            ordem.append(k)
+        grupos.setdefault(k, []).append(p)
+    out: list[Processo] = []
+    for k in ordem:
+        g = grupos[k]
+        if len(g) == 1:
+            out.append(g[0])
+            continue
+        base = max(g, key=lambda p: (len(p.documentos), len(p.campos)))
+        for o in g:
+            if o is base:
+                continue
+            upd: dict[str, Any] = {}
+            for f in ("avaliacao_advogado", "proximo_prazo", "prazo_descricao", "fase", "valor_causa", "comarca", "vara"):
+                if getattr(base, f, None) in (None, "") and getattr(o, f, None) not in (None, ""):
+                    upd[f] = getattr(o, f)
+            campos = dict(base.campos)
+            for ck, cv in o.campos.items():
+                campos.setdefault(ck, cv)
+            upd["campos"] = campos
+            base = base.model_copy(update=upd)
+        r_adv = _risco_avaliacao(base.avaliacao_advogado)
+        risco = base.risco_comprador
+        diverge = bool(r_adv and risco not in (None, "nao_estimavel") and r_adv != risco)
+        ordem_r = {"baixo": 0, "medio": 1, "alto": 2}
+        sentido = ("mais risco" if ordem_r[risco] > ordem_r[r_adv] else "menos risco") if diverge else None
+        lac = [x for x in base.lacunas if not (base.avaliacao_advogado and "avalia" in x.lower())]
+        out.append(base.model_copy(update={"diverge": diverge, "sentido_divergencia": sentido, "lacunas": lac}))
+    return out
