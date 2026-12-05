@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import { api, type CarteiraResumo, type LinhaProcesso } from '../../lib/api'
 import { useApp } from '../../lib/contexto'
-import { fmtBRL, fmtBRLCurto, fmtInt, fmtPct, RISCO_ROTULO } from '../../lib/format'
+import { fmtBRL, fmtBRLCurto, fmtInt, fmtPct, fmtPrazo, RISCO_ROTULO } from '../../lib/format'
 import { mola, suave, surgir } from '../../lib/motion'
 import { ArcGauge } from '../../components/ArcGauge'
 import { RiscoTag } from '../../components/RiscoTag'
@@ -191,7 +191,7 @@ export default function CarteiraPage() {
                     layout={reduzir ? false : 'position'}
                     initial={{ opacity: 0, y: linhas && i < 20 ? 10 : 0 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: suave('rapido') }}
                     transition={{ ...mola, opacity: suave('base', Math.min(i, 16) * 0.025) }}>
-                    <td><span className="cnj">{p.id}</span></td>
+                    <td><span className="cnj">{p.id}</span>{p.proximo_prazo && <span className="prazo" style={{ display: 'block', fontSize: 11, color: 'var(--vinho)', marginTop: 2, whiteSpace: 'normal' }}>{fmtPrazo(p.proximo_prazo, p.prazo_descricao)}</span>}</td>
                     <td title={p.comarca ?? undefined}><span className="com">{p.comarca ?? '—'}</span></td>
                     <td title={`${p.departamento ?? ''} · ${nomesTese[p.tese ?? ''] ?? p.tese ?? ''}`}><span className="dep">{p.departamento ?? '—'}</span><span className="tese">{nomesTese[p.tese ?? ''] ?? p.tese ?? 'Sem tese'}</span></td>
                     <td className="r num">{fmtBRL(p.valor_causa)}</td>

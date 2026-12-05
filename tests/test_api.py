@@ -341,3 +341,47 @@ def test_neo4j_upload_e_matching(client, neo4j_local):
     rel = run("MATCH (p:Processo {cnj:$c})-[r]->(:Advogado {oab:'SP100001'}) RETURN collect(type(r)) AS t",
               c="10000010120248260100")[0]["t"]
     assert "SUGERIDO_PARA" in rel and "ACEITO_POR" in rel
+
+
+def test_planilha_com_proximo_prazo_filtra_e_soma(client):
+    """Prazo vem da planilha (não é calculado): filtro prazo_de/prazo_ate, ordem pelo prazo e valor somado."""
+    a = cnj_valido("0008801", "2024", "8", "26", "0114")
+    b = cnj_valido("0008802", "2024", "8", "26", "0114")
+    c = cnj_valido("0008803", "2024", "8", "26", "0114")
+    csv_ = ("Número do processo;Valor da causa;Autor;Réu;Próximo prazo;Tipo de prazo\n"
+            f"{a};R$ 10.000,00;José Silva;Alfa S.A.;20/01/2027;Contestação\n"
+            f"{b};R$ 5.500,50;Maria Souza;Alfa S.A.;2027-01-05;Audiência\n"
+            f"{c};R$ 99.000,00;João Lima;Alfa S.A.;15/03/2027;Réplica\n")
+    r = client.post("/api/carteiras", data={"nome": "Prazos"},
+                    files={"file": ("carteira.csv", csv_.encode(), "text/csv")})
+    assert r.status_code == 202, r.text
+    assert _esperar(client, r.json()["job_id"])["status"] == "concluido"
+    cart = r.json()["carteira"]
+
+    d = client.get("/api/processos", params={"carteira": cart, "prazo_de": "2027-01-01",
+                                             "prazo_ate": "31/01/2027"}).json()["dados"]
+    assert d["total"] == 2 and d["valor_total"] == pytest.approx(15500.50)
+    assert [x["id"] for x in d["processos"]] == [b, a]  # ordenado pelo prazo
+    assert d["processos"][0]["proximo_prazo"] == "2027-01-05" and d["processos"][0]["prazo_descricao"] == "Audiência"
+    assert client.get("/api/processos", params={"prazo_ate": "xx"}).status_code == 422
+
+    p = client.get(f"/api/processos/{a}").json()["dados"]["processo"]
+    assert p["proximo_prazo"] == "2027-01-20" and p["campos"]["proximo_prazo"]["fonte"].startswith("planilha#L")
+
+    res = _mcp(client, "tools/call", {"name": "buscar_processos",
+                                      "arguments": {"carteira": cart, "prazo_ate": "2027-01-31"}})["result"]
+    env = json.loads(res["content"][0]["text"])
+    assert env["totais"]["processos"] == 2 and env["totais"]["valor_total"] == pytest.approx(15500.50)
+    assert [x["cnj"] for x in env["dados"]] == [b, a] and env["dados"][0]["proximo_prazo"] == "2027-01-05"
+
+
+def test_data_prazo_formatos():
+    from datetime import date, datetime
+
+    from baliza.ingest.connectors.arquivo import data_prazo
+
+    assert data_prazo("12/01/2026") == date(2026, 1, 12)
+    assert data_prazo("2026-01-12 00:00:00") == date(2026, 1, 12)
+    assert data_prazo(datetime(2026, 1, 12)) == date(2026, 1, 12)
+    assert data_prazo("46034") == date(2026, 1, 12)  # série do Excel
+    assert data_prazo("sem prazo") is None

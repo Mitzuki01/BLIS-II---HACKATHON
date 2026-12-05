@@ -13,11 +13,12 @@ export interface Processo {
   id: string; carteira_id: string; tese?: string | null; departamento?: string | null; area?: string | null; tribunal?: string | null
   comarca?: string | null; vara?: string | null; parte_contraria?: Pessoa | null; empresa?: Pessoa | null; polo_empresa?: string | null
   advogado_adverso?: { nome: string; oab?: string | null } | null; distribuicao?: string | null; fase?: string | null; valor_causa?: number | null
+  proximo_prazo?: string | null; prazo_descricao?: string | null
   resumo?: string | null; avaliacao_advogado?: string | null; exito_baliza?: number | null; risco_comprador: Risco; diverge: boolean
   sentido_divergencia?: string | null; nao_estimavel_motivo?: string | null; documentos: string[]; andamento: { data: string; evento: string }[]
   justificativa?: string | null; campos: Record<string, Campo>; lacunas: string[]; avisos?: string[]
 }
-export type LinhaProcesso = Pick<Processo, 'id' | 'carteira_id' | 'tese' | 'departamento' | 'comarca' | 'valor_causa' | 'avaliacao_advogado' | 'exito_baliza' | 'risco_comprador' | 'diverge' | 'sentido_divergencia' | 'fase'>
+export type LinhaProcesso = Pick<Processo, 'id' | 'carteira_id' | 'tese' | 'departamento' | 'comarca' | 'valor_causa' | 'avaliacao_advogado' | 'exito_baliza' | 'risco_comprador' | 'diverge' | 'sentido_divergencia' | 'fase' | 'proximo_prazo' | 'prazo_descricao'>
 export interface CarteiraResumo { id: string; nome: string; perfil: string; processos: number; empresa_alvo?: string | null; escritorio_origem?: string | null }
 export interface NoGrafo { id: string; tipo: string; rotulo: string; props: Record<string, any> }
 export interface ArestaGrafo { origem: string; destino: string; tipo: string; props: Record<string, any> }

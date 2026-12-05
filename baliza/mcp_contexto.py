@@ -166,6 +166,11 @@ def linha(p: Processo, **extra) -> dict:
         "divergencia": p.sentido_divergencia if p.diverge else None,
         "fonte": f["ref"],
     }
+    if p.proximo_prazo:  # como veio da fonte (planilha); o Baliza não calcula prazo processual
+        d["proximo_prazo"] = p.proximo_prazo.isoformat()
+        d["prazo_descricao"] = p.prazo_descricao
+        if "proximo_prazo" in p.campos:
+            d["fonte_prazo"] = p.campos["proximo_prazo"].fonte
     if p.risco_comprador == "nao_estimavel":
         d["motivo_nao_estimavel"] = p.nao_estimavel_motivo
     d.update(extra)
@@ -185,8 +190,14 @@ def totais(ps: list[Processo], mostrados: int) -> dict:
     por_risco: dict[str, int] = {}
     for p in ps:
         por_risco[p.risco_comprador] = por_risco.get(p.risco_comprador, 0) + 1
-    return {"processos": len(ps), "mostrados": mostrados, "valor_causa_total": sum(p.valor_causa or 0 for p in ps),
-            "por_risco": por_risco, "divergem": sum(1 for p in ps if p.diverge)}
+    total = sum(p.valor_causa or 0 for p in ps)
+    out = {"processos": len(ps), "mostrados": mostrados, "valor_causa_total": total, "valor_total": total,
+           "por_risco": por_risco, "divergem": sum(1 for p in ps if p.diverge)}
+    prazos = sorted(p.proximo_prazo for p in ps if p.proximo_prazo)
+    if prazos:
+        out["com_prazo"] = len(prazos)
+        out["prazo_mais_proximo"] = prazos[0].isoformat()
+    return out
 
 
 def backend_grafo() -> str:

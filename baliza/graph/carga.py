@@ -110,6 +110,8 @@ def _linhas_processos(cs: list[Carteira]) -> list[dict]:
                 "id": p.id, "tese": p.tese, "departamento": p.departamento, "area": p.area,
                 "tribunal": p.tribunal, "comarca": p.comarca, "vara": p.vara, "polo_empresa": p.polo_empresa,
                 "distribuicao": p.distribuicao, "fase": p.fase, "valor_causa": p.valor_causa, "resumo": p.resumo,
+                "proximo_prazo": p.proximo_prazo.isoformat() if p.proximo_prazo else None,
+                "prazo_descricao": p.prazo_descricao,
                 "resumo_hash": K.hash_resumo(p.resumo), "documentos": p.documentos,
                 "campos": json.dumps({k: v.model_dump() for k, v in p.campos.items()}, ensure_ascii=False),
                 "andamento": json.dumps([a.model_dump() for a in p.andamento], ensure_ascii=False),

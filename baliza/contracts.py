@@ -8,7 +8,7 @@ Regras (docs/00 e docs/ux/baliza-ux.json · regras_de_exibicao):
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
@@ -103,6 +103,8 @@ class ProcessoBruto(BaseModel):
     documentos: list[DocumentoRef] = []
     avaliacao_advogado: Optional[str] = None  # como veio
     linha_planilha: Optional[int] = None
+    proximo_prazo: Optional[date] = None  # como veio da fonte (planilha); o Baliza não calcula prazo processual
+    prazo_descricao: Optional[str] = None  # "Contestação", "Audiência"…
     extras: dict[str, Any] = {}
 
 
@@ -165,6 +167,8 @@ class Processo(BaseModel):
     distribuicao: Optional[str] = None  # dd/mm/aaaa
     fase: Optional[str] = None
     valor_causa: Optional[float] = None
+    proximo_prazo: Optional[date] = None  # vem da fonte (planilha); o Baliza não calcula prazo processual
+    prazo_descricao: Optional[str] = None
     resumo: Optional[str] = None
     avaliacao_advogado: Optional[str] = None
     exito_baliza: Optional[int] = None  # 0..100, sem casas
