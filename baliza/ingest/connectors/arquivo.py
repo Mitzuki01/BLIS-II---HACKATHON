@@ -17,6 +17,7 @@ import re
 import tempfile
 import unicodedata
 import zipfile
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
@@ -46,6 +47,9 @@ SINONIMOS: dict[str, set[str]] = {
     "classe": {"classe", "classe processual", "tipo de acao", "acao"},
     "advogado": {"advogado", "advogado responsavel", "responsavel", "advogada"},
     "empresa": {"empresa", "cliente", "polo da empresa", "polo passivo empresa"},
+    "proximo_prazo": {"proximo prazo", "prazo", "data limite", "vencimento", "data do prazo", "audiencia",
+                      "data da audiencia", "data do vencimento"},
+    "prazo_descricao": {"tipo de prazo", "descricao do prazo", "providencia", "ato", "tipo do prazo"},
 }
 
 
@@ -82,6 +86,32 @@ def _tipo_pessoa(nome: str) -> str:
 
 def _doc_pessoa(nome: str) -> Optional[str]:
     return None  # planilha do legado não traz documento da parte
+
+
+def data_prazo(v) -> Optional[date]:
+    """dd/mm/aaaa, aaaa-mm-dd (com ou sem hora), datetime/date do openpyxl ou número de série do Excel."""
+    if v is None or v == "":
+        return None
+    if isinstance(v, datetime):
+        return v.date()
+    if isinstance(v, date):
+        return v
+    s = str(v).strip()
+    m = re.match(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})", s)
+    try:
+        if m:
+            d, mes, a = (int(x) for x in m.groups())
+            return date(a + 2000 if a < 100 else a, mes, d)
+        m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)
+        if m:
+            return date(*(int(x) for x in m.groups()))
+        if re.fullmatch(r"\d{4,5}(\.0+)?", s):  # série do Excel (dias desde 30/12/1899)
+            n = int(float(s))
+            if 20000 < n < 80000:
+                return date(1899, 12, 30) + timedelta(days=n)
+    except ValueError:
+        return None
+    return None
 
 
 def _linha_para_bruto(mapa: dict[int, str], linha: list, n_linha: int, fonte: str = "planilha") -> Optional[ProcessoBruto]:
@@ -126,6 +156,8 @@ def _linha_para_bruto(mapa: dict[int, str], linha: list, n_linha: int, fonte: st
         advogados=advogados,
         avaliacao_advogado=campos.get("avaliacao_advogado"),  # como veio
         linha_planilha=n_linha,
+        proximo_prazo=data_prazo(campos.get("proximo_prazo")),
+        prazo_descricao=campos.get("prazo_descricao"),
         extras=extras,
     )
     return pb

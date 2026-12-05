@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { api, type Processo } from '../../lib/api'
 import { useApi } from '../../lib/useApi'
 import { useApp } from '../../lib/contexto'
-import { corRisco, fmtBRL, RISCO_ROTULO, type Risco } from '../../lib/format'
+import { corRisco, fmtBRL, fmtPrazo, RISCO_ROTULO, type Risco } from '../../lib/format'
 import { EASE, mola, suave } from '../../lib/motion'
 import { ArcGauge } from '../../components/ArcGauge'
 import { RiscoTag } from '../../components/RiscoTag'
@@ -223,6 +223,7 @@ function Resumo({ p, resumoTese }: { p: Processo; resumoTese?: string }) {
             <span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)' }}>{estimavel && p.avaliacao_advogado ? 'Sem divergência' : ''}</span>
           )}
           <div className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)', marginTop: 14 }}>{p.fase}{p.distribuicao && ` · desde ${p.distribuicao}`}</div>
+          {p.proximo_prazo && <div className="mono" style={{ fontSize: 11.5, color: 'var(--champ)', marginTop: 6 }} title="Prazo como veio da planilha/fonte; o Baliza não calcula prazo processual">{fmtPrazo(p.proximo_prazo, p.prazo_descricao)}</div>}
         </motion.div>
       </div>
     </>

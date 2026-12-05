@@ -12,6 +12,7 @@ sem reescrever as consultas tabulares em Cypher.
 from __future__ import annotations
 
 import re
+from datetime import date
 from collections import Counter, defaultdict
 from typing import Optional
 
@@ -102,7 +103,9 @@ def buscar_processos(
     carteira: Optional[str] = None, risco: Optional[str] = None, departamento: Optional[str] = None,
     tese: Optional[str] = None, texto: Optional[str] = None, divergencia: Optional[bool] = None,
     valor_min: Optional[float] = None, limite: int = 50,
+    prazo_de: "date | str | None" = None, prazo_ate: "date | str | None" = None,
 ) -> Envelope:
+    """prazo_de/prazo_ate filtram pelo próximo prazo que veio da fonte (planilha); o Baliza não calcula prazo."""
     ps = _processos(carteira)
     carteiras_de: dict[int, list[str]] = {}
     if carteira is None:  # mesmo CNJ em várias carteiras (reenvio): fica a versão mais recente
@@ -124,12 +127,29 @@ def buscar_processos(
         t = texto.lower()
         ps = [p for p in ps if t in " ".join(filter(None, [
             p.id, p.comarca, p.tese, p.resumo, p.parte_contraria.nome if p.parte_contraria else None])).lower()]
-    ps.sort(key=lambda p: (-(p.valor_causa or 0)))
-    linhas = [p.model_dump(include={"id", "carteira_id", "tese", "departamento", "comarca", "valor_causa",
-                                    "avaliacao_advogado", "exito_baliza", "risco_comprador", "diverge",
-                                    "sentido_divergencia", "fase"})
+    de, ate = _data(prazo_de), _data(prazo_ate)
+    if de or ate:
+        ps = [p for p in ps if p.proximo_prazo and (not de or p.proximo_prazo >= de)
+              and (not ate or p.proximo_prazo <= ate)]
+        ps.sort(key=lambda p: (p.proximo_prazo, -(p.valor_causa or 0)))
+    else:
+        ps.sort(key=lambda p: (-(p.valor_causa or 0)))
+    linhas = [p.model_dump(mode="json", include={"id", "carteira_id", "tese", "departamento", "comarca", "valor_causa",
+                                                 "avaliacao_advogado", "exito_baliza", "risco_comprador", "diverge",
+                                                 "sentido_divergencia", "fase", "proximo_prazo", "prazo_descricao"})
               | {"carteiras": carteiras_de.get(id(p), [p.carteira_id])} for p in ps[:limite]]
-    return _env({"total": len(ps), "processos": linhas})
+    return _env({"total": len(ps), "valor_total": sum(p.valor_causa or 0 for p in ps), "processos": linhas})
+
+
+def _data(v: "date | str | None") -> Optional[date]:
+    if v is None or v == "" or isinstance(v, date):
+        return v or None
+    from baliza.ingest.connectors.arquivo import data_prazo
+
+    d = data_prazo(v)
+    if d is None:
+        raise ValueError(f"data inválida: {v!r} (use aaaa-mm-dd ou dd/mm/aaaa)")
+    return d
 
 
 def ver_processo(cnj: str) -> Envelope:

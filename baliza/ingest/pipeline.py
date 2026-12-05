@@ -158,6 +158,11 @@ def _juntar_bruto(campos: dict[str, Campo], pb: ProcessoBruto) -> None:
         estrut["vara"] = pb.orgao_julgador
     for p in pb.partes:
         estrut.setdefault("autor" if p.polo == "ativo" else "reu", p.nome)
+    if pb.proximo_prazo:  # registrado com a linha da planilha como fonte
+        fonte = f"{pb.fonte}#L{pb.linha_planilha}" if pb.linha_planilha else pb.fonte
+        campos["proximo_prazo"] = Campo(valor=pb.proximo_prazo.isoformat(), confianca=0.9,
+                                        origem=_campo_bruto(None, pb.fonte).origem, fonte=fonte,
+                                        trecho=pb.prazo_descricao)
     for k, v in estrut.items():
         atual = campos.get(k)
         if atual is None or atual.valor is None:
@@ -370,6 +375,8 @@ def processar(
             distribuicao=pb.data_ajuizamento,
             fase=pb.fase or v("fase"),
             valor_causa=v("valor_causa"),
+            proximo_prazo=pb.proximo_prazo,  # como veio da fonte; não calculamos prazo processual
+            prazo_descricao=pb.prazo_descricao,
             avaliacao_advogado=pb.avaliacao_advogado,  # como veio, sem conversão
             exito_baliza=exito,
             risco_comprador=risco,

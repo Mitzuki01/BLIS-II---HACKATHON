@@ -8,6 +8,7 @@ Identidade: token na URL (/mcp?k=TOKEN) ou header X-Baliza-Token → OAB (BALIZA
 from __future__ import annotations
 
 import contextvars
+import json
 from typing import Optional
 
 from mcp.server.mcpserver import MCPServer
@@ -38,14 +39,14 @@ def _limite(n: Optional[int]) -> int:
     return max(1, min(int(n or cx.MAX_LINHAS), cx.MAX_LINHAS))
 
 
-def _lista_processos(env: Envelope, limite: int, como: str, filtro: str) -> str:
+def _lista_processos(env: Envelope, limite: int, como: str, filtro: str, por_prazo: bool = False) -> str:
     """buscar_processos/processos_da_tese: linhas de decisão ranqueadas + totais + fonte principal de cada uma."""
     if not env.dados:
         return cx.responder(env, natureza_dos_dados=cx.natureza([cx.FICT_CARTEIRAS]),
                             fontes=[cx.fonte("GET /api/processos", filtro)])
     idx = cx.processos_idx()
     ps = [idx[x["id"]] for x in env.dados["processos"] if x["id"] in idx]
-    top = cx.ranqueia(ps)[:limite]
+    top = (ps if por_prazo else cx.ranqueia(ps))[:limite]  # filtro por prazo: já vem ordenado pelo prazo
     fontes = [cx.fonte("GET /api/processos", f"filtro: {filtro}")] + [cx.fonte_curta(p) for p in top]
     return cx.responder(env, [cx.linha(p) for p in top], totais_=cx.totais(ps, len(top)), fontes=fontes,
                         natureza_dos_dados=cx.natureza_processos(top), como_aprofundar=como)
@@ -97,19 +98,29 @@ def buscar_processos(
     carteira: Optional[str] = None, risco: Optional[str] = None, departamento: Optional[str] = None,
     tese: Optional[str] = None, texto: Optional[str] = None, divergencia: Optional[bool] = None,
     valor_min: Optional[float] = None, limite: int = 10,
+    prazo_de: Optional[str] = None, prazo_ate: Optional[str] = None,
 ) -> str:
     """Filtra processos e devolve linhas ordenadas por risco e valor da causa: CNJ, tese, departamento,
-    valor da causa, risco, êxito, avaliação do escritório anterior, divergência e fonte. limite: padrão 10, máximo 20;
-    `totais` cobre todos os filtrados.
+    valor da causa, risco, êxito, avaliação do escritório anterior, divergência, próximo prazo e fonte. limite: padrão
+    10, máximo 20; `totais` cobre todos os filtrados (valor_total = soma do valor da causa).
+    prazo_de/prazo_ate (aaaa-mm-dd): só processos com próximo prazo no intervalo, ordenados pelo prazo. Os prazos vêm
+    da planilha/fonte; o Baliza não calcula prazo processual (não há data de intimação) — sem prazo na fonte, o
+    processo não entra no filtro.
     risco: alto|medio|baixo|nao_estimavel. departamento: Trabalhista, Consumidor, Tributário, Desportivo… tese: id
     (listar_teses). texto: CNJ, comarca, tese, resumo ou parte contrária. divergencia=true: só os que divergem do
     advogado anterior. valor_min: em reais."""
     filtro = ", ".join(f"{k}={v}" for k, v in dict(carteira=carteira, risco=risco, departamento=departamento, tese=tese,
-                                                    texto=texto, divergencia=divergencia, valor_min=valor_min).items()
+                                                    texto=texto, divergencia=divergencia, valor_min=valor_min,
+                                                    prazo_de=prazo_de, prazo_ate=prazo_ate).items()
                        if v is not None) or "sem filtro"
-    env = svc.buscar_processos(carteira, risco, departamento, tese, texto, divergencia, valor_min, 10_000)
+    try:
+        env = svc.buscar_processos(carteira, risco, departamento, tese, texto, divergencia, valor_min, 10_000,
+                                   prazo_de=prazo_de, prazo_ate=prazo_ate)
+    except ValueError as e:
+        return json.dumps({"erro": str(e)}, ensure_ascii=False)
     return _lista_processos(env, _limite(limite), "ver_processo(cnj) para a ficha com prova de cada campo; "
-                                                  "explicar_risco(cnj) para o porquê do risco.", filtro)
+                                                  "explicar_risco(cnj) para o porquê do risco.", filtro,
+                            por_prazo=bool(prazo_de or prazo_ate))
 
 
 @mcp.tool()

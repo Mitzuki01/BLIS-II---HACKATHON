@@ -133,8 +133,13 @@ def resumo(carteira: str):
 @app.get("/api/processos")
 def processos(carteira: Optional[str] = None, risco: Optional[str] = None, departamento: Optional[str] = None,
               tese: Optional[str] = None, texto: Optional[str] = None, divergencia: Optional[bool] = None,
-              valor_min: Optional[float] = None, limite: int = 200):
-    return svc.buscar_processos(carteira, risco, departamento, tese, texto, divergencia, valor_min, limite)
+              valor_min: Optional[float] = None, limite: int = 200,
+              prazo_de: Optional[str] = None, prazo_ate: Optional[str] = None):
+    try:
+        return svc.buscar_processos(carteira, risco, departamento, tese, texto, divergencia, valor_min, limite,
+                                    prazo_de=prazo_de, prazo_ate=prazo_ate)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @app.get("/api/processos/{cnj}")

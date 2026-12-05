@@ -16,3 +16,10 @@ export const corRisco = (r: Risco | string | undefined, escuro = false) => {
 }
 export const corRiscoHex = (r?: string) => ({ alto: '#E07A6A', medio: '#D2BE8C', baixo: '#A7B7A2' } as Record<string, string>)[r ?? ''] ?? '#7A4B6B'
 export const ORIGEM_ROTULO: Record<string, string> = { texto: 'Texto do PDF', ocr: 'OCR', regra: 'Regra da Baliza', llm: 'Leitura por IA', planilha: 'Planilha recebida', api: 'Consulta externa', seed: 'Base da demonstração', manual: 'Manual' }
+
+/** "Próximo prazo: 12/01/2026 · Contestação" — o prazo vem da planilha/fonte; o Baliza não calcula prazo. */
+export const fmtPrazo = (d?: string | null, desc?: string | null) => {
+  if (!d) return null
+  const [a, m, dia] = d.slice(0, 10).split('-')
+  return `Próximo prazo: ${dia}/${m}/${a}${desc ? ` · ${desc}` : ''}`
+}
