@@ -21,7 +21,7 @@ export default function LandingPage() {
       <Perda />
       <section id="como" className="lp-como moldura lp-moldura">
         <div className="lp-wrap">
-          <Titulo eb="Como funciona" t={<>Quatro etapas, <em>cada uma com rastro.</em></>} />
+          <Titulo eb="Como funciona" t={<>Da planilha recebida <em>ao advogado sugerido.</em></>} />
           <ComoFunciona />
         </div>
       </section>
@@ -68,11 +68,11 @@ function Hero() {
               <span className="mask"><motion.em style={{ display: 'block' }} {...sobe(1)}>com a fonte de cada número.</motion.em></span>
             </h1>
             <motion.p className="sub" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={suave('lento', 0.6)}>
-              Segunda opinião sobre a carteira de processos da empresa-alvo, antes do signing. Cada processo lido, classificado e ligado ao documento e à página de onde veio.
+              Segunda opinião sobre a carteira de processos da empresa-alvo, antes do signing. Cada processo lido, classificado por risco para o comprador e ligado ao documento e à página de onde veio.
             </motion.p>
             <motion.div className="ctas" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={suave('lento', 0.75)}>
               <Link to="/app" className="lp-btn champ">Abrir a carteira de exemplo <span className="seta">→</span></Link>
-              <button className="lp-btn linha" onClick={() => rolarPara('mcp')}>Conectar ao meu chat de IA</button>
+              <button className="lp-btn linha" onClick={() => rolarPara('mcp')}>Conectar ao chat de IA</button>
             </motion.div>
           </div>
         </div>
@@ -98,10 +98,10 @@ function Titulo({ eb, t, lead }: { eb: string; t: React.ReactNode; lead?: string
 }
 
 const NUMEROS: { v: React.ReactNode; rot: string; fonte: string }[] = [
-  { v: <><Contador valor={75.5} casas={1} /><small>mi</small></>, rot: 'processos pendentes na Justiça brasileira', fonte: 'CNJ · pendentes no fim de 2025' },
-  { v: <><Contador valor={3} atraso={0.1} /><small>a</small> <Contador valor={7} atraso={0.1} /><small>m</small></>, rot: 'tempo médio de tramitação dos processos pendentes', fonte: 'CNJ · tempo médio dos pendentes' },
-  { v: <><small style={{ marginLeft: 0, marginRight: 6 }}>R$</small><Contador valor={146.5} casas={1} atraso={0.2} /><small>bi</small></>, rot: 'despesa total do Poder Judiciário em um ano', fonte: 'CNJ · Justiça em Números · 2024' },
-  { v: <><small style={{ marginLeft: 0, marginRight: 6 }}>R$</small><Contador valor={330.4} casas={1} atraso={0.3} /><small>bi</small></>, rot: 'em precatórios a pagar pelo poder público', fonte: 'CNJ · estoque de precatórios' },
+  { v: <><Contador valor={75.5} casas={1} /><small>mi</small></>, rot: 'processos pendentes na Justiça brasileira no fim de 2025', fonte: 'CNJ · estoque de 2025' },
+  { v: <><Contador valor={3} atraso={0.1} /><small>a</small> <Contador valor={7} atraso={0.1} /><small>m</small></>, rot: 'tempo médio de tramitação de um processo pendente', fonte: 'CNJ · estoque de 2025' },
+  { v: <><Contador valor={76} atraso={0.2} /><small>%</small></>, rot: 'das companhias do IBrX-100 divulgam contingências conforme o CPC 25', fonte: 'Contabilidade Vista & Revista · UFMG' },
+  { v: <><small style={{ marginLeft: 0, marginRight: 6 }}>R$</small><Contador valor={10.7} casas={1} atraso={0.3} /><small>bi</small></>, rot: 'de prejuízo com litigância predatória em 2020, em apenas 2 assuntos', fonte: 'Nota Técnica 1/2022 · CI-TJMG' },
 ]
 
 function FaixaNumeros() {
@@ -132,19 +132,19 @@ function Perda() {
   const cMin = hMin * 194, cMax = hMax * 765
   const fInt = useCallback((v: number) => fmtInt(Math.round(v)), [])
   const fBRL = useCallback((v: number) => fmtBRLCurto(v), [])
-  const visivel = ['Classificação de cada processo como remota, possível ou provável (CPC 25), feita à mão pelo escritório que defende a empresa.', 'Provisão no balanço decidida sobre essa classificação.', 'Escrow, holdback e indenização no SPA calibrados pelo mesmo número.']
+  const visivel = ['Classificação de cada processo como remota, possível ou provável (CPC 25), feita pelo escritório que defende a empresa.', 'Provisão no balanço definida a partir dessa classificação.', 'Escrow, holdback e indenização no contrato calibrados pelo mesmo número.']
   const invisivel: [string, boolean][] = [
-    ['De 1 a 3 horas de triagem por processo: 5.000 processos são 5 a 15 mil horas de equipe.', true],
-    ['Urgências escondidas na carteira herdada: prazo correndo, penhora, audiência marcada.', true],
-    ['Caso difícil entregue ao advogado errado, que perde o que outro ganharia.', true],
+    ['"Possível" que era "provável": a provisão fica abaixo do necessário e a diferença aparece no balanço do comprador, sem escrow que a cubra.', true],
+    ['Prazo em curso, audiência próxima ou procuração faltando, que a planilha do escritório anterior não mostra.', true],
+    ['Caso difícil distribuído a quem nunca ganhou aquela tese.', true],
   ]
   return (
     <section className="lp-perda">
       <div className="lp-wrap">
-        <Titulo eb="Onde o valor escapa" t={<>Perda visível <em>× perda invisível</em></>} lead="A parte visível entra no preço. A invisível consome a equipe e aparece depois do closing." />
+        <Titulo eb="Onde o valor escapa" t={<>Perda visível <em>× perda invisível</em></>} lead="A parte visível entra no preço. A invisível aparece depois do fechamento." />
         <div className="cols">
-          <Coluna eb="Visível · entra no preço" titulo="O que já se discute no deal" itens={visivel.map(t => [t, false])} />
-          <Coluna eb="Invisível · fica na operação" titulo="O que ninguém mede" itens={invisivel} />
+          <Coluna eb="Visível · entra no preço" titulo="O que já entra na negociação" itens={visivel.map(t => [t, false])} />
+          <Coluna eb="Invisível · fica na operação" titulo="O que não tem número público" itens={invisivel} />
         </div>
         <motion.div className="lp-calc" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={suave('lento')}>
           <div>
@@ -160,9 +160,9 @@ function Perda() {
             <div className="nota">1 a 3 h por processo</div>
           </div>
           <div>
-            <span className="eyebrow lbl">Custo da triagem <span className="lp-premissa" style={{ color: 'var(--rmE)', borderColor: 'rgba(210,190,140,.4)' }}>premissa</span></span>
+            <span className="eyebrow lbl">Custo da triagem manual <span className="lp-premissa" style={{ color: 'var(--rmE)', borderColor: 'rgba(210,190,140,.4)' }}>premissa</span></span>
             <div className="big" style={{ fontSize: 'clamp(28px, 2.8vw, 42px)' }}><NumeroVivo valor={cMin} f={fBRL} /> <small style={{ marginLeft: 0 }}>a</small> <NumeroVivo valor={cMax} f={fBRL} /></div>
-            <div className="nota">R$ 194 a R$ 765 por hora de equipe</div>
+            <div className="nota">hora de advogado: R$ 194 a R$ 765 (tabela OAB-SP)</div>
           </div>
         </motion.div>
       </div>
@@ -179,7 +179,7 @@ function Coluna({ eb, titulo, itens }: { eb: string; titulo: string; itens: [str
         {itens.map(([t, premissa], i) => (
           <motion.li key={i} variants={surgir} custom={i + 2}>
             <span className="n">{String(i + 1).padStart(2, '0')}</span>
-            <span>{t}{premissa && <span className="lp-premissa">premissa</span>}</span>
+            <span>{t}{premissa && <span className="lp-premissa">hipótese</span>}</span>
           </motion.li>
         ))}
       </ul>
@@ -201,18 +201,18 @@ function Mcp() {
       <div className="lp-wrap grade">
         <div>
           <Titulo eb="Conector MCP" t={<>A carteira, <em>no chat de IA do escritório.</em></>}
-            lead="O mesmo que a plataforma mostra, pelo protocolo MCP: buscar processos, explicar o risco, ver a jurimetria da tese, conferir citações e responder aos matches. Cada resposta volta com a fonte." />
+            lead="As consultas da plataforma no chat de IA que o escritório já usa, pelo protocolo MCP: buscar processos, explicar o risco, consultar a jurimetria da tese, conferir citações. Cada resposta traz a fonte." />
           <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={suave('lento', 0.2)}>
             <div className="lp-url">
               <code>{url}</code>
               <button onClick={copiar} aria-live="polite">{copiado ? 'Copiado' : 'Copiar'}</button>
             </div>
             <ol className="lp-passos-mcp">
-              <li>Copiar a URL do conector de demonstração.</li>
-              <li>No chat de IA, adicionar um conector personalizado e colar a URL.</li>
-              <li>Perguntar pela carteira, em português.</li>
+              <li>Copie a URL do conector de demonstração.</li>
+              <li>No chat de IA, adicione um conector personalizado com essa URL.</li>
+              <li>Pergunte sobre a carteira.</li>
             </ol>
-            <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 16 }}>demo: token na URL · produção: OAuth 2.1</div>
+            <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 16 }}>demonstração: acesso por token na URL · OAuth 2.1 previsto para produção</div>
           </motion.div>
         </div>
         <ChatMcp />
@@ -221,9 +221,10 @@ function Mcp() {
   )
 }
 
+// data/seed/enriquecimento_basaltu.json (consulta ao Basaltu em 05/12/2026)
 const JURI = [
-  { tema: 'Negativação indevida', n: 92462, p: [26, 37, 37] },
-  { tema: 'Tarifa de cadastro', n: 11031, p: [10, 35, 54] },
+  { tema: 'Negativação indevida', assunto: 'Inclusão indevida em cadastro de inadimplentes', n: 92462, p: [26, 37, 37] },
+  { tema: 'Tarifas bancárias', assunto: 'Tarifas', n: 11031, p: [10, 35, 54] },
 ]
 const CORES_J = ['rgba(210, 190, 140, .78)', 'rgba(216, 200, 214, .34)', 'rgba(216, 200, 214, .12)']
 const ROT_J = ['Procedente', 'Parcial', 'Improcedente']
@@ -232,13 +233,13 @@ function Jurimetria() {
   return (
     <section id="jurimetria" className="lp-juri">
       <div className="lp-wrap">
-        <Titulo eb="Jurimetria real" t={<>Pesquisa por tese, <em>decisão por processo.</em></>}
-          lead="A jurimetria é consultada uma vez por tese, sobre sentenças reais do TJSP, e aplicada a cada processo que a tese reúne." />
+        <Titulo eb="Jurimetria · dados reais" t={<>Uma consulta por tese, <em>aplicada a cada processo.</em></>}
+          lead="Sentenças do TJSP de 2021 a 2024, pelo assunto da tabela processual do CNJ. Procedente: pedido do autor acolhido, ou seja, a empresa ré perdeu. Taxa histórica, não previsão." />
         <div className="cartao">
           {JURI.map((j, i) => <LinhaJuri key={j.tema} j={j} i={i} />)}
           <div className="pe">
             <div className="lp-leg">{ROT_J.map((r, k) => <span key={r}><i style={{ background: CORES_J[k], border: k === 2 ? '1px solid var(--hair-2)' : undefined }} />{r}</span>)}</div>
-            <span className="lp-selo claro mono" style={{ fontSize: 11 }}>fonte: Basaltu · tjsp_sentence_analyze</span>
+            <span className="lp-selo claro mono" style={{ fontSize: 11 }}>fonte: Basaltu · sentenças do TJSP</span>
           </div>
         </div>
       </div>
@@ -254,7 +255,7 @@ function LinhaJuri({ j, i }: { j: typeof JURI[number]; i: number }) {
     <div className="linha" ref={ref}>
       <div>
         <div className="tema">{j.tema}</div>
-        <div className="meta">TJSP · sentenças de 1º grau</div>
+        <div className="meta">TJSP · 2021–2024 · assunto CNJ: {j.assunto}</div>
       </div>
       <div className="n"><Contador valor={j.n} atraso={i * 0.1} /><small>sentenças</small></div>
       <div className="lp-barra" role="img" aria-label={ROT_J.map((r, k) => `${r} ${j.p[k]}%`).join(', ')}>
