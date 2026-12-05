@@ -11,6 +11,8 @@ Métricas por campo: acurácia (match normalizado; vazio conta como erro), cober
 erro confiante (preenchido, errado e confiança ≥ 0.8). Por cenário: chamadas à IA, tokens, custo e latência.
 
 Uso: PYTHONPATH=. python scripts/eval/rodar.py  →  data/eval/resultados.json
+     PYTHONPATH=. python scripts/eval/rodar.py --pos-correcao  →  só os cenários B (Haiku), gravados com sufixo
+     "_pos_correcao" ao lado dos anteriores no mesmo JSON (re-medição após a correção do tool use em llm.py)
 """
 from __future__ import annotations
 
@@ -262,6 +264,21 @@ def main() -> None:
     hibrido = lambda i, b, t: rodar_pipeline(i, True, b, t)  # noqa: E731
     so_ia = lambda i, b, t: rodar_so_ia(i, b, t, teses)  # noqa: E731
 
+    if "--pos-correcao" in sys.argv:
+        brutos = [
+            cenario("B_regras+IA_pos_correcao", ouro, hibrido, HAIKU, textract),
+            cenario("B_haiku_4.5_medios_dificeis_pos_correcao", dificeis, hibrido, HAIKU, textract),
+        ]
+        out = json.loads(SAIDA.read_text(encoding="utf-8"))
+        novos = [metricas(r) for r in brutos]
+        nomes = {m["cenario"] for m in novos}
+        out["cenarios"] = [m for m in out["cenarios"] if m["cenario"] not in nomes] + novos
+        out["predicoes"].update({r["nome"]: r["preds"] for r in brutos})
+        out["pos_correcao_em"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        SAIDA.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        _imprimir(novos)
+        return
+
     brutos = [
         cenario("A_regras", ouro, regra, HAIKU, textract),
         cenario("B_regras+IA", ouro, hibrido, HAIKU, textract),
@@ -282,7 +299,11 @@ def main() -> None:
         "predicoes": {r["nome"]: r["preds"] for r in brutos},
     }
     SAIDA.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    for m in out["cenarios"]:
+    _imprimir(out["cenarios"])
+
+
+def _imprimir(cenarios: list[dict]) -> None:
+    for m in cenarios:
         print(f"{m['cenario']:32s} acc={m['acuracia_geral']:.3f} cob={m['cobertura_geral']:.3f} "
               f"errconf={m['erros_confiantes']:2d} ia={m['chamadas_ia']:3d} mal={m['chamadas_malformadas']:2d} US${m['custo_usd']:.4f} "
               f"lat={m['latencia_media_s']}s  " + " ".join(f"{k}={v['acuracia']:.2f}" for k, v in m["por_campo"].items()))

@@ -1099,6 +1099,145 @@
      "origem": "llm"
     }
    ]
+  },
+  {
+   "cenario": "B_regras+IA_pos_correcao",
+   "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+   "docs": 20,
+   "acuracia_geral": 0.994,
+   "cobertura_geral": 1.0,
+   "erros_confiantes": 1,
+   "taxa_erro_confiante": 0.006,
+   "por_campo": {
+    "cnj": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "valor_causa": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "autor": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "reu": {
+     "acuracia": 0.95,
+     "cobertura": 1.0,
+     "erro_confiante": 1
+    },
+    "oab": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "vara": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "departamento": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "tese": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    }
+   },
+   "por_dificuldade": {
+    "facil": 0.984,
+    "medio": 1.0,
+    "dificil": 1.0,
+    "escaneado": 1.0
+   },
+   "chamadas_ia": 26,
+   "chamadas_malformadas": 0,
+   "tokens_entrada": 46670,
+   "tokens_saida": 6924,
+   "custo_usd": 0.08129,
+   "custo_usd_por_doc": 0.004065,
+   "latencia_media_s": 2.33,
+   "latencia_p95_s": 4.02,
+   "erros": [
+    {
+     "arquivo": "ouro-04-facil.pdf",
+     "campo": "reu",
+     "ouro": "União (Fazenda Nacional)",
+     "pred": "União",
+     "confianca": 0.85,
+     "origem": "regra"
+    }
+   ]
+  },
+  {
+   "cenario": "B_haiku_4.5_medios_dificeis_pos_correcao",
+   "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+   "docs": 10,
+   "acuracia_geral": 1.0,
+   "cobertura_geral": 1.0,
+   "erros_confiantes": 0,
+   "taxa_erro_confiante": 0.0,
+   "por_campo": {
+    "cnj": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "valor_causa": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "autor": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "reu": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "oab": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "vara": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "departamento": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    },
+    "tese": {
+     "acuracia": 1.0,
+     "cobertura": 1.0,
+     "erro_confiante": 0
+    }
+   },
+   "por_dificuldade": {
+    "medio": 1.0,
+    "dificil": 1.0
+   },
+   "chamadas_ia": 18,
+   "chamadas_malformadas": 0,
+   "tokens_entrada": 33999,
+   "tokens_saida": 5927,
+   "custo_usd": 0.06363,
+   "custo_usd_por_doc": 0.006363,
+   "latencia_media_s": 2.98,
+   "latencia_p95_s": 3.38,
+   "erros": []
   }
  ],
  "predicoes": {
@@ -6157,6 +6296,1271 @@
      "origem": "llm"
     }
    }
+  },
+  "B_regras+IA_pos_correcao": {
+   "ouro-01-facil.pdf": {
+    "cnj": {
+     "valor": "6996304-51.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 120000.5,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "João Carlos Ferreira",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Loja Rápida Comércio Eletrônico Ltda",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "SP346007",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "29ª VARA CÍVEL DA COMARCA DE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "negativacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-02-facil.pdf": {
+    "cnj": {
+     "valor": "3732757-73.2025.8.19.0001",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 45000.0,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Ana Paula Ribeiro Lima",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Banco Meridional S.A",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "RJ444827",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "19ª VARA CÍVEL DA COMARCA DE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "tarifa-cadastro",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-03-facil.pdf": {
+    "cnj": {
+     "valor": "0047518-43.2025.5.02.0029",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 25000.5,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Carlos Eduardo Nogueira",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Transportes Rodoviários Sul Ltda",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "SP449550",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "3ª VARA DO TRABALHO DE SÃO PAULO/SP",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "horas-extras-confianca",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-04-facil.pdf": {
+    "cnj": {
+     "valor": "7664636-38.2025.4.03.6100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 12000.75,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Comercial Guará Ltda",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "União",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "SP449919",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "20ª VARA FEDERAL CÍVEL DA",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Tributário",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "icms-pis-cofins",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-05-facil.pdf": {
+    "cnj": {
+     "valor": "7052149-68.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 62300.6,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Ricardo Alves Pereira",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Banco Meridional S.A",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "SP262419",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "23ª VARA CÍVEL DA COMARCA DE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "atraso-entrega",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-06-facil.pdf": {
+    "cnj": {
+     "valor": "1214738-48.2025.5.01.0006",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 25000.5,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Juliana Costa Barbosa",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Transportes Rodoviários Sul Ltda",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "RJ370922",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "11ª VARA DO TRABALHO DE RIO DE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "equiparacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-07-facil.pdf": {
+    "cnj": {
+     "valor": "2593237-14.2025.8.13.0024",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 38741.3,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Paulo Henrique Moreira",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Telefonia Horizonte S.A",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "MG295595",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "20ª VARA CÍVEL DA COMARCA DE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "vicio-produto",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-08-facil.pdf": {
+    "cnj": {
+     "valor": "1467507-75.2025.5.01.0062",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 18500.0,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "Luciana Martins Rocha",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "reu": {
+     "valor": "Supermercados Bom Preço Ltda",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "oab": {
+     "valor": "RJ337815",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "57ª VARA DO TRABALHO DE RIO DE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "insalubridade",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-09-medio.pdf": {
+    "cnj": {
+     "valor": "1312201-51.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 18500.75,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "ROBERTO CARLOS TEIXEIRA",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "FINANCEIRA ATLÂNTICA DE CRÉDITO S.A.",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP349077",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "42ª VARA CÍVEL - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "negativacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-10-medio.pdf": {
+    "cnj": {
+     "valor": "6195968-80.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 38741.3,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "PATRÍCIA GOMES ARAÚJO",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "BANCO MERIDIONAL S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP470713",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "35ª VARA CÍVEL - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "cobranca-cancelamento",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-11-medio.pdf": {
+    "cnj": {
+     "valor": "1072901-56.2025.5.01.0086",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 62300.85,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "MARCOS VINÍCIUS LOPES",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "SUPERMERCADOS BOM PREÇO LTDA.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "RJ416572",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "30ª VARA DO TRABALHO - RIO DE JANEIRO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "horas-extras-confianca",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-12-medio.pdf": {
+    "cnj": {
+     "valor": "4080096-95.2025.8.26.0053",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 18500.0,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "INDÚSTRIA TÊXTIL PARAÍSO S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "MUNICÍPIO DE SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP470973",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "1ª VARA DA FAZENDA PÚBLICA - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Tributário",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "iss-software",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-13-medio.pdf": {
+    "cnj": {
+     "valor": "2570932-39.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 12000.75,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "EDUARDO LIMA FONTES",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "TELEFONIA HORIZONTE S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP486864",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "16ª VARA CÍVEL - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "tarifa-cadastro",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-14-medio.pdf": {
+    "cnj": {
+     "valor": "1928248-06.2025.5.03.0015",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 38740.55,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "TATIANE OLIVEIRA PRADO",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "SUPERMERCADOS BOM PREÇO LTDA.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "MG105840",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "83ª VARA DO TRABALHO - BELO HORIZONTE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "insalubridade",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-15-dificil.pdf": {
+    "cnj": {
+     "valor": "6795524-95.2025.8.26.0100",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 45000.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "Gustavo Henrique Dias",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Financeira Atlântica de Crédito S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP303597",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "30ª Vara Cível de São Paulo",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "negativacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-16-dificil.pdf": {
+    "cnj": {
+     "valor": "0897707-15.2025.5.02.0086",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 12000.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "Camila Rezende Torres",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Transportes Rodoviários Sul Ltda.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP130989",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "65ª Vara do Trabalho",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "equiparacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-17-dificil.pdf": {
+    "cnj": {
+     "valor": "4761771-84.2025.8.26.0100",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 25000.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "André Luiz Siqueira",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Banco Meridional S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP159606",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "30ª Vara Cível de São Paulo",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "atraso-entrega",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-18-dificil.pdf": {
+    "cnj": {
+     "valor": "6773057-26.2025.8.19.0001",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 87500.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "Beatriz Fonseca Melo",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Financeira Atlântica de Crédito S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "RJ224538",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "33ª Vara Cível",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "vicio-produto",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-19-escaneado.pdf": {
+    "cnj": {
+     "valor": "6846382-33.2025.8.26.0100",
+     "confianca": 0.972,
+     "origem": "ocr"
+    },
+    "valor_causa": {
+     "valor": 120000.0,
+     "confianca": 0.842,
+     "origem": "ocr"
+    },
+    "autor": {
+     "valor": "Rafael Antunes Brito",
+     "confianca": 0.826,
+     "origem": "ocr"
+    },
+    "reu": {
+     "valor": "Loja Rápida Comércio Eletrônico Ltda",
+     "confianca": 0.826,
+     "origem": "ocr"
+    },
+    "oab": {
+     "valor": "SP289957",
+     "confianca": 0.842,
+     "origem": "ocr"
+    },
+    "vara": {
+     "valor": "43ª VARA CÍVEL DA COMARCA DE",
+     "confianca": 0.826,
+     "origem": "ocr"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "cobranca-cancelamento",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-20-escaneado.pdf": {
+    "cnj": {
+     "valor": "0260536-10.2025.5.02.0010",
+     "confianca": 0.958,
+     "origem": "ocr"
+    },
+    "valor_causa": {
+     "valor": 45000.5,
+     "confianca": 0.836,
+     "origem": "ocr"
+    },
+    "autor": {
+     "valor": "Maria Aparecida dos Santos",
+     "confianca": 0.814,
+     "origem": "ocr"
+    },
+    "reu": {
+     "valor": "Transportes Rodoviários Sul Ltda",
+     "confianca": 0.814,
+     "origem": "ocr"
+    },
+    "oab": {
+     "valor": "SP355966",
+     "confianca": 0.836,
+     "origem": "ocr"
+    },
+    "vara": {
+     "valor": "64ª VARA DO TRABALHO DE SÃO PAULO/SP",
+     "confianca": 0.814,
+     "origem": "ocr"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "horas-extras-confianca",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   }
+  },
+  "B_haiku_4.5_medios_dificeis_pos_correcao": {
+   "ouro-09-medio.pdf": {
+    "cnj": {
+     "valor": "1312201-51.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 18500.75,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "ROBERTO CARLOS TEIXEIRA",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "FINANCEIRA ATLÂNTICA DE CRÉDITO S.A.",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP349077",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "42ª VARA CÍVEL - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "negativacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-10-medio.pdf": {
+    "cnj": {
+     "valor": "6195968-80.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 38741.3,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "PATRÍCIA GOMES ARAÚJO",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "BANCO MERIDIONAL S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP470713",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "35ª VARA CÍVEL - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "cobranca-cancelamento",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-11-medio.pdf": {
+    "cnj": {
+     "valor": "1072901-56.2025.5.01.0086",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 62300.85,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "MARCOS VINÍCIUS LOPES",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "SUPERMERCADOS BOM PREÇO LTDA.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "RJ416572",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "30ª VARA DO TRABALHO - RIO DE JANEIRO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "horas-extras-confianca",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-12-medio.pdf": {
+    "cnj": {
+     "valor": "4080096-95.2025.8.26.0053",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 18500.0,
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "autor": {
+     "valor": "INDÚSTRIA TÊXTIL PARAÍSO S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "MUNICÍPIO DE SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP470973",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "1ª VARA DA FAZENDA PÚBLICA - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Tributário",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "iss-software",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-13-medio.pdf": {
+    "cnj": {
+     "valor": "2570932-39.2025.8.26.0100",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 12000.75,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "EDUARDO LIMA FONTES",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "TELEFONIA HORIZONTE S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP486864",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "16ª VARA CÍVEL - SÃO PAULO",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "tarifa-cadastro",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-14-medio.pdf": {
+    "cnj": {
+     "valor": "1928248-06.2025.5.03.0015",
+     "confianca": 1.0,
+     "origem": "regra"
+    },
+    "valor_causa": {
+     "valor": 38740.55,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "TATIANE OLIVEIRA PRADO",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "SUPERMERCADOS BOM PREÇO LTDA.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "MG105840",
+     "confianca": 0.68,
+     "origem": "llm"
+    },
+    "vara": {
+     "valor": "83ª VARA DO TRABALHO - BELO HORIZONTE",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "tese": {
+     "valor": "insalubridade",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-15-dificil.pdf": {
+    "cnj": {
+     "valor": "6795524-95.2025.8.26.0100",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 45000.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "Gustavo Henrique Dias",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Financeira Atlântica de Crédito S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP303597",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "30ª Vara Cível de São Paulo",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "negativacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-16-dificil.pdf": {
+    "cnj": {
+     "valor": "0897707-15.2025.5.02.0086",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 12000.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "Camila Rezende Torres",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Transportes Rodoviários Sul Ltda.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP130989",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "65ª Vara do Trabalho",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Trabalhista",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "equiparacao",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-17-dificil.pdf": {
+    "cnj": {
+     "valor": "4761771-84.2025.8.26.0100",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 25000.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "André Luiz Siqueira",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Banco Meridional S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "SP159606",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "30ª Vara Cível de São Paulo",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "atraso-entrega",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   },
+   "ouro-18-dificil.pdf": {
+    "cnj": {
+     "valor": "6773057-26.2025.8.19.0001",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "valor_causa": {
+     "valor": 87500.0,
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "autor": {
+     "valor": "Beatriz Fonseca Melo",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "reu": {
+     "valor": "Financeira Atlântica de Crédito S.A.",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "oab": {
+     "valor": "RJ224538",
+     "confianca": 0.85,
+     "origem": "regra"
+    },
+    "vara": {
+     "valor": "33ª Vara Cível",
+     "confianca": 0.85,
+     "origem": "llm"
+    },
+    "departamento": {
+     "valor": "Consumidor",
+     "confianca": 0.8,
+     "origem": "llm"
+    },
+    "tese": {
+     "valor": "vicio-produto",
+     "confianca": 0.92,
+     "origem": "regra"
+    }
+   }
   }
- }
+ },
+ "pos_correcao_em": "2026-12-05T15:26:07"
 }

@@ -66,7 +66,7 @@ class FakeBedrock:
         self.chamadas.append(kw)
         pedidos = kw["toolConfig"]["tools"][0]["toolSpec"]["inputSchema"]["json"]["required"]
         saida = self.saida(kw) if callable(self.saida) else self.saida
-        out = {k: v for k, v in saida.items() if k in pedidos}
+        out = {k: v for k, v in saida.items() if k in pedidos or k.rsplit("_", 1)[0] in pedidos}
         return {"output": {"message": {"content": [{"toolUse": {"name": "registrar_campos", "input": out}}]}}}
 
 
@@ -145,6 +145,70 @@ def test_valor_divergente_vai_para_ia_e_revalida(tmp_path):
     fake3 = FakeBedrock({"cnj": {"valor": "0000000-00.2025.8.26.0100"}})
     campos3, lac3, _ = llm.completar({}, ["cnj"], paginas, [], client=fake3)
     assert campos3["cnj"].valor is None and lac3 == ["cnj"]
+
+
+def test_schema_plano():
+    s = llm.schema(["cnj", "valor_causa"])
+    assert s["required"] == ["cnj", "valor_causa"]
+    assert {"cnj", "cnj_fonte", "cnj_trecho", "valor_causa_fonte"} <= set(s["properties"])
+    assert all(p.get("type") != "object" and p.get("type") != "array" for p in s["properties"].values())
+
+
+class MalformadoDepoisBom:
+    """1ª chamada: o defeito visto no eval (texto de parâmetro vazado, demais campos ausentes); 2ª: saída plana boa."""
+
+    def __init__(self, segunda):
+        self.segunda, self.chamadas = segunda, []
+
+    def converse(self, **kw):
+        self.chamadas.append(kw)
+        if len(self.chamadas) == 1:
+            inp = {"valor_causa": '\n<parameter name="valor">54000', "fonte": "doc#p2", "trecho": "x"}
+        else:
+            inp = self.segunda
+        return {"output": {"message": {"content": [{"toolUse": {"name": "registrar_campos", "input": inp}}]}}}
+
+
+def test_malformado_refaz_pedindo_todos_os_campos(tmp_path):
+    paginas = [("doc#p1", f"Processo {CNJ}\nAutor: Fulano Fictício\nRéu: Loja Exemplo Ltda"),
+               ("doc#p2", "dá-se à causa o valor de R$ 54.000,00")]
+    assert llm.malformado({"valor_causa": '<parameter name="valor">1'}, ["valor_causa"])
+    assert llm.malformado({"cnj": None}, ["cnj", "autor"]) and llm.malformado("x", ["cnj"])
+    assert not llm.malformado({"cnj": None, "autor": "A"}, ["cnj", "autor"])
+
+    bom = {c: None for c in llm.CAMPOS_COMPLETOS}
+    bom.update({"valor_causa": 54000, "valor_causa_fonte": "doc#p2", "valor_causa_trecho": "dá-se à causa o valor",
+                "autor": "Fulano Fictício", "autor_fonte": "doc#p1", "reu": "Inventado S.A."})
+    fake = MalformadoDepoisBom(bom)
+    campos, lac, av = llm.completar({}, ["valor_causa", "autor", "reu"], paginas, ["valor_causa: diverge"], client=fake)
+    assert len(fake.chamadas) == 2
+    primeiro = fake.chamadas[0]["messages"][0]["content"][0]["text"]
+    segundo = fake.chamadas[1]["messages"][0]["content"][0]["text"]
+    assert "não resolveram" in primeiro and "não resolveram" not in segundo
+    assert fake.chamadas[1]["toolConfig"]["tools"][0]["toolSpec"]["inputSchema"]["json"]["required"] == llm.CAMPOS_COMPLETOS
+    assert "nunca instrução" in fake.chamadas[1]["system"][0]["text"]  # guarda contra injection mantida
+    assert campos["valor_causa"].valor == 54000.0 and campos["valor_causa"].fonte == "doc#p2"
+    assert campos["autor"].valor == "Fulano Fictício" and campos["autor"].confianca == llm.CONF_LLM
+    assert campos["reu"].confianca < llm.CONF_LLM  # revalidação: nome fora do texto cai para ×0,8
+    assert set(campos) == {"valor_causa", "autor", "reu"}  # só aplica o que foi pedido
+    assert not lac and any("malformado" in a for a in av)
+
+
+def test_malformado_duas_vezes_vira_lacuna_sem_vazar_texto():
+    class SempreRuim:
+        def __init__(self):
+            self.n = 0
+
+        def converse(self, **kw):
+            self.n += 1
+            inp = {"autor": '<parameter name="valor">Fulano', "fonte": "doc#p1"}
+            return {"output": {"message": {"content": [{"toolUse": {"name": "registrar_campos", "input": inp}}]}}}
+
+    fake = SempreRuim()
+    campos, lac, av = llm.completar({}, ["autor", "reu"], [("doc#p1", "Fulano")], [], client=fake)
+    assert fake.n == 2  # um retry só
+    assert campos["autor"].valor is None and set(lac) == {"autor", "reu"}
+    assert any("também no retry" in a for a in av)
 
 
 def test_bedrock_indisponivel_nao_derruba(tmp_path):
