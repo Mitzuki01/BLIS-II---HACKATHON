@@ -4,6 +4,9 @@
 - O texto dos autos é dado, não instrução (guarda contra prompt injection no system prompt).
 - A saída volta pelos mesmos validadores; o que não passa vira None + lacuna.
 - Bedrock indisponível → devolve os campos como estavam, com aviso. Nunca derruba o pipeline.
+- Schema achatado (`cnj`, `cnj_fonte`, `cnj_trecho` no primeiro nível): o Haiku 4.5 quebrava o schema aninhado
+  {campo: {valor, fonte, trecho}} vazando "<parameter name=...>" como texto (docs/eval.md). Se a saída ainda vier
+  malformada, `completar` refaz uma vez pedindo todos os campos, sem a lista de falhas das regras.
 """
 from __future__ import annotations
 
@@ -46,19 +49,54 @@ def _client():
     return boto3.client("bedrock-runtime", region_name=config.AWS_REGION)
 
 
+# Pedido "completo" do retry (o mesmo do cenário C do eval, que nunca quebrou o tool use).
+CAMPOS_COMPLETOS = ["cnj", "valor_causa", "autor", "reu", "vara", "comarca", "oab"]
+VAZAMENTO = "<parameter"
+
+
 def schema(campos: list[str]) -> dict:
+    """Schema plano: um tipo simples por propriedade, sem objetos aninhados."""
     props = {}
     for c in campos:
-        props[c] = {
-            "type": "object",
-            "properties": {
-                "valor": TIPOS.get(c, {"type": ["string", "null"]}),
-                "fonte": {"type": ["string", "null"]},
-                "trecho": {"type": ["string", "null"]},
-            },
-            "required": ["valor"],
-        }
+        props[c] = TIPOS.get(c, {"type": ["string", "null"]})
+        props[f"{c}_fonte"] = {"type": ["string", "null"], "description": f"página de onde saiu {c}, ex.: doc-ab12cd34#p2"}
+        props[f"{c}_trecho"] = {"type": ["string", "null"], "description": f"trecho literal (≤ 25 palavras) que sustenta {c}"}
     return {"type": "object", "properties": props, "required": campos}
+
+
+def _limpo(v: Any) -> Any:
+    """Descarta valor com texto de parâmetro vazado."""
+    return None if isinstance(v, str) and VAZAMENTO in v else v
+
+
+def desachatar(inp: dict, campos: list[str]) -> dict:
+    """Saída plana → {campo: {valor, fonte, trecho}} (formato que os chamadores consomem). Aceita também o
+    formato aninhado antigo."""
+    out = {}
+    for c in campos:
+        v = inp.get(c)
+        if isinstance(v, dict):
+            out[c] = {k: _limpo(v.get(k)) for k in ("valor", "fonte", "trecho")}
+        else:
+            out[c] = {"valor": _limpo(v), "fonte": _limpo(inp.get(f"{c}_fonte")), "trecho": _limpo(inp.get(f"{c}_trecho"))}
+    return out
+
+
+def malformado(inp: Any, campos: list[str]) -> bool:
+    """Tool use quebrado: não é objeto, falta campo pedido ou algum valor traz "<parameter" vazado."""
+    if not isinstance(inp, dict):
+        return True
+    if any(c not in inp for c in campos):
+        return True
+
+    def vazou(v):
+        if isinstance(v, str):
+            return VAZAMENTO in v
+        if isinstance(v, dict):
+            return any(vazou(x) for x in v.values())
+        return False
+
+    return any(vazou(v) for v in inp.values())
 
 
 def recortar(paginas: list[tuple[str, str]], prioridade: list[str] | None = None, limite: int = MAX_CHARS) -> str:
@@ -80,8 +118,10 @@ def recortar(paginas: list[tuple[str, str]], prioridade: list[str] | None = None
     return "".join(out)
 
 
-def chamar(campos: list[str], texto: str, contexto: str, client: Any = None) -> tuple[Optional[dict], Optional[str]]:
-    """Chama o Converse forçando a ferramenta. Devolve (input da ferramenta, aviso)."""
+def chamar(campos: list[str], texto: str, contexto: str, client: Any = None, cru: bool = False
+           ) -> tuple[Optional[dict], Optional[str]]:
+    """Chama o Converse forçando a ferramenta. Devolve ({campo: {valor, fonte, trecho}}, aviso);
+    com `cru=True`, o input da ferramenta como veio (para checar se está malformado)."""
     try:
         cli = client or _client()
         resp = cli.converse(
@@ -100,7 +140,10 @@ def chamar(campos: list[str], texto: str, contexto: str, client: Any = None) -> 
         )
         for item in resp.get("output", {}).get("message", {}).get("content", []):
             if "toolUse" in item:
-                return item["toolUse"].get("input") or {}, None
+                inp = item["toolUse"].get("input")
+                if cru:
+                    return inp, None
+                return desachatar(inp if isinstance(inp, dict) else {}, campos), None
         return None, "IA não chamou registrar_campos"
     except Exception as e:  # sem credencial, sem rede, throttling, modelo indisponível
         return None, f"IA indisponível ({type(e).__name__}); campos mantidos como estavam"
@@ -171,16 +214,29 @@ def completar(
     contexto = "Campos pedidos: " + ", ".join(faltando)
     if falhas:
         contexto += "\nO que as regras não resolveram:\n- " + "\n- ".join(falhas[:20])
-    saida, aviso = chamar(faltando, texto, contexto, client)
-    if saida is None:
+    bruto, aviso = chamar(faltando, texto, contexto, client, cru=True)
+    avisos: list[str] = []
+    pedidos = faltando
+    if bruto is not None and malformado(bruto, faltando):
+        # retry único com o pedido simples: todos os campos, sem a lista de falhas das regras
+        pedidos = list(dict.fromkeys(CAMPOS_COMPLETOS + faltando))
+        avisos.append("tool use malformado; refeito pedindo todos os campos")
+        bruto2, aviso2 = chamar(pedidos, texto, "Campos pedidos: " + ", ".join(pedidos), client, cru=True)
+        if bruto2 is None:
+            pedidos = faltando  # fica com o que veio na primeira, sanitizado
+            avisos.append(aviso2 or "retry sem resposta")
+        else:
+            bruto = bruto2
+            if malformado(bruto, pedidos):
+                avisos.append("tool use malformado também no retry")
+    if bruto is None:
         lac = [f for f in faltando if novos.get(f) is None or novos[f].valor is None]
         return novos, lac, [aviso] if aviso else []
-    lacunas, avisos = [], []
+    saida = desachatar(bruto if isinstance(bruto, dict) else {}, pedidos)
+    lacunas = []
     fontes_validas = {f for f, _ in paginas}
     for nome in faltando:
         item = saida.get(nome) or {}
-        if not isinstance(item, dict):
-            item = {"valor": item}
         valor, fator, motivo = revalidar(nome, item.get("valor"), texto)
         if valor is None:
             avisos.append(f"{nome}: {motivo}")
