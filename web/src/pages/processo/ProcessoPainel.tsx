@@ -8,7 +8,7 @@ import { corRisco, fmtBRL, RISCO_ROTULO, type Risco } from '../../lib/format'
 import { EASE, mola, suave } from '../../lib/motion'
 import { ArcGauge } from '../../components/ArcGauge'
 import { RiscoTag } from '../../components/RiscoTag'
-import { AbaAdvogados, AbaJurimetria, AbaJurisprudencia, AbaPontos, AbaProveniencia, type RiscoDados, type Sugestao } from './Abas'
+import { AbaAdvogados, AbaJurimetria, AbaJurisprudencia, AbaPontos, AbaProveniencia, rotuloCampo, type RiscoDados, type Sugestao } from './Abas'
 import { Esqueleto, Rotulo } from './ui'
 import './processo.css'
 
@@ -53,7 +53,13 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
   const rodape = useMemo(() => {
     const avisos = new Set<string>(), lacunas = new Set<string>()
     for (const e of [proc.env, risco.env]) { e?.avisos.forEach(a => avisos.add(a)); e?.lacunas.forEach(l => lacunas.add(l)) }
-    p?.avisos?.forEach(a => avisos.add(a)); p?.lacunas.forEach(l => lacunas.add(l))
+    p?.avisos?.forEach(a => avisos.add(a))
+    // lacuna vem como chave interna (`valor_causa`) ou `chave: motivo`
+    p?.lacunas.forEach(l => {
+      const [k, ...resto] = l.split(': ')
+      if (!/^[a-z_]+$/.test(k)) { lacunas.add(l); return }
+      lacunas.add(resto.length ? `${rotuloCampo(k)}: ${resto.join(': ')}` : `${rotuloCampo(k)}: não encontrado nos documentos`)
+    })
     return { avisos: [...avisos], lacunas: [...lacunas] }
   }, [proc.env, risco.env, p])
 
@@ -65,10 +71,10 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
         initial={reduz ? { opacity: 0 } : { opacity: 0, x: 48 }} animate={{ opacity: 1, x: 0 }} exit={reduz ? { opacity: 0 } : { opacity: 0, x: 48 }} transition={reduz ? { duration: 0.01 } : suave('marco')}
         style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(720px, 100vw)', zIndex: 51, background: 'var(--veludo)', borderLeft: '1px solid var(--hair)', boxShadow: '-24px 0 60px rgba(10,4,10,.4)', display: 'flex', flexDirection: 'column' }}>
         <div ref={rolagem} className="pp-rolagem" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
-          {/* ---------- moldura: cabeçalho + em 10 segundos ---------- */}
+          {/* ---------- moldura: cabeçalho + resumo ---------- */}
           <header className="moldura" style={{ padding: '22px 36px 32px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Rotulo cor="var(--champ)">Aprofundamento</Rotulo>
+              <Rotulo cor="var(--champ)">Processo</Rotulo>
               {idx >= 0 && <span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)', marginLeft: 10 }}>{idx + 1} de {ids.length}</span>}
               <div style={{ flex: 1 }} />
               <button className="pp-icone" aria-label="Processo anterior (←)" title="Anterior (←)" disabled={!anterior} onClick={() => anterior && abrirProcesso(anterior)}>
@@ -96,7 +102,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
                       <span style={{ padding: '5px 10px', border: '1px solid var(--linhaE)' }}><RiscoTag risco={p.risco_comprador} escuro /></span>
                       <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 8 }}>
                         <span className="serif" style={{ fontSize: 22, color: 'var(--porc)' }}>{fmtBRL(p.valor_causa)}</span>
-                        <span className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)' }}>valor da causa · referência</span>
+                        <span className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)' }}>valor da causa · não é provisão</span>
                       </span>
                     </div>
                   </>
@@ -108,9 +114,9 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
               </motion.div>
             </AnimatePresence>
 
-            {/* Em 10 segundos */}
+            {/* Resumo para a decisão */}
             <div style={{ marginTop: 30, paddingTop: 24, borderTop: '1px solid var(--linhaE)' }}>
-              <Rotulo cor="var(--gelo-3)">Em 10 segundos</Rotulo>
+              <Rotulo cor="var(--gelo-3)">Resumo</Rotulo>
               {p ? <Resumo key={cnj} p={p} resumoTese={tese?.resumo} /> : (
                 <div style={{ display: 'grid', gap: 12, marginTop: 16 }}>
                   <Esqueleto escuro h={24} /><Esqueleto escuro w="70%" h={24} />
@@ -143,7 +149,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
                   {aba === 'Jurimetria' && <AbaJurimetria risco={r} tese={tese} />}
                   {aba === 'Jurisprudência' && <AbaJurisprudencia risco={r} tese={tese} />}
                   {aba === 'Pontos' && <AbaPontos risco={r} processo={p} />}
-                  {aba === 'Proveniência' && <AbaProveniencia campos={p.campos} />}
+                  {aba === 'Proveniência' && <AbaProveniencia campos={p.campos} teseNome={tese?.nome} />}
                   {aba === 'Advogados' && <AbaAdvogados key={cnj} cnj={cnj} oab={oab} sugestoes={(sug.dados ?? []) as Sugestao[]} avisos={sug.env?.avisos ?? []} />}
                 </motion.div>
               </AnimatePresence>
@@ -175,8 +181,8 @@ function Resumo({ p, resumoTese }: { p: Processo; resumoTese?: string }) {
   const base = (p.resumo ?? resumoTese ?? '').trim().replace(/\.$/, '')
   const estimavel = p.exito_baliza != null
   const leitura = estimavel
-    ? `Baliza lê ${Math.round(p.exito_baliza!)}% de êxito, ${RISCO_ROTULO[p.risco_comprador as Risco].toLowerCase()}.`
-    : `Baliza não estima: ${(p.nao_estimavel_motivo ?? 'faltam dados').replace(/\.$/, '').toLowerCase()}.`
+    ? `Êxito estimado de ${Math.round(p.exito_baliza!)}%: ${RISCO_ROTULO[p.risco_comprador as Risco].toLowerCase()} para o comprador.`
+    : `Êxito não estimado: ${(p.nao_estimavel_motivo ?? 'faltam dados').replace(/\.$/, '').toLowerCase()}.`
   const corArco = corRisco(p.risco_comprador, true)
   return (
     <>
@@ -187,11 +193,11 @@ function Resumo({ p, resumoTese }: { p: Processo; resumoTese?: string }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: 36, alignItems: 'end', marginTop: 26 }}>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={suave('marco', 0.12)}>
-          {estimavel ? <ArcGauge valor={p.exito_baliza} rotulo="Êxito · Baliza" cor={corArco} tamanho={170} /> : (
+          {estimavel ? <ArcGauge valor={p.exito_baliza} rotulo="Êxito estimado" cor={corArco} tamanho={170} /> : (
             <div style={{ width: 200 }}>
               <div className="serif" style={{ fontSize: 34, lineHeight: 1.05, color: 'var(--porc)' }}>Não <em>estimável</em></div>
               <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--gelo-2)', marginTop: 8 }}>{p.nao_estimavel_motivo ?? 'Faltam dados para estimar.'}</div>
-              <Rotulo cor="var(--gelo-3)" style={{ marginTop: 10 }}>Êxito · Baliza</Rotulo>
+              <Rotulo cor="var(--gelo-3)" style={{ marginTop: 10 }}>Êxito estimado</Rotulo>
             </div>
           )}
         </motion.div>
@@ -200,18 +206,18 @@ function Resumo({ p, resumoTese }: { p: Processo; resumoTese?: string }) {
           <div className="serif" style={{ fontSize: 38, lineHeight: 1, color: p.avaliacao_advogado ? 'var(--porc)' : 'var(--gelo-3)' }}>
             {p.avaliacao_advogado ?? 'Não informada'}
           </div>
-          <Rotulo cor="var(--gelo-2)" style={{ marginTop: 12 }}>Avaliação recebida</Rotulo>
-          <div className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)', marginTop: 4 }}>exatamente como veio</div>
+          <Rotulo cor="var(--gelo-2)" style={{ marginTop: 12 }}>Avaliação do escritório anterior</Rotulo>
+          <div className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)', marginTop: 4 }}>como veio na carteira</div>
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={suave('marco', 0.24)} style={{ justifySelf: 'end', textAlign: 'right' }}>
           {p.diverge ? (
             <div style={{ display: 'inline-grid', gap: 6, textAlign: 'left', border: '1px solid rgba(210,190,140,.5)', padding: '10px 14px', background: 'rgba(210,190,140,.07)' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--champ)' }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M3 19h18 M4 19a8 8 0 0 1 12-6.93 M7.5 19a4.5 4.5 0 0 1 2.25-3.9" /></svg>
-                <span className="eyebrow" style={{ fontSize: 10.5 }}>Diverge</span>
+                <span className="eyebrow" style={{ fontSize: 10.5 }}>Diverge do escritório anterior</span>
               </span>
               {p.sentido_divergencia && <span className="serif" style={{ fontSize: 20, color: 'var(--porc)', whiteSpace: 'nowrap' }}>Baliza vê <em style={{ color: 'var(--champ)' }}>{p.sentido_divergencia}</em></span>}
-              <span className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)' }}>pauta de revisão, não erro</span>
+              <span className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)' }}>indício para revisar, não prova</span>
             </div>
           ) : (
             <span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)' }}>{estimavel && p.avaliacao_advogado ? 'Sem divergência' : ''}</span>

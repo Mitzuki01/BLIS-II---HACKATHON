@@ -32,7 +32,6 @@ const Ic = ({ children, t = 26 }: { children: ReactNode; t?: number }) => (
 const IcDeal = () => <Ic><path d="M3 7h7v12H3zM14 5h7v14h-7z" /><path d="M6.5 11h0M17.5 9v6M10 13h4" /></Ic>
 const IcMigracao = () => <Ic><path d="M3 8h14l-3.5-3.5M21 16H7l3.5 3.5" /></Ic>
 const IcArquivo = () => <Ic t={34}><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4h4M12 17v-6M9.5 13.5 12 11l2.5 2.5" /></Ic>
-const IcCadeado = () => <Ic t={16}><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" /></Ic>
 
 // ------------------------------------------------------------------ trilho de passos (topo)
 function TrilhoPassos({ atual }: { atual: string }) {
@@ -88,7 +87,7 @@ function PassoPerfil({ perfil, setPerfil, nome, setNome, seguir }: {
         Qual carteira <em style={{ color: 'var(--vinho)' }}>vamos ler?</em>
       </motion.h1>
       <motion.p variants={surgir} style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--tinta-2)', margin: '0 0 36px', maxWidth: 520 }}>
-        O perfil muda o que a Baliza destaca na leitura. A avaliação do advogado anterior, se vier, é mantida exatamente como está.
+        O perfil fica registrado na carteira. A avaliação do escritório anterior, se vier, é mantida como está.
       </motion.p>
 
       <LayoutGroup id="perfis">
@@ -123,7 +122,7 @@ function PassoPerfil({ perfil, setPerfil, nome, setNome, seguir }: {
       </motion.label>
 
       <motion.div variants={surgir} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 40, gap: 16 }}>
-        <span style={{ fontSize: 12.5, color: 'var(--tinta-3)' }}>{pronto ? 'Tudo certo para seguir.' : !perfil ? 'Escolha o perfil da análise.' : 'Dê um nome à carteira.'}</span>
+        <span style={{ fontSize: 12.5, color: 'var(--tinta-3)' }}>{pronto ? '' : !perfil ? 'Escolha o perfil da análise.' : 'Dê um nome à carteira.'}</span>
         <button className="nv-btn nv-primario" disabled={!pronto} onClick={seguir}>Continuar <Seta /></button>
       </motion.div>
     </motion.div>
@@ -167,7 +166,7 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
         Envie a carteira <em style={{ color: 'var(--vinho)' }}>como ela chegou.</em>
       </motion.h1>
       <motion.p variants={surgir} style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--tinta-2)', margin: '0 0 30px', maxWidth: 560 }}>
-        Uma linha por processo, com o número CNJ. Pode juntar a planilha e os autos em PDF; a avaliação do advogado, se houver, vem como está.
+        Planilha com uma linha por processo e o número CNJ, autos em PDF, ou os dois. A avaliação do escritório anterior é mantida como veio.
       </motion.p>
 
       <motion.div variants={surgir}>
@@ -212,10 +211,6 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
         </motion.ul>
       </motion.div>
 
-      <motion.div variants={surgir} style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 24, fontSize: 13, color: 'var(--tinta-2)' }}>
-        <span style={{ color: 'var(--vinho)', display: 'inline-flex' }}><IcCadeado /></span>
-        A carteira fica separada por cliente e o relatório é de uso do comprador.
-      </motion.div>
 
       <AnimatePresence>
         {erroEnvio && (
@@ -228,7 +223,7 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
 
       <motion.div variants={surgir} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 36, gap: 16, flexWrap: 'wrap' }}>
         <button className="nv-btn nv-secundario" onClick={() => { if (!exemplo) setFiles([...files, arquivoExemplo()]) }} disabled={exemplo}>
-          Usar arquivos de exemplo
+          Usar carteira de exemplo
         </button>
         <button className="nv-btn nv-primario" disabled={!files.length || enviando} onClick={ler}>
           {enviando ? 'Enviando…' : 'Ler a carteira'} <Seta />
