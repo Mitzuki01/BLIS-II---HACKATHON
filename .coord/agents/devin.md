@@ -6,18 +6,18 @@ updated: 2026-12-05
 ---
 
 ## Now
-D6 #7 pronto na branch `devin/7-departamentos` (16 testes novos, `make test` verde: 24 passed). Aguardando push para abrir o PR.
+D5 #5 pronto na branch `devin/5-validadores` (32 testes novos; `make test`: 101 passed). Commit local aguarda push → PR `Closes #5`.
 
 ## Claims
-- `baliza/ingest/departamentos.py`
-- `data/ref/tpu_ramos.json`, `data/ref/palavras_departamento.json`
-- `tests/test_departamentos.py`
-- `requirements-devin.txt` (só meu; não criado — nenhuma dependência nova foi preciso)
+- `baliza/ingest/validadores.py`
+- `tests/test_validadores.py`
+- `requirements-devin.txt` (só meu; vazio — só stdlib)
+- (já entregues) `baliza/ingest/departamentos.py`, `data/ref/*.json`, `tests/test_departamentos.py`
 
 ## Blocked on
-- Push/PR: sem credencial GitHub nesta máquina (sem gh, sem SSH, sem PAT). Commit local pronto; aguardo token ou push do usuário.
+- Push/PR desta branch: sem credencial GitHub local (WSL). O push dos branches anteriores saiu pelo lado Windows.
 
 ## Recent
-- D6 #7 implementado: cascata desportivo-J5 → segmento J → TPU (código/nome) → palavras-chave → nulo p/ C4.
-- tpu_ramos.json com códigos oficiais do SGT (dpj.cnj.jus.br/sgt/api/v1.0/assuntos.csv): 22 raízes nível 1 + Família (5626) e Empresas (9616), nível 2 sob CIVIL.
-- Setup com `uv` (`uv venv --seed .venv`), porque python3.14 do WSL não tem ensurepip; comandos manuais equivalentes ao `make setup`.
+- D6 #7 mergeado (PR #20). Follow-up `devin/7-palavras-outro` (Outro 8→12 keywords) já está no remote; merge fica com quem abre os PRs.
+- Fix D6 no rebase: keyword "réu" removida (marcava toda petição como Penal).
+- Setup via `uv venv --seed` (python3.14 sem ensurepip).
