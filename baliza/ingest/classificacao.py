@@ -102,6 +102,20 @@ def pontuar_teses(texto: str, teses: list[Tese], departamento: Optional[str] = N
     return sorted(out, key=lambda x: -x[0])
 
 
+_NUMERICO = re.compile(r"^[\d\s.,/:%R$-]*$")
+
+
+def texto_classificacao(pb: ProcessoBruto) -> str:
+    """Texto para a cascata de classificação quando o processo não tem páginas (linha de planilha/API):
+    assuntos, classe, fase e as colunas textuais extras. Só o que veio no próprio registro."""
+    partes = [a.nome for a in pb.assuntos if a.nome]
+    partes += [x for x in (pb.classe, pb.fase) if x]
+    for k, v in (pb.extras or {}).items():
+        if isinstance(v, str) and v.strip() and not _NUMERICO.match(v.strip()):
+            partes.append(f"{k}: {v.strip()}")
+    return "\n".join(partes)
+
+
 def _assunto_texto(pb: ProcessoBruto, texto: str) -> str:
     if pb.assuntos:
         return pb.assuntos[0].nome
@@ -122,6 +136,8 @@ def classificar(
     valor = slug de uma tese nova e o trecho começa com "nova:" (o pipeline cria a Tese(nova=True))."""
     pb = processo_bruto
     teses = _catalogo() if teses is None else teses
+    if not (texto or "").strip():  # linha de planilha: classifica pelo que veio no registro
+        texto = texto_classificacao(pb)
     dep = classificar_departamento(pb.cnj, pb.assuntos, texto, pb.classe)
     precisa_dep = dep.valor is None or dep.confianca < config.CONFIANCA_MIN
 
@@ -159,4 +175,9 @@ def classificar(
     if tese is None:
         nome = _assunto_texto(pb, texto)
         tese = Campo(valor=slug(nome), confianca=0.5, origem="regra", fonte="autos", trecho="nova: " + nome.strip()[:120])
+    elif pb.assuntos and tese.valor not in {t.id for t in teses}:
+        # tese nova com assunto informado: o slug vem do assunto normalizado, para que processos com o
+        # mesmo assunto caiam na MESMA tese nova (e não uma por processo, como o nome livre da IA faria)
+        nome = pb.assuntos[0].nome.strip()
+        tese = tese.model_copy(update={"valor": slug(nome), "trecho": "nova: " + nome[:120]})
     return dep, tese

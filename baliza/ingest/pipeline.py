@@ -60,6 +60,65 @@ def exito_por_jurimetria(t: Tese) -> Optional[int]:
     return int(max(0, min(100, 5 * round(bruto / 5))))
 
 
+def _exito_pct(procedente: float, parcial: float, improcedente: float) -> float:
+    tot = (procedente + parcial + improcedente) or 100
+    return (improcedente + parcial / 2) * 100 / tot
+
+
+def _arred5(x: float) -> int:
+    return int(max(0, min(100, 5 * round(x / 5))))
+
+
+def jurimetria_departamento(dep: Optional[str], catalogo: list[Tese]) -> Optional[tuple[int, int, int]]:
+    """Êxito do departamento = média dos êxitos das teses do catálogo daquele departamento, ponderada pelo
+    nº de casos de cada uma. Devolve (êxito, casos, nº de teses) ou None. Só usa jurimetria já existente."""
+    if not dep:
+        return None
+    ts = [t for t in catalogo if t.area == dep and t.jurimetria and t.jurimetria.casos > 0 and not t.nova]
+    if not ts:
+        return None
+    n = sum(t.jurimetria.casos for t in ts)
+    media = sum(_exito_pct(t.jurimetria.procedente, t.jurimetria.parcial, t.jurimetria.improcedente)
+                * t.jurimetria.casos for t in ts) / n
+    return _arred5(media), n, len(ts)
+
+
+_BASALTU: Optional[list[dict]] = None
+
+
+def _cache_basaltu() -> list[dict]:
+    """Cache local do Basaltu (data/seed/enriquecimento_basaltu.json). Nenhuma chamada nova na ingestão."""
+    global _BASALTU
+    if _BASALTU is None:
+        _BASALTU = []
+        try:
+            import json
+
+            with open(config.DADOS / "seed" / "enriquecimento_basaltu.json", encoding="utf-8") as f:
+                dados = json.load(f)
+            for tid, e in (dados or {}).items():
+                jr = (e or {}).get("jurimetria_real") or {}
+                tpu = jr.get("assunto_tpu") or {}
+                if jr.get("casos") and tpu and None not in (jr.get("procedente"), jr.get("parcial"), jr.get("improcedente")):
+                    _BASALTU.append({"tese": tid, "jr": jr, "codigo": tpu.get("codigo"),
+                                     "nomes": {regras.sem_acento(x).lower().strip() for x in (tpu.get("nome"), tpu.get("termo")) if x}})
+        except Exception:
+            _BASALTU = []
+    return _BASALTU
+
+
+def exito_basaltu(pb: ProcessoBruto) -> Optional[tuple[int, int, str]]:
+    """Êxito pelo assunto TPU do processo no cache do Basaltu: (êxito, casos, rótulo do assunto) ou None."""
+    for a in pb.assuntos:
+        nome = regras.sem_acento(a.nome or "").lower().strip()
+        for e in _cache_basaltu():
+            if (a.codigo is not None and a.codigo == e["codigo"]) or (nome and nome in e["nomes"]):
+                jr = e["jr"]
+                ex = _arred5(_exito_pct(jr["procedente"], jr["parcial"], jr["improcedente"]))
+                return ex, int(jr["casos"]), f"{jr['assunto_tpu'].get('nome')} (TPU {e['codigo']})"
+    return None
+
+
 _AVAL = {"remota": "baixo", "possivel": "medio", "provavel": "alto"}
 
 
@@ -243,6 +302,31 @@ def processar(
 
         # estimativa
         exito = exito_por_jurimetria(tese_obj) if tese_obj else None
+        justificativa = (f"Jurimetria da tese '{tese_obj.nome}': êxito estimado {exito}% "
+                         f"(improcedentes + metade das parciais)") if exito is not None else None
+        msg_estimativa = None
+        if exito is None:
+            # estimativa hierárquica: tese sem jurimetria → assunto TPU no cache do Basaltu → departamento
+            bas = exito_basaltu(pb)
+            jdep = None if bas else jurimetria_departamento(dep.valor, catalogo)
+            if bas:
+                exito, casos, rotulo = bas
+                justificativa = (f"Estimativa pelo assunto {rotulo} no Basaltu (cache local, {casos} casos); "
+                                 "sem jurimetria da tese")
+                campos["exito"] = Campo(valor=exito, confianca=0.6, origem="api", fonte="basaltu#cache",
+                                        trecho=justificativa)
+                msg_estimativa = f"Êxito estimado {exito}% pelo Basaltu, assunto {rotulo} (tese sem jurimetria própria)"
+            elif jdep:
+                exito, casos, n_teses = jdep
+                justificativa = (f"Estimativa pelo departamento {dep.valor} (média de {casos} casos de {n_teses} "
+                                 f"tese(s)); sem jurimetria da tese")
+                campos["exito"] = Campo(valor=exito, confianca=0.4, origem="regra",
+                                        fonte=f"departamento#{dep.valor}", trecho=justificativa)
+                msg_estimativa = (f"Êxito estimado {exito}% pelo departamento {dep.valor} "
+                                  "(tese sem jurimetria própria)")
+            if exito is not None:
+                avisos.append(justificativa)
+                lacunas.append("Êxito: estimado sem jurimetria da tese, revisar")
         risco = risco_por_exito(exito)
         motivo = None
         if exito is None:
@@ -294,15 +378,15 @@ def processar(
             nao_estimavel_motivo=motivo,
             documentos=[d.id for d in docs],
             andamento=[Andamento(data=m.data, evento=m.nome) for m in pb.movimentos],
-            justificativa=(f"Jurimetria da tese '{tese_obj.nome}': êxito estimado {exito}% "
-                           f"(improcedentes + metade das parciais)") if exito is not None else None,
+            justificativa=justificativa,
             campos=campos,
             lacunas=sorted(set(lacunas)),
             avisos=list(dict.fromkeys(avisos)),
         )
         saida.append(proc)
         estado = "estimado" if exito is not None else "nao_estimavel"
-        ev("estimativa", f"risco {risco}" + (f" · {motivo}" if motivo else "") + (f" · avisos: {len(avisos)}" if avisos else ""),
+        ev("estimativa", (f"{msg_estimativa} · " if msg_estimativa else "") + f"risco {risco}"
+           + (f" · {motivo}" if motivo else "") + (f" · avisos: {len(avisos)}" if avisos else ""),
            i + 1, proc.id, estado_ponto=estado, risco=risco)
 
     ev("fim", f"{len(saida)} processo(s) processado(s)", total)

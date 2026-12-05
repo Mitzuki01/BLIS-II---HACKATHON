@@ -38,7 +38,7 @@ SINONIMOS: dict[str, set[str]] = {
               "impetrante", "polo ativo"},
     "reu": {"reu", "re", "reclamado", "reclamada", "executado", "executada", "requerido",
             "requerida", "impetrado", "polo passivo", "parte adversa"},
-    "assunto": {"assunto", "assuntos", "tema", "materia", "objeto"},
+    "assunto": {"assunto", "assuntos", "tema", "materia", "objeto", "tese", "teses", "tese juridica"},
     "tribunal": {"tribunal", "justica", "tj"},
     "comarca": {"comarca", "foro", "cidade"},
     "data_ajuizamento": {"data de ajuizamento", "ajuizamento", "distribuicao", "data distribuicao",

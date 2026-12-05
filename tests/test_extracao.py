@@ -376,3 +376,27 @@ def test_fase_extraida_do_pdf(tmp_path):
     [p2] = processar([ProcessoBruto(fonte="pdf", fase="Recurso", documentos=[DocumentoRef(nome="f.pdf", caminho=a)])],
                      "c", bedrock=SemBedrock(), teses=TESES)
     assert p2.fase == "Recurso"
+
+
+def test_planilha_tese_nova_estimada_pelo_departamento():
+    """Linha de planilha sem páginas: departamento sai do assunto, mesmo assunto → mesma tese nova,
+    êxito estimado pela média do departamento (origem declarada) e marcado para revisão."""
+    from baliza.contracts import Assunto
+
+    def linha(n):
+        return ProcessoBruto(fonte="planilha", cnj=cnj_valido_ficticio(n), linha_planilha=n,
+                             assuntos=[Assunto(nome="Busca e apreensão de veículo")], valor_causa=30000.0)
+
+    eventos: list[EventoJob] = []
+    novas: list[Tese] = []
+    p1, p2 = processar([linha(1111111), linha(2222222)], "cart-pl", on_evento=eventos.append,
+                       teses=TESES, teses_novas=novas, usar_llm=False)
+    for p in (p1, p2):
+        assert p.departamento == "Consumidor"
+        assert p.risco_comprador != "nao_estimavel" and p.exito_baliza == 50
+        assert p.campos["exito"].fonte == "departamento#Consumidor"
+        assert "pelo departamento Consumidor" in p.justificativa
+        assert any("revisar" in l for l in p.lacunas)
+    assert p1.tese == p2.tese and len(novas) == 1 and novas[0].nova and novas[0].jurimetria is None
+    msgs = [e.mensagem for e in eventos if e.etapa == "estimativa"]
+    assert any("Êxito estimado 50% pelo departamento Consumidor (tese sem jurimetria própria)" in m for m in msgs)
