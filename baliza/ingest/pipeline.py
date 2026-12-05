@@ -1,7 +1,7 @@
 """Pipeline de extração: leitura → OCR → regras → confiança → IA → classificação → estimativa.
 
 `processar(entradas, carteira_id, on_evento)` devolve list[Processo] e emite EventoJob a cada etapa.
-Avaliação do advogado anterior é copiada como veio. Sem jurimetria → nao_estimavel com motivo.
+Avaliação do escritório anterior é copiada como veio. Sem jurimetria → nao_estimavel com motivo.
 """
 from __future__ import annotations
 

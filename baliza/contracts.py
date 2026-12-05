@@ -2,7 +2,7 @@
 
 Regras (docs/00 e docs/ux/baliza-ux.json · regras_de_exibicao):
 - valor da causa é referência; nunca chamar de perda esperada nem de provisão;
-- avaliação do advogado anterior fica exatamente como veio (Remota/Possível/Provável/percentual);
+- avaliação do escritório anterior fica exatamente como veio (Remota/Possível/Provável/percentual);
 - sem estimativa: risco_comprador = "nao_estimavel" + motivo; nunca 0% ou 50% inventado;
 - todo campo extraído carrega confiança, origem e fonte (Campo).
 """

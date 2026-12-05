@@ -107,7 +107,7 @@ def buscar_processos(
     valor_min: Optional[float] = None, limite: int = 10,
 ) -> str:
     """Filtra processos e devolve linhas ordenadas por risco e valor da causa: CNJ, tese, departamento,
-    valor da causa, risco, êxito, avaliação do advogado anterior, divergência e fonte. limite: padrão 10, máximo 20;
+    valor da causa, risco, êxito, avaliação do escritório anterior, divergência e fonte. limite: padrão 10, máximo 20;
     `totais` cobre todos os filtrados.
     risco: alto|medio|baixo|nao_estimavel. departamento: Trabalhista, Consumidor, Tributário, Desportivo… tese: id
     (listar_teses). texto: CNJ, comarca, tese, resumo ou parte contrária. divergencia=true: só os que divergem do
@@ -161,7 +161,7 @@ def ver_processo(cnj: str) -> str:
 @mcp.tool()
 def explicar_risco(cnj: str) -> str:
     """Por que um processo (CNJ) tem esse risco e êxito: justificativa, pontos a favor e contra, o que
-    falta, avaliação do advogado anterior, jurimetria da tese (fictícia) e, quando houver, jurimetria real do TJSP,
+    falta, avaliação do escritório anterior, jurimetria da tese (fictícia) e, quando houver, jurimetria real do TJSP,
     precedentes e leis com link (Basaltu). Separe o real do fictício (natureza_dos_dados)."""
     env = svc.explicar_risco(cnj)
     if not env.dados:
@@ -198,7 +198,7 @@ def explicar_risco(cnj: str) -> str:
 @mcp.tool()
 def lacunas(carteira: Optional[str] = None) -> str:
     """Pendências de dados por tipo, com contagem, e até 20 processos com lacuna (maior valor da causa
-    primeiro): não estimáveis com motivo, sem avaliação do advogado anterior, documentos ausentes ou ilegíveis. Use
+    primeiro): não estimáveis com motivo, sem avaliação do escritório anterior, documentos ausentes ou ilegíveis. Use
     para "o que falta?" e "o que pedir ao vendedor?"."""
     env = svc.lacunas(carteira)
     itens = env.dados or []

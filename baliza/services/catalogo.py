@@ -244,7 +244,7 @@ def lacunas(carteira: Optional[str] = None) -> Envelope:
         if p.risco_comprador == "nao_estimavel":
             out.append({"processo": p.id, "lacuna": f"Não estimável: {p.nao_estimavel_motivo or 'motivo não informado'}"})
         if not p.avaliacao_advogado and not any(l.startswith("Sem avaliação") for l in p.lacunas):
-            out.append({"processo": p.id, "lacuna": "Sem avaliação do advogado anterior"})
+            out.append({"processo": p.id, "lacuna": "Sem avaliação do escritório anterior"})
     return _env(out)
 
 

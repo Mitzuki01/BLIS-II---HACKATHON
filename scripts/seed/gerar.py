@@ -145,14 +145,14 @@ def campos_de(p: Processo, linha: int) -> tuple[dict[str, Campo], list[str]]:
             ult = p.andamento[-1].evento if p.andamento else p.fase
             c["fase"] = Campo(valor=p.fase, confianca=conf(0.75, 0.9), origem="texto", fonte=f"{cont}#p1",
                               trecho=f"Último andamento: {ult}")
-    # avaliação do advogado anterior (como veio)
+    # avaliação do escritório anterior (como veio)
     if p.avaliacao_advogado:
         if random.random() < 0.6 or len(c) < 4:
             c["avaliacao_advogado"] = Campo(valor=p.avaliacao_advogado, confianca=1.0, origem="planilha",
                                             fonte=f"planilha#L{linha}",
                                             trecho=f"Prognóstico do escritório: {p.avaliacao_advogado}")
     else:
-        lac.append("Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha")
+        lac.append("Sem avaliação do escritório anterior: coluna de prognóstico vazia na planilha")
     # não estimável: o motivo já vem em nao_estimavel_motivo (não repetir como lacuna)
     if random.random() < 0.12:
         lac.append(f"Documento ilegível: {ini}#p{random.randint(3, 6)} (OCR com confiança abaixo de 60%)")
