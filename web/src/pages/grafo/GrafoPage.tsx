@@ -7,6 +7,7 @@ import { fmtBRLCurto, fmtInt } from '../../lib/format'
 import { EASE, suave, surgir } from '../../lib/motion'
 import Grafo3D, { type Foco } from './Grafo3D'
 import Painel from './Painel'
+import MapaOntologia from './MapaOntologia'
 import { CATS_OCULTAS_PADRAO, cnjDe } from './tipos'
 
 type Cena = 'geral' | 'rastreio' | 'litigancia' | 'alto'
@@ -54,6 +55,8 @@ export default function GrafoPage() {
   const [aberto, setAberto] = useState(true)
   const [catsOcultas, setCatsOcultas] = useState<Set<string>>(new Set(CATS_OCULTAS_PADRAO))
   const [cena, setCena] = useState<Cena>('geral')
+  const [modo, setModo] = useState<'mapa' | '3d'>('mapa')
+  const mapa = modo === 'mapa'
   useEffect(() => { setFoco(null); setCena('geral') }, [carteira])
 
   const nos = dados?.nos ?? []
@@ -121,6 +124,7 @@ export default function GrafoPage() {
 
   const irCena = (c: Cena) => {
     setCena(c)
+    if (mapa) return
     if (c === 'geral') { setFoco(null); setResetN(n => n + 1) }
     if (c === 'rastreio' && cenas.rastreio) setFoco({ ids: cenas.rastreio })
     if (c === 'litigancia' && cenas.lit) setFoco({ id: cenas.litId, ids: cenas.lit })
@@ -133,19 +137,23 @@ export default function GrafoPage() {
 
   return (
     <div className="moldura" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+      {/* mapa da ontologia (padrão) */}
+      {mapa && nos.length > 0 && (
+        <MapaOntologia nos={nos} arestas={arestas} alertas={alertas ?? []} cena={cena} topo={FAIXA} reduz={reduz} abrirProcesso={abrirProcesso} />
+      )}
       {/* palco 3D */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento')} style={{ position: 'absolute', inset: 0 }}>
+      {!mapa && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento')} style={{ position: 'absolute', inset: 0 }}>
         {nos.length > 0 && (
           <Grafo3D nos={nos} arestas={arestas} adj={adj} ocultos={ocultos} catsOcultas={catsOcultas} foco={foco} resetN={resetN} reduz={reduz} onClicar={onClicar}
             desloc={{ x: aberto ? LARG / 2 : 0, y: -FAIXA / 2 }} />
         )}
-      </motion.div>
+      </motion.div>}
 
       {/* vinheta inferior para o rodapé respirar */}
       <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(0deg, rgba(28,14,27,.6) 0%, rgba(28,14,27,0) 18%)' }} />
 
       {/* faixa de título, indicadores e cenas: veludo translúcido, não cobre os nós */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: aberto ? LARG : 0, height: FAIXA, padding: '22px 40px 0', background: 'linear-gradient(180deg, rgba(28,14,27,.94) 0%, rgba(28,14,27,.82) 78%, rgba(28,14,27,0) 100%)', transition: 'right var(--t-lento) var(--ease)', zIndex: 2 }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: aberto && !mapa ? LARG : 0, height: FAIXA, pointerEvents: 'none', padding: '22px 40px 0', background: 'linear-gradient(180deg, rgba(28,14,27,.94) 0%, rgba(28,14,27,.82) 78%, rgba(28,14,27,0) 100%)', transition: 'right var(--t-lento) var(--ease)', zIndex: 2 }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
             <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" className="eyebrow" style={{ color: 'var(--champ)', fontSize: 10 }}>
@@ -174,7 +182,7 @@ export default function GrafoPage() {
           </div>
         </div>
         {/* cenas da história */}
-        <div role="tablist" aria-label="Cenas" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center' }}>
+        <div role="tablist" aria-label="Cenas" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center', pointerEvents: 'auto' }}>
           <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, marginRight: 6 }}>Cenas</span>
           {CENAS.map(([c, rot], i) => {
             const on = cena === c
@@ -188,13 +196,22 @@ export default function GrafoPage() {
               </motion.button>
             )
           })}
+          <span style={{ flex: 1 }} />
+          <span role="group" aria-label="Modo de visualização" style={{ display: 'inline-flex', border: '1px solid rgba(216,200,214,.14)' }}>
+            {([['mapa', 'Mapa'], ['3d', 'Grafo 3D']] as const).map(([m, rot]) => (
+              <button key={m} aria-pressed={modo === m} onClick={() => { setModo(m); setFoco(null); setCena('geral') }}
+                style={{ background: modo === m ? 'rgba(122,75,107,.38)' : 'transparent', border: 0, color: modo === m ? 'var(--porc)' : 'var(--gelo-3)', padding: '6px 12px', fontSize: 11.5, letterSpacing: '.04em', transition: 'background var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease)' }}>
+                {rot}
+              </button>
+            ))}
+          </span>
         </div>
       </div>
 
       {/* rodapé esquerdo: ver tudo + selo */}
       <div style={{ position: 'absolute', left: 48, bottom: 32, display: 'flex', alignItems: 'center', gap: 16 }}>
         <AnimatePresence>
-          {foco && (
+          {foco && !mapa && (
             <motion.button key="ver" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={suave('base')}
               whileHover={{ y: -2, backgroundColor: 'rgba(210,190,140,1)', color: '#1C0E1B' }} onClick={verTudo}
               style={{ background: 'transparent', color: 'var(--champ)', border: '1px solid rgba(210,190,140,.6)', padding: '10px 18px' }}>
@@ -203,7 +220,7 @@ export default function GrafoPage() {
           )}
         </AnimatePresence>
         <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10, border: '1px solid var(--linhaE)', padding: '6px 10px' }}>Dados fictícios</span>
-        <span style={{ color: 'var(--gelo-3)', fontSize: 12 }}>Arraste para girar · role para aproximar · clique num processo para aprofundar</span>
+        <span style={{ color: 'var(--gelo-3)', fontSize: 12 }}>{mapa ? 'Passe o mouse para seguir as fitas · clique numa carteira para filtrar · clique numa tese para ver os processos' : 'Arraste para girar · role para aproximar · clique num processo para aprofundar'}</span>
       </div>
 
       {/* estados */}
@@ -216,15 +233,15 @@ export default function GrafoPage() {
         )}
       </AnimatePresence>
 
-      {/* lateral direita recolhível */}
-      <motion.aside initial={false} animate={{ x: aberto ? 0 : LARG }} transition={reduz ? { duration: 0 } : suave('lento')}
+      {/* lateral direita recolhível (só no 3D) */}
+      {!mapa && <motion.aside initial={false} animate={{ x: aberto ? 0 : LARG }} transition={reduz ? { duration: 0 } : suave('lento')}
         style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: LARG, background: 'rgba(28,14,27,.78)', backdropFilter: 'blur(8px)', borderLeft: '1px solid var(--linhaE)', zIndex: 3 }}>
         <button onClick={() => setAberto(a => !a)} aria-label={aberto ? 'Recolher painel' : 'Abrir painel'}
           style={{ position: 'absolute', left: -37, top: 24, width: 36, height: 36, background: 'rgba(28,14,27,.78)', border: '1px solid var(--linhaE)', borderRight: 0, color: 'var(--champ)', display: 'grid', placeItems: 'center' }}>
           <motion.span animate={{ rotate: aberto ? 0 : 180 }} transition={suave('base')} style={{ display: 'inline-block', fontSize: 14 }}>→</motion.span>
         </button>
         <Painel contagem={contagem} ocultos={ocultos} alternar={alternar} catsOcultas={catsOcultas} alternarCat={alternarCat} alertas={alertas ?? []} focoId={foco?.id} onAlerta={onAlerta} onRastro={onRastro} />
-      </motion.aside>
+      </motion.aside>}
     </div>
   )
 }
