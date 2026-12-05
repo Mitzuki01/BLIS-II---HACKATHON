@@ -1,0 +1,253 @@
+"""Pipeline de extração: leitura → OCR → regras → confiança → IA → classificação → estimativa.
+
+`processar(entradas, carteira_id, on_evento)` devolve list[Processo] e emite EventoJob a cada etapa.
+Avaliação do advogado anterior é copiada como veio. Sem jurimetria → nao_estimavel com motivo.
+"""
+from __future__ import annotations
+
+import re
+import uuid
+from typing import Any, Callable, Optional
+
+from baliza import config
+from baliza.contracts import (
+    AdvogadoBruto, Andamento, Campo, EventoJob, Pessoa, Processo, ProcessoBruto, Tese, risco_por_exito,
+)
+from baliza.ingest import classificacao, llm, regras
+from baliza.ingest.ocr import Documento, Pagina, ler_documento
+
+CAMPOS_ESSENCIAIS = ["cnj", "valor_causa", "autor", "reu", "vara", "comarca"]
+CAMPOS_IA = ["cnj", "valor_causa", "autor", "reu", "vara", "comarca", "oab"]
+
+# TR dos TJs (J=8) → sigla
+_TJ = {
+    "01": "TJAC", "02": "TJAL", "03": "TJAP", "04": "TJAM", "05": "TJBA", "06": "TJCE", "07": "TJDFT", "08": "TJES",
+    "09": "TJGO", "10": "TJMA", "11": "TJMT", "12": "TJMS", "13": "TJMG", "14": "TJPA", "15": "TJPB", "16": "TJPR",
+    "17": "TJPE", "18": "TJPI", "19": "TJRJ", "20": "TJRN", "21": "TJRS", "22": "TJRO", "23": "TJRR", "24": "TJSC",
+    "25": "TJSE", "26": "TJSP", "27": "TJTO",
+}
+
+_EMPRESA = re.compile(r"\b(s\.?\s?a\.?|ltda\.?|eireli|me|epp|s/a|banco|bank|companhia|cia\.?)\b", re.I)
+
+
+def tribunal_por_cnj(cnj: Optional[str]) -> Optional[str]:
+    d = re.sub(r"\D", "", cnj or "")
+    if len(d) != 20:
+        return None
+    j, tr = d[13], d[14:16]
+    if j == "8":
+        return _TJ.get(tr)
+    if j == "5":
+        return f"TRT{int(tr)}" if tr != "00" else "TST"
+    if j == "4":
+        return f"TRF{int(tr)}"
+    return None
+
+
+def exito_por_jurimetria(t: Tese) -> Optional[int]:
+    """Êxito da empresa ré ≈ improcedente% + parcial%/2, arredondado a múltiplos de 5."""
+    j = t.jurimetria
+    if j is None:
+        return None
+    tot = (j.procedente + j.parcial + j.improcedente) or 100
+    bruto = (j.improcedente + j.parcial / 2) * 100 / tot
+    return int(max(0, min(100, 5 * round(bruto / 5))))
+
+
+_AVAL = {"remota": "baixo", "possivel": "medio", "provavel": "alto"}
+
+
+def _risco_avaliacao(av: Optional[str]) -> Optional[str]:
+    if not av:
+        return None
+    a = regras.sem_acento(av).lower()
+    for k, r in _AVAL.items():
+        if k in a:
+            return r
+    m = re.search(r"(\d{1,3})\s*%", a)  # percentual de perda
+    if m:
+        p = int(m.group(1))
+        return "alto" if p > 65 else "baixo" if p < 45 else "medio"
+    return None
+
+
+def _eh_empresa(nome: Optional[str]) -> bool:
+    return bool(nome and _EMPRESA.search(nome))
+
+
+def _campo_bruto(valor: Any, fonte: str, conf: float = 0.9) -> Campo:
+    origem = {"planilha": "planilha", "seed": "seed"}.get(fonte, "api")
+    return Campo(valor=valor, confianca=conf, origem=origem, fonte=fonte)
+
+
+def _juntar_bruto(campos: dict[str, Campo], pb: ProcessoBruto) -> None:
+    """Combina o que veio estruturado (planilha/API) com o extraído dos autos. Divergência derruba a confiança."""
+    estrut: dict[str, Any] = {}
+    if pb.cnj and regras.cnj_valido(pb.cnj):
+        estrut["cnj"] = regras.cnj_formatar(pb.cnj)
+    if pb.valor_causa is not None:
+        estrut["valor_causa"] = float(pb.valor_causa)
+    if pb.comarca:
+        estrut["comarca"] = pb.comarca
+    if pb.orgao_julgador:
+        estrut["vara"] = pb.orgao_julgador
+    for p in pb.partes:
+        estrut.setdefault("autor" if p.polo == "ativo" else "reu", p.nome)
+    for k, v in estrut.items():
+        atual = campos.get(k)
+        if atual is None or atual.valor is None:
+            campos[k] = _campo_bruto(v, pb.fonte)
+            continue
+        if k in ("cnj", "valor_causa"):
+            igual = atual.valor == v if k == "cnj" else abs(float(atual.valor) - v) < 0.01
+            if not igual:
+                atual.confianca = round(atual.confianca * 0.5, 3)
+                atual.trecho = (atual.trecho or "") + f" [diverge de {pb.fonte}: {v}]"
+
+
+def processar(
+    entradas: list[ProcessoBruto],
+    carteira_id: str,
+    on_evento: Optional[Callable[[EventoJob], None]] = None,
+    job_id: Optional[str] = None,
+    textract: Any = None,
+    bedrock: Any = None,
+    teses: Optional[list[Tese]] = None,
+    teses_novas: Optional[list[Tese]] = None,
+    usar_llm: bool = True,
+) -> list[Processo]:
+    """`textract`/`bedrock`: clientes boto3 injetáveis (testes). `teses_novas` (opcional) recebe as Tese(nova=True)."""
+    job = job_id or f"job-{uuid.uuid4().hex[:8]}"
+    total = max(1, len(entradas))
+    catalogo = classificacao._catalogo() if teses is None else teses
+    por_id = {t.id: t for t in catalogo}
+    saida: list[Processo] = []
+
+    def ev(etapa: str, msg: str, i: int, proc: Optional[str] = None, **kw):
+        if on_evento:
+            try:
+                on_evento(EventoJob(job_id=job, etapa=etapa, processo=proc, mensagem=msg,
+                                    progresso=round(min(1.0, i / total), 3), **kw))
+            except Exception:
+                pass
+
+    for i, pb in enumerate(entradas):
+        ref = pb.cnj or f"TMP-{i + 1}"
+        ev("recebimento", f"recebido ({pb.fonte}, {len(pb.documentos)} documento(s))", i, ref, estado_ponto="recebido")
+        avisos: list[str] = []
+
+        # leitura + OCR
+        docs: list[Documento] = []
+        for d in pb.documentos:
+            try:
+                docs.append(ler_documento(d.caminho, textract=textract, nome=d.nome))
+            except Exception as e:
+                avisos.append(f"{d.nome}: não foi possível ler ({type(e).__name__})")
+        paginas: list[tuple[str, Pagina]] = [(doc.id, p) for doc in docs for p in doc.paginas]
+        ev("leitura", f"{len(docs)} documento(s), {len(paginas)} página(s)", i, ref, estado_ponto="em_analise")
+        ocr = [p for _, p in paginas if p.origem == "ocr"]
+        if ocr:
+            ok = sum(1 for p in ocr if p.texto)
+            ev("ocr", f"{len(ocr)} página(s) sem texto; OCR em {ok}", i, ref)
+        for doc in docs:
+            avisos.extend(doc.avisos)
+
+        # regras + confiança
+        ex = regras.extrair(paginas)
+        campos = dict(ex.campos)
+        _juntar_bruto(campos, pb)
+        ev("extracao", "regras: " + ", ".join(f"{k}={v.confianca:.2f}" for k, v in campos.items()) or "nada", i, ref)
+
+        # IA para o que ficou abaixo do limiar
+        lacunas: list[str] = []
+        baixos = [k for k in CAMPOS_IA if campos.get(k) is None or campos[k].valor is None
+                  or campos[k].confianca < config.CONFIANCA_MIN]
+        texto_paginas = [(f"{d}#p{p.numero}", p.texto) for d, p in paginas]
+        if usar_llm and baixos and any(t.strip() for _, t in texto_paginas):
+            prio = sorted({pg for k in baixos for pg in ex.paginas_relevantes.get(k, [])})
+            campos, lac, av = llm.completar(campos, baixos, texto_paginas, ex.falhas, client=bedrock, prioridade=prio)
+            avisos.extend(av)
+            ev("extracao", f"IA: {', '.join(baixos)}" + (f" · {av[0]}" if av else ""), i, ref)
+        lacunas = [k for k in CAMPOS_ESSENCIAIS if campos.get(k) is None or campos[k].valor is None]
+
+        # classificação
+        texto = "\n".join(p.texto for _, p in paginas)
+        dep, tese_c = classificacao.classificar(pb, texto, client=bedrock, teses=catalogo, usar_llm=usar_llm)
+        campos["departamento"], campos["tese"] = dep, tese_c
+        tese_obj = por_id.get(tese_c.valor) if tese_c.valor else None
+        if tese_c.valor and tese_obj is None:
+            nome = (tese_c.trecho or "").removeprefix("nova:").strip() or tese_c.valor
+            tese_obj = Tese(id=tese_c.valor, nome=nome[:1].upper() + nome[1:], area=dep.valor or "Outro", nova=True)
+            por_id[tese_obj.id] = tese_obj
+            if teses_novas is not None:
+                teses_novas.append(tese_obj)
+        if dep.valor is None:
+            lacunas.append("departamento")
+        ev("classificacao", f"departamento={dep.valor} ({dep.confianca:.2f}) · tese={tese_c.valor}"
+           + (" (nova)" if tese_obj and tese_obj.nova else ""), i, ref)
+
+        # estimativa
+        exito = exito_por_jurimetria(tese_obj) if tese_obj else None
+        risco = risco_por_exito(exito)
+        motivo = None
+        if exito is None:
+            motivo = "tese nova, sem jurimetria" if tese_obj and tese_obj.nova else "tese sem jurimetria"
+        r_adv = _risco_avaliacao(pb.avaliacao_advogado)
+        diverge = bool(r_adv and risco != "nao_estimavel" and r_adv != risco)
+        ordem = {"baixo": 0, "medio": 1, "alto": 2}
+        sentido = None
+        if diverge:
+            sentido = "mais risco" if ordem[risco] > ordem[r_adv] else "menos risco"
+
+        # montagem
+        v = lambda k: campos[k].valor if k in campos else None  # noqa: E731
+        cnj = v("cnj")
+        autor, reu = v("autor"), v("reu")
+        if _eh_empresa(autor) and not _eh_empresa(reu):
+            empresa, contraria, polo = autor, reu, "Autora"
+        else:
+            empresa, contraria, polo = reu, autor, "Ré"
+        oab = v("oab")
+        oab1 = oab[0] if isinstance(oab, list) and oab else oab
+        adv = None
+        if pb.advogados:
+            adv = next((a for a in pb.advogados if a.polo != ("passivo" if polo == "Ré" else "ativo")), pb.advogados[0])
+        elif oab1:
+            adv = AdvogadoBruto(nome=f"Advogado OAB {oab1}", oab=oab1)
+
+        proc = Processo(
+            id=cnj or ref,
+            carteira_id=carteira_id,
+            tese=tese_obj.id if tese_obj else None,
+            departamento=dep.valor,
+            area=dep.valor,
+            tribunal=pb.tribunal or tribunal_por_cnj(cnj),
+            comarca=v("comarca"),
+            vara=v("vara"),
+            parte_contraria=Pessoa(nome=contraria, tipo="empresa" if _eh_empresa(contraria) else "pessoa") if contraria else None,
+            empresa=Pessoa(nome=empresa, tipo="empresa") if empresa else None,
+            polo_empresa=polo if empresa else None,
+            advogado_adverso=adv,
+            distribuicao=pb.data_ajuizamento,
+            fase=pb.fase,
+            valor_causa=v("valor_causa"),
+            avaliacao_advogado=pb.avaliacao_advogado,  # como veio, sem conversão
+            exito_baliza=exito,
+            risco_comprador=risco,
+            diverge=diverge,
+            sentido_divergencia=sentido,
+            nao_estimavel_motivo=motivo,
+            documentos=[d.id for d in docs],
+            andamento=[Andamento(data=m.data, evento=m.nome) for m in pb.movimentos],
+            justificativa=(f"Jurimetria da tese '{tese_obj.nome}': êxito estimado {exito}% "
+                           f"(improcedentes + metade das parciais)") if exito is not None else None,
+            campos=campos,
+            lacunas=sorted(set(lacunas)),
+        )
+        saida.append(proc)
+        estado = "estimado" if exito is not None else "nao_estimavel"
+        ev("estimativa", f"risco {risco}" + (f" · {motivo}" if motivo else "") + (f" · avisos: {len(avisos)}" if avisos else ""),
+           i + 1, proc.id, estado_ponto=estado, risco=risco)
+
+    ev("fim", f"{len(saida)} processo(s) processado(s)", total)
+    return saida
