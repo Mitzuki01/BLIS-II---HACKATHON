@@ -116,6 +116,48 @@ def jurimetria_tese(tese: str) -> str:
 
 
 @mcp.tool()
+def fundamentacao_tese(tese: str) -> str:
+    """Fundamentação REAL de uma tese (id, ver listar_teses): até 3 precedentes (súmulas, temas repetitivos, repercussão
+    geral) e 3 dispositivos de lei do acervo do Basaltu, cada um com trecho e link oficial; para teses do TJSP, também a
+    jurimetria real (sentenças do TJSP pelo assunto TPU, com n e IC 95%). Use para "qual a base legal?", "que súmula
+    se aplica?", "como o TJSP decide de verdade?". Cite só o que vier aqui, com o link."""
+    from baliza.contracts import Envelope, FonteRef
+    from baliza.enriquecimento import basaltu, enriquecer
+
+    t = next((x for x in svc._dados()[1] if x.id == tese), None)
+    if not t:
+        return _j(Envelope(avisos=[f"Tese {tese} não encontrada."]))
+    salvo = enriquecer.ler().get(tese)
+    try:
+        dados = salvo or enriquecer.enriquecer_tese(t)
+    except basaltu.BasaltuErro as e:
+        return _j(Envelope(avisos=[f"Basaltu indisponível: {e}"]))
+    fontes = [FonteRef(ref=x["fonte"], trecho=x.get("link")) for x in dados.get("precedentes", []) + dados.get("normas", [])]
+    return _j(Envelope(dados=dados, fontes=fontes,
+                       avisos=["Fonte: Basaltu. Frequência histórica não é a probabilidade deste caso."]))
+
+
+@mcp.tool()
+def conferir_citacoes(citacoes: list[str]) -> str:
+    """Anti-alucinação: confere citações jurídicas literais (ex.: "Súmula 385 do STJ", "art. 43 do CDC", "Tema 922 do
+    STJ") contra o acervo de precedentes e legislação do Basaltu. Devolve quais foram confirmadas (com texto oficial e
+    link) e quais não existem. Use SEMPRE antes de apresentar súmula, tema ou artigo de lei ao usuário: o que não for
+    confirmado deve ser descartado ou marcado como não verificado."""
+    from baliza.contracts import Envelope, FonteRef
+    from baliza.enriquecimento import basaltu, fundamentacao
+
+    try:
+        r = fundamentacao.conferir(citacoes)
+    except basaltu.BasaltuErro as e:
+        return _j(Envelope(avisos=[f"Basaltu indisponível; citações NÃO verificadas: {e}"]))
+    r.pop("itens", None)
+    avisos = [f"Não confirmada(s): {', '.join(x['citacao'] for x in r['nao_confirmadas'])}. Não cite."] \
+        if r["nao_confirmadas"] else []
+    return _j(Envelope(dados=r, fontes=[FonteRef(ref="basaltu#conferir_citacoes", trecho=x.get("link"))
+                                        for x in r["confirmadas"]], avisos=avisos))
+
+
+@mcp.tool()
 def listar_departamentos(carteira: Optional[str] = None) -> str:
     """Quantos processos por departamento/área (Trabalhista, Consumidor, Tributário, Desportivo...)."""
     return _j(svc.listar_departamentos(carteira))
@@ -175,7 +217,7 @@ def alertas_litigancia(carteira: Optional[str] = None) -> str:
 # ---------------------------------------------------------------- ingestão ao vivo
 @mcp.tool()
 def importar_processo(cnj: str, fonte: str = "datajud") -> str:
-    """Importa UM processo pelo número CNJ de uma fonte externa (fonte: datajud = API pública do CNJ, ou basalto),
+    """Importa UM processo pelo número CNJ de uma fonte externa (fonte: datajud = API pública do CNJ, ou basaltu = TJSP via Basaltu),
     roda a extração/classificação/estimativa e o coloca na carteira 'importados'. Use para "traga o processo X do
     DataJud", "importe este CNJ". Devolve a ficha resumida e o job_id (ver status_importacao)."""
     return _j(svc.importar_processo(cnj, fonte))

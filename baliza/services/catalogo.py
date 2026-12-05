@@ -120,6 +120,28 @@ def ver_processo(cnj: str) -> Envelope:
     return _env(None, avisos=[f"Processo {cnj} não está em nenhuma carteira carregada."])
 
 
+def _basaltu(tese_id: Optional[str]) -> tuple[dict, list[FonteRef]]:
+    """Enriquecimento real do Basaltu (data/seed/enriquecimento_basaltu.json, gerado por baliza.enriquecimento)."""
+    if not tese_id:
+        return {}, []
+    from baliza.enriquecimento.enriquecer import ler
+
+    e = ler().get(tese_id) or {}
+    if not e:
+        return {}, []
+    dados = {k: e.get(k) for k in ("jurimetria_real", "precedentes", "normas")}
+    fontes = []
+    if e.get("jurimetria_real"):
+        j = e["jurimetria_real"]
+        fontes.append(FonteRef(ref=j.get("fonte") or "basaltu#tjsp_sentence_analyze",
+                               trecho=f"TJSP, assunto TPU {j.get('assunto_tpu', {}).get('codigo')}, n={j.get('casos')}"))
+    fontes += [FonteRef(ref=x.get("fonte") or "basaltu#buscar_precedentes", trecho=x.get("link"))
+               for x in e.get("precedentes") or []]
+    fontes += [FonteRef(ref=x.get("fonte") or "basaltu#buscar_legislacao", trecho=x.get("link"))
+               for x in e.get("normas") or []]
+    return dados, fontes
+
+
 def explicar_risco(cnj: str) -> Envelope:
     e = ver_processo(cnj)
     if not e.dados:
@@ -132,6 +154,10 @@ def explicar_risco(cnj: str) -> Envelope:
         "justificativa": p["justificativa"], "a_favor": t.get("pro", []), "contra": t.get("contra", []),
         "o_que_falta": t.get("falta", []), "jurimetria": t.get("jurimetria"), "julgados": t.get("julgados", []),
     }
+    extra, fontes = _basaltu(t.get("id"))
+    if extra:
+        e.dados.update(extra)
+        e.fontes.extend(fontes)
     e.avisos.append("Divergência é pauta de revisão, não prova de erro do outro advogado.")
     return e
 
@@ -165,7 +191,13 @@ def jurimetria_tese(tese: str) -> Envelope:
     t = _teses().get(tese)
     if not t:
         return _env(None, avisos=[f"Tese {tese} não encontrada."])
-    return _env(t.model_dump(), avisos=[AVISO_FICTICIO, "Frequência histórica orienta, não é a estimativa."])
+    dados, (extra, fontes) = t.model_dump(), _basaltu(t.id)
+    avisos = [AVISO_FICTICIO, "Frequência histórica orienta, não é a estimativa."]
+    if extra:
+        dados.update(extra)
+        avisos.append("jurimetria_real, precedentes e normas: dados reais do Basaltu (TJSP/DataJud e acervo de "
+                      "precedentes e legislação); a 'jurimetria' ao lado é fictícia.")
+    return _env(dados, fontes=fontes, avisos=avisos)
 
 
 def listar_departamentos(carteira: Optional[str] = None) -> Envelope:

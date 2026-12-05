@@ -196,16 +196,15 @@ def iniciar_upload(nome: str, perfil: str, arquivos: list[tuple[str, bytes]], em
 # ---------------------------------------------------------------- importar um processo (DataJud / Basalto)
 def _buscar(cnj: str, fonte: str) -> Optional[ProcessoBruto]:
     fonte = (fonte or "datajud").lower()
-    if fonte == "basalto":
-        from baliza.ingest.connectors import basalto
+    if fonte in ("basalto", "basaltu"):
+        from baliza.enriquecimento import processo  # Basaltu: tjsp_case_get (C7)
 
-        cli = basalto.BasaltoClient(config.BASALTO_URL, config.BASALTO_TOKEN)
-        return cli.buscar_por_cnj(cnj)
+        return processo.buscar_por_cnj(cnj)
     if fonte == "datajud":
         from baliza.ingest.connectors import datajud
 
         return datajud.buscar_por_cnj(cnj)
-    raise ValueError(f"fonte '{fonte}' desconhecida (use datajud ou basalto)")
+    raise ValueError(f"fonte '{fonte}' desconhecida (use datajud ou basaltu)")
 
 
 def importar_processo(cnj: str, fonte: str = "datajud") -> tuple[estado.Job, Optional[Processo]]:
