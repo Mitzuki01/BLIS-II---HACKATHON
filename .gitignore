@@ -19,3 +19,4 @@ data/processado/
 *.egg-info/
 requirements-local.txt
 .claude/
+data/uploads/
