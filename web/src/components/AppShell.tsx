@@ -58,7 +58,7 @@ export default function AppShell() {
           </select>
           <span className="eyebrow" style={{ color: 'var(--champ)', border: '1px solid rgba(210,190,140,.4)', padding: '5px 9px' }}>Confidencial · uso do comprador</span>
         </header>
-        <main style={{ position: 'relative', overflow: 'auto' }}>
+        <main className="escuro" style={{ position: 'relative', overflow: 'auto', background: 'var(--veludo)' }}>
           <Outlet />
         </main>
       </div>

@@ -1,11 +1,11 @@
 /* Painel de aprofundamento · estilos locais (o resto é inline). */
 .pp-esq {
-  position: relative; overflow: hidden; background: rgba(59, 31, 61, .07);
+  position: relative; overflow: hidden; background: rgba(216, 200, 214, .06);
 }
 .pp-esq.escuro { background: rgba(216, 200, 214, .08); }
 .pp-esq::after {
   content: ''; position: absolute; inset: 0; transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
+  background: linear-gradient(90deg, transparent, rgba(216, 200, 214, .06), transparent);
   animation: pp-shimmer 1.6s var(--ease) infinite;
 }
 .pp-esq.escuro::after { background: linear-gradient(90deg, transparent, rgba(216, 200, 214, .07), transparent); }
@@ -27,26 +27,26 @@
 .pp-aba[aria-selected='true'] { color: var(--tinta); }
 
 .pp-cartao { transition: transform var(--t-rapido) var(--ease), box-shadow var(--t-rapido) var(--ease), border-color var(--t-rapido) var(--ease); }
-.pp-cartao:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(28, 14, 27, .08); }
+.pp-cartao:hover { transform: translateY(-2px); background: var(--sup-2) !important; border-color: var(--hair-2) !important; }
 
-.pp-link { color: var(--vinho); text-decoration: none; border-bottom: 1px solid rgba(90, 26, 60, .3); transition: border-color var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease); }
+.pp-link { color: var(--vinho); text-decoration: none; border-bottom: 1px solid var(--champ-borda); transition: border-color var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease); }
 .pp-link:hover { color: var(--a900); border-color: var(--vinho); }
 
 .pp-linha-campo { transition: background var(--t-rapido) var(--ease); cursor: pointer; }
-.pp-linha-campo:hover { background: rgba(59, 31, 61, .035); }
+.pp-linha-campo:hover { background: rgba(216, 200, 214, .04); }
 
 .pp-botao {
   border: 1px solid var(--a900); padding: 9px 16px; font-size: 13px; letter-spacing: .01em;
   transition: background var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease), border-color var(--t-rapido) var(--ease), transform var(--t-rapido) var(--ease);
 }
 .pp-botao:hover:not(:disabled) { transform: translateY(-1px); }
-.pp-botao.cheio { background: var(--a900); color: var(--porc); }
-.pp-botao.cheio:hover:not(:disabled) { background: var(--vinho); border-color: var(--vinho); }
+.pp-botao.cheio { background: var(--champ-fill); color: var(--champ); border-color: var(--champ-borda); }
+.pp-botao.cheio:hover:not(:disabled) { background: var(--champ-fill-2); border-color: var(--champ); }
 .pp-botao.vazado { background: transparent; color: var(--a900); border-color: var(--linha); }
-.pp-botao.vazado:hover:not(:disabled) { border-color: var(--a900); }
+.pp-botao.vazado:hover:not(:disabled) { border-color: var(--hair-2); background: var(--sup-2); }
 .pp-botao:disabled { opacity: .5; cursor: default; }
 
-.pp-rolagem { scrollbar-width: thin; scrollbar-color: rgba(59, 31, 61, .25) transparent; }
+.pp-rolagem { scrollbar-width: thin; scrollbar-color: rgba(216, 200, 214, .2) transparent; }
 
 /* Fonte de um campo: abre o PDF de origem na página citada */
 .pp-fonte-abrir {
@@ -54,4 +54,4 @@
   padding: 2px 7px; border: 1px solid var(--linha);
   transition: border-color var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease), background var(--t-rapido) var(--ease);
 }
-.pp-fonte-abrir:hover { color: var(--vinho); border-color: var(--vinho); background: rgba(90, 26, 60, .04); }
+.pp-fonte-abrir:hover { color: var(--vinho); border-color: var(--vinho); background: var(--champ-fill); }

@@ -52,7 +52,7 @@ function Distribuicao({ j, escuro = false }: { j: { procedente: number; parcial:
         {DIST.map(d => (
           <div key={d.k} style={{ display: 'grid', gap: 4 }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ width: 8, height: 8, background: escuro && d.k === 'improcedente' ? 'var(--gelo-3)' : d.cor, border: d.k === 'improcedente' && !escuro ? '1px solid rgba(59,31,61,.25)' : 0 }} />
+              <span style={{ width: 8, height: 8, background: escuro && d.k === 'improcedente' ? 'var(--gelo-3)' : d.cor, border: d.k === 'improcedente' && !escuro ? '1px solid var(--hair-2)' : 0 }} />
               <Rotulo cor={escuro ? 'var(--gelo-2)' : undefined}>{d.rot}</Rotulo>
             </span>
             <span className="serif" style={{ fontSize: 34, lineHeight: 1, color: escuro ? 'var(--porc)' : 'var(--tinta)' }}><Contador valor={j[d.k]} sufixo="%" /></span>
