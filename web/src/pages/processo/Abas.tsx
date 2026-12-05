@@ -77,7 +77,7 @@ function BlocoBasaltu({ r }: { r: JurimetriaReal }) {
     <motion.div className="moldura" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={suave('marco', 0.12)}
       style={{ padding: '26px 28px 24px', borderLeft: '2px solid var(--champ)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, flexWrap: 'wrap' }}>
-        <Rotulo cor="var(--champ)">Jurimetria real TJSP · Basaltu</Rotulo>
+        <Rotulo cor="var(--champ)">Sentenças do TJSP · fonte Basaltu</Rotulo>
         <span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)' }}>
           {r.periodo?.from && `${mesAno(r.periodo.from)} – ${mesAno(r.periodo.to)}`}
         </span>
@@ -109,7 +109,7 @@ function BlocoBasaltu({ r }: { r: JurimetriaReal }) {
                   <motion.div initial={{ left: '0%' }} animate={{ left: `${v}%` }} transition={{ duration: 0.9, ease: EASE, delay: 0.2 + i * 0.08 }}
                     style={{ position: 'absolute', top: 2, width: 2, height: 14, marginLeft: -1, background: 'var(--champ)' }} />
                 </div>
-                {ic && <div className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)', marginTop: 2 }}>IC 95% · {ic[0]}–{ic[1]}%</div>}
+                {ic && <div className="mono" style={{ fontSize: 10.5, color: 'var(--gelo-3)', marginTop: 2 }}>margem de 95% · {ic[0]}–{ic[1]}%</div>}
               </div>
             </div>
           )
@@ -130,7 +130,7 @@ function BlocoBasaltu({ r }: { r: JurimetriaReal }) {
 export function AbaJurimetria({ risco, tese }: { risco: RiscoDados | null; tese: Tese | null }) {
   const j = risco?.jurimetria ?? tese?.jurimetria
   const real = risco?.jurimetria_real
-  if (!j && !real) return <Vazio titulo={<>Sem jurimetria <em>para esta tese.</em></>} texto="A tese ainda não tem casos comparáveis na base. A estimativa, se houver, vem das regras e dos pontos do processo." />
+  if (!j && !real) return <Vazio titulo={<>Sem jurimetria <em>para esta tese.</em></>} texto="A tese ainda não tem casos comparáveis na base." />
   return (
     <div>
       {real && <div style={{ marginBottom: 36 }}><BlocoBasaltu r={real} /></div>}
@@ -147,7 +147,7 @@ export function AbaJurimetria({ risco, tese }: { risco: RiscoDados | null; tese:
       )}
       <div style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 13, color: 'var(--tinta-2)' }}>
         <span style={{ color: 'var(--champ)' }}>◆</span>
-        <span><em className="serif" style={{ fontSize: 16 }}>Frequência histórica orienta, não é a estimativa.</em> O êxito da Baliza pondera também os julgados e os pontos deste processo.</span>
+        <span>Percentuais históricos da tese: <em className="serif" style={{ fontSize: 16 }}>não são previsão para este processo.</em></span>
       </div>
     </div>
   )
@@ -182,11 +182,11 @@ export function AbaJurisprudencia({ risco, tese }: { risco: RiscoDados | null; t
   const precedentes = risco?.precedentes ?? []
   const normas = risco?.normas ?? []
   if (!julgados.length && !precedentes.length && !normas.length)
-    return <Vazio titulo={<>Sem julgados <em>vinculados.</em></>} texto="Nenhum julgado ou precedente foi associado a esta tese até agora." />
+    return <Vazio titulo={<>Sem julgados <em>vinculados.</em></>} texto="Pesquise a jurisprudência antes de concluir sobre esta tese." />
   return (
     <div>
       {julgados.length > 0 && (
-        <Secao titulo="Julgados que pesam na tese" extra={<SeloFicticio />}>
+        <Secao titulo="Julgados da tese" extra={<SeloFicticio />}>
           <div style={{ display: 'grid', gap: 12 }}>
             {julgados.map((j, i) => {
               const s = SENTIDO[j.sentido] ?? SENTIDO.contra
@@ -208,12 +208,12 @@ export function AbaJurisprudencia({ risco, tese }: { risco: RiscoDados | null; t
         </Secao>
       )}
       {precedentes.length > 0 && (
-        <Secao titulo="Precedentes reais · Basaltu" i={1}>
+        <Secao titulo="Precedentes · fonte Basaltu" i={1}>
           <div style={{ display: 'grid', gap: 10 }}>{precedentes.map((p, i) => <CartaoPrecedente key={p.id ?? i} p={p} i={i} />)}</div>
         </Secao>
       )}
       {normas.length > 0 && (
-        <Secao titulo="Normas · Basaltu" i={2}>
+        <Secao titulo="Normas · fonte Basaltu" i={2}>
           <div style={{ display: 'grid', gap: 10 }}>{normas.map((p, i) => <CartaoPrecedente key={p.id ?? i} p={p} i={i} />)}</div>
         </Secao>
       )}
@@ -252,7 +252,7 @@ export function AbaPontos({ risco, processo }: { risco: RiscoDados | null; proce
         </div>
       </Secao>
       {just && (
-        <Secao titulo="Por que o percentual" i={3}>
+        <Secao titulo="Por que este êxito" i={3}>
           <blockquote className="serif" style={{ margin: 0, fontSize: 21, lineHeight: 1.4, color: 'var(--tinta)', paddingLeft: 18, borderLeft: '1px solid var(--linha)' }}>{just}</blockquote>
         </Secao>
       )}
@@ -293,68 +293,99 @@ export function AbaPontos({ risco, processo }: { risco: RiscoDados | null; proce
 }
 
 // ---------- Proveniência ----------
-const ROTULO_CAMPO = (k: string) => k.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase())
+// Nomes dos campos e origem em linguagem de advogado (chaves internas nunca aparecem).
+export const CAMPO_ROTULO: Record<string, string> = {
+  cnj: 'Número CNJ', valor_causa: 'Valor da causa', parte_contraria: 'Parte contrária', avaliacao_advogado: 'Avaliação do escritório anterior',
+  tese: 'Tese', departamento: 'Departamento', autor: 'Autor', reu: 'Réu', oab: 'OAB do advogado', comarca: 'Comarca', vara: 'Vara',
+  distribuicao: 'Distribuição', fase: 'Fase', tribunal: 'Tribunal', assunto: 'Assunto', advogado_adverso: 'Advogado da parte contrária',
+}
+export const rotuloCampo = (k: string) => CAMPO_ROTULO[k] ?? k.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase())
 const valorTexto = (v: unknown): string => {
   if (v == null || v === '') return '—'
   if (typeof v === 'number') return new Intl.NumberFormat('pt-BR').format(v)
+  if (Array.isArray(v)) return v.map(valorTexto).join(', ')
   if (typeof v === 'object') return (v as any).nome ?? JSON.stringify(v)
   return String(v)
 }
 
-// `doc-ab12cd34#p3` → PDF de origem aberto na página citada; planilha/datajud/basalto seguem como texto.
 const FONTE_DOC = /^(doc-[\w.-]+)#p(\d+)$/
+const FONTE_TEXTO: Record<string, string> = {
+  'cnj#segmento': 'segmento do número CNJ', 'cnj#segmento+texto': 'segmento do número CNJ e texto dos autos',
+  'texto#palavras-chave': 'palavras-chave nos autos', 'catalogo#palavras-chave': 'palavras-chave do catálogo de teses',
+  catalogo: 'catálogo de teses', autos: 'texto dos autos',
+}
+const pagina = (f?: string | null) => (f ? FONTE_DOC.exec(f)?.[2] : undefined)
+const linhaPlanilha = (f?: string | null) => (f ? /^planilha#L(\d+)$/.exec(f)?.[1] : undefined)
+/** fonte técnica (`doc-ab12#p3`, `planilha#L113`) → texto legível */
+const fonteTexto = (f?: string | null) => {
+  if (!f) return 'sem fonte registrada'
+  const pg = pagina(f), ln = linhaPlanilha(f)
+  if (pg) return `página ${pg} dos autos`
+  if (ln) return `planilha, linha ${ln}`
+  return FONTE_TEXTO[f] ?? f
+}
+/** De onde veio o campo, em uma frase curta. */
+function origemTexto(c: Campo): string {
+  const pg = pagina(c.fonte), ln = linhaPlanilha(c.fonte)
+  switch (c.origem) {
+    case 'texto': return pg ? `lido da página ${pg}` : 'lido do texto dos autos'
+    case 'ocr': return pg ? `lido por OCR, página ${pg}` : 'lido por OCR'
+    case 'planilha': return ln ? `planilha, linha ${ln}` : 'planilha enviada'
+    case 'regra': return pg ? `regra sobre a página ${pg}` : ln ? `regra sobre a planilha, linha ${ln}` : `regra: ${fonteTexto(c.fonte)}`
+    case 'llm': return pg ? `extraído pela IA da página ${pg}, revisar` : 'extraído pela IA, revisar'
+    case 'seed': return 'base de demonstração'
+    case 'api': return 'consulta a base pública'
+    case 'manual': return 'informado manualmente'
+    default: return ORIGEM_ROTULO[c.origem] ?? c.origem
+  }
+}
+
+// `doc-ab12cd34#p3` → PDF de origem aberto na página citada; demais fontes seguem como texto.
 export function FonteChip({ fonte }: { fonte?: string | null }) {
   const m = fonte ? FONTE_DOC.exec(fonte) : null
-  if (!m) return <span className="mono" style={{ fontSize: 11, color: 'var(--vinho)' }}>{fonte ?? 'sem fonte registrada'}</span>
+  if (!m) return <span className="mono" style={{ fontSize: 11, color: 'var(--vinho)' }}>Fonte: {fonteTexto(fonte)}</span>
   const [, doc, pag] = m
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-      <a className="pp-link mono" href={`/api/documentos/${encodeURIComponent(doc)}#page=${pag}`} target="_blank" rel="noreferrer"
-        onClick={e => e.stopPropagation()} title={`Abrir ${doc}.pdf na página ${pag}`}
-        style={{ fontSize: 11, alignSelf: 'flex-start' }}>
-        {fonte}
-      </a>
-      <a className="pp-fonte-abrir mono" href={`/api/documentos/${encodeURIComponent(doc)}#page=${pag}`} target="_blank" rel="noreferrer"
-        onClick={e => e.stopPropagation()}>
-        abrir página {pag} ↗
-      </a>
-    </span>
+    <a className="pp-fonte-abrir mono" href={`/api/documentos/${encodeURIComponent(doc)}#page=${pag}`} target="_blank" rel="noreferrer"
+      onClick={e => e.stopPropagation()} title={`Abrir o documento na página ${pag}`} style={{ alignSelf: 'flex-start' }}>
+      abrir página {pag} dos autos ↗
+    </a>
   )
 }
 
-export function AbaProveniencia({ campos }: { campos: Record<string, Campo> }) {
+export function AbaProveniencia({ campos, teseNome }: { campos: Record<string, Campo>; teseNome?: string | null }) {
   const [aberto, setAberto] = useState<string | null>(null)
   const linhas = Object.entries(campos ?? {})
   if (!linhas.length)
     return (
-      <Vazio titulo={<>Este processo veio <em>da base.</em></>}
-        texto="Não houve extração campo a campo: os dados chegaram estruturados (carteira de demonstração). Quando a carteira vem em PDF ou planilha, aqui aparece cada campo com a confiança da leitura, a origem (texto, OCR, regra, IA, planilha) e o trecho exato de onde saiu." />
+      <Vazio titulo={<>Sem leitura <em>campo a campo.</em></>}
+        texto="Os dados deste processo chegaram estruturados (carteira de demonstração). Em carteiras enviadas em PDF ou planilha, cada campo mostra a página ou a linha de onde saiu." />
     )
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.4fr 1fr .8fr', gap: 14, padding: '0 14px 10px', borderBottom: '1px solid var(--linha)' }}>
-        {['Campo', 'Valor', 'Confiança', 'Origem'].map(h => <Rotulo key={h}>{h}</Rotulo>)}
+      <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.3fr .8fr 1.1fr', gap: 14, padding: '0 14px 10px', borderBottom: '1px solid var(--linha)' }}>
+        {['Campo', 'Valor', 'Confiança da leitura', 'De onde veio'].map(h => <Rotulo key={h}>{h}</Rotulo>)}
       </div>
       {linhas.map(([k, c], i) => {
         const pct = Math.round((c.confianca <= 1 ? c.confianca * 100 : c.confianca))
-        const revisar = pct < 80 && c.origem === 'llm'
+        const revisar = pct < 80
         const cor = `color-mix(in srgb, var(--champ) ${pct}%, var(--gelo))`
         const abre = aberto === k
         return (
           <motion.div key={k} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={suave('base', i * 0.04)} style={{ borderBottom: '1px solid var(--linha)' }}>
             <div className="pp-linha-campo" onClick={() => setAberto(abre ? null : k)}
-              style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.4fr 1fr .8fr', gap: 14, padding: '13px 14px', alignItems: 'center' }}>
-              <span style={{ fontSize: 13, color: 'var(--tinta-2)' }}>{ROTULO_CAMPO(k)}</span>
-              <span style={{ fontSize: 14, fontWeight: 500 }}>{valorTexto(c.valor)}</span>
+              style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.3fr .8fr 1.1fr', gap: 14, padding: '13px 14px', alignItems: 'center' }}>
+              <span style={{ fontSize: 13, color: 'var(--tinta-2)' }}>{rotuloCampo(k)}</span>
+              <span style={{ fontSize: 14, fontWeight: 500 }}>{k === 'tese' && teseNome ? teseNome : valorTexto(c.valor)}</span>
               <span style={{ display: 'grid', gap: 5 }}>
                 <span style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span className="mono" style={{ fontSize: 11.5 }}>{pct}%</span>
-                  {revisar && <span className="mono" style={{ fontSize: 9.5, color: 'var(--rm)', letterSpacing: '.06em' }}>REVISADO POR IA</span>}
+                  {revisar && <span className="mono" style={{ fontSize: 9.5, color: 'var(--rm)', letterSpacing: '.06em' }}>CONFERIR</span>}
                 </span>
                 <BarraFina frac={pct / 100} cor={cor} atraso={0.1 + i * 0.04} />
               </span>
-              <span className="mono" style={{ fontSize: 11.5, color: 'var(--tinta-2)', display: 'flex', justifyContent: 'space-between' }}>
-                {ORIGEM_ROTULO[c.origem] ?? c.origem}
+              <span style={{ fontSize: 12.5, lineHeight: 1.35, color: c.origem === 'llm' ? 'var(--rm)' : 'var(--tinta-2)', display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                {origemTexto(c)}
                 <motion.span animate={{ rotate: abre ? 90 : 0 }} transition={suave('rapido')} style={{ color: 'var(--tinta-3)' }}>›</motion.span>
               </span>
             </div>
@@ -371,7 +402,7 @@ export function AbaProveniencia({ campos }: { campos: Record<string, Campo> }) {
           </motion.div>
         )
       })}
-      <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 14 }}>Clique numa linha para ver o trecho de origem; fontes em PDF abrem na página citada.</div>
+      <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 14 }}>Clique na linha para ver o trecho citado.</div>
     </div>
   )
 }
@@ -404,7 +435,7 @@ export function AbaAdvogados({ cnj, oab, sugestoes, avisos }: { cnj: string; oab
                     initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35, ease: EASE, delay: 0.35 }} />
                 </svg>
                 <div style={{ flex: 1 }}>
-                  <div className="serif" style={{ fontSize: 22 }}>{decisao === 'aceito' ? <>Caso aceito. <em>Está na sua mesa.</em></> : <>Caso recusado. <em>Volta para o matching.</em></>}</div>
+                  <div className="serif" style={{ fontSize: 22 }}>{decisao === 'aceito' ? <>Caso <em>aceito.</em></> : <>Caso recusado. <em>Volta para redistribuição.</em></>}</div>
                   <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 2 }}>Registrado para {oab}</div>
                 </div>
                 <button className="pp-botao vazado" onClick={() => setDecisao(null)}>Desfazer</button>
@@ -413,7 +444,7 @@ export function AbaAdvogados({ cnj, oab, sugestoes, avisos }: { cnj: string; oab
               <motion.div key="decidir" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={suave('rapido')}
                 style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', flexWrap: 'wrap' }}>
                 <div style={{ flex: 1, minWidth: 220, fontSize: 13.5, color: 'var(--tinta-2)', lineHeight: 1.5 }}>
-                  Sugestão não é atribuição: <strong style={{ color: 'var(--tinta)', fontWeight: 500 }}>o caso só é seu quando você aceita.</strong>
+                  O caso só passa a ser seu <strong style={{ color: 'var(--tinta)', fontWeight: 500 }}>depois que você aceita.</strong>
                 </div>
                 <button className="pp-botao vazado" disabled={enviando} onClick={() => decidir('recusado')}>Recusar</button>
                 <button className="pp-botao cheio" disabled={enviando} onClick={() => decidir('aceito')}>{enviando ? 'Enviando…' : 'Aceitar caso'}</button>

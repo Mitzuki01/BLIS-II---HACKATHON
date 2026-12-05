@@ -6,6 +6,7 @@ import type { EventoJob } from '../../lib/api'
 import { useApp } from '../../lib/contexto'
 import { corRisco, RISCO_ROTULO, type Risco } from '../../lib/format'
 import { mola, suave, surgir, T } from '../../lib/motion'
+import { rotuloCampo } from '../processo/Abas'
 import { PERFIL_ROTULO, Seta, type Perfil } from './comum'
 import { seguirJob } from './sse'
 
@@ -16,12 +17,56 @@ const ETAPAS: { id: string; rotulo: string; inclui: string[] }[] = [
   { id: 'extracao', rotulo: 'Extração', inclui: ['extracao'] },
   { id: 'classificacao', rotulo: 'Classificação', inclui: ['classificacao'] },
   { id: 'estimativa', rotulo: 'Estimativa', inclui: ['jurimetria', 'estimativa'] },
-  { id: 'grafo', rotulo: 'Grafo', inclui: ['grafo', 'fim'] },
+  { id: 'grafo', rotulo: 'Gravação', inclui: ['grafo', 'fim'] },
 ]
 const idxEtapa = (e: string) => ETAPAS.findIndex(x => x.inclui.includes(e))
 const VERBO: Record<string, string> = {
   recebimento: 'Recebido', leitura: 'Lendo as peças', ocr: 'OCR', extracao: 'Extraindo campos', classificacao: 'Classificando',
-  jurimetria: 'Jurimetria', estimativa: 'Estimativa', grafo: 'Grafo', fim: 'Concluído', erro: 'Erro',
+  jurimetria: 'Jurimetria', estimativa: 'Estimativa', grafo: 'Gravação', fim: 'Concluído', erro: 'Erro',
+}
+
+// As mensagens do pipeline são técnicas (`regras: cnj=0.95`, `departamento=X (0.94)`): o diário mostra a versão legível.
+const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`
+const minusc = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+const tesePalavras = (slug: string) => slug.replace(/-/g, ' ').replace(/^\w/, c => c.toUpperCase())
+function mensagemLegivel(etapa: string, msg: string): string {
+  let m: RegExpExecArray | null
+  if (etapa === 'recebimento') {
+    if ((m = /^(.*): (\d+) processo\(s\) lido\(s\)$/.exec(msg))) return `${m[1]}: ${plural(+m[2], 'processo encontrado', 'processos encontrados')}`
+    if ((m = /^recebido \((.*), (\d+) documento\(s\)\)$/.exec(msg))) return `Recebido (${m[1]}, ${plural(+m[2], 'documento', 'documentos')})`
+  }
+  if (etapa === 'leitura' && (m = /^(\d+) documento\(s\), (\d+) página\(s\)$/.exec(msg)))
+    return `${plural(+m[1], 'documento lido', 'documentos lidos')}, ${plural(+m[2], 'página', 'páginas')}`
+  if (etapa === 'ocr' && (m = /^(\d+) página\(s\) sem texto; OCR em (\d+)$/.exec(msg)))
+    return `${plural(+m[1], 'página digitalizada', 'páginas digitalizadas')}; texto recuperado em ${m[2]}`
+  if (etapa === 'extracao') {
+    if (msg.startsWith('regras:')) {
+      const pares = msg.slice(7).split(',').map(x => x.trim().split('=')).filter(x => x[0])
+      if (!pares.length) return 'Nenhum campo encontrado no texto'
+      const baixos = pares.filter(([, c]) => Number(c) < 0.8).length
+      return `Encontrado no texto: ${pares.map(([k]) => minusc(rotuloCampo(k))).join(', ')}` + (baixos ? ` (${baixos} a conferir)` : '')
+    }
+    if ((m = /^IA: ([^·]*)(?: · (.*))?$/.exec(msg))) {
+      const campos = m[1].split(',').map(k => minusc(rotuloCampo(k.trim()))).join(', ')
+      if (m[2] && /IA indisponível/.test(m[2])) return `IA indisponível; ${campos} ficam para conferência manual`
+      return `IA consultada para: ${campos}. Revisar.`
+    }
+  }
+  if (etapa === 'classificacao' && (m = /^departamento=(.*?) \([\d.]+\) · tese=(\S*)( \(nova\))?$/.exec(msg))) {
+    const dep = m[1] === 'None' ? 'Departamento não identificado' : m[1]
+    const tese = !m[2] || m[2] === 'None' ? 'tese não identificada' : `tese ${tesePalavras(m[2])}${m[3] ? ' (nova)' : ''}`
+    return `${dep} · ${tese}`
+  }
+  if (etapa === 'estimativa' && (m = /^risco (\w+)(.*)$/.exec(msg))) {
+    const r = RISCO_ROTULO[m[1] as Risco] ?? m[1]
+    const resto = m[2].replace(/ · avisos: (\d+)/, (_, n) => ` · ${plural(+n, 'aviso', 'avisos')}`)
+    return (m[1] === 'nao_estimavel' ? r : `${r} para o comprador`) + resto
+  }
+  if (etapa === 'grafo') {
+    if ((m = /^grafo: (\d+) processo\(s\)/.exec(msg))) return `${plural(+m[1], 'processo gravado', 'processos gravados')} na base`
+    if (/^grafo indisponível/.test(msg)) return 'Base indisponível; a carteira fica disponível nesta sessão'
+  }
+  return msg
 }
 
 type EstadoPonto = 'recebido' | 'em_analise' | 'estimado' | 'nao_estimavel' | 'fora_do_escopo'
@@ -90,7 +135,6 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
   const [lidos, setLidos] = useState(0)
   const [estado, setEstado] = useState<'lendo' | 'fim' | 'erro'>('lendo')
   const [erro, setErro] = useState<string>('')
-  const [fimMsg, setFimMsg] = useState('')
   const [agora, setAgora] = useState(Date.now())
   const [duracao, setDuracao] = useState<number | null>(null)
   const fila = useRef<EventoJob[]>([])
@@ -128,10 +172,10 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
 
     if (ev.etapa !== 'fim') {
       seq.current += 1
-      const linha: Linha = { id: seq.current, etapa: ev.etapa, texto: ev.mensagem, cnj: ehTmp(ev.processo) ? null : ev.processo }
+      const linha: Linha = { id: seq.current, etapa: ev.etapa, texto: mensagemLegivel(ev.etapa, ev.mensagem), cnj: ehTmp(ev.processo) ? null : ev.processo }
       setDiario(d => [linha, ...d].slice(0, 14))
     }
-    if (ev.etapa === 'fim') { setProgresso(1); setFimMsg(ev.mensagem); setDuracao(Date.now() - inicio); setEstado('fim'); onFim() }
+    if (ev.etapa === 'fim') { setProgresso(1); setDuracao(Date.now() - inicio); setEstado('fim'); onFim() }
     if (ev.etapa === 'erro') { setErro(ev.mensagem); setDuracao(Date.now() - inicio); setEstado('erro') }
   }
   const aplicarRef = useRef(aplicar); aplicarRef.current = aplicar
@@ -215,7 +259,7 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
                 <p className="serif" style={{ fontSize: 'clamp(44px, 5vw, 68px)', lineHeight: 1, margin: '14px 0 6px', color: 'var(--tinta)' }}>
                   <Conta valor={pontos.length} /> <em style={{ fontSize: '.5em', color: 'var(--vinho)' }}>{pontos.length === 1 ? 'processo lido' : 'processos lidos'}</em>
                 </p>
-                <p style={{ margin: '0 0 28px', fontSize: 13.5, color: 'var(--tinta-2)' }}>{fimMsg}</p>
+                <div style={{ height: 22 }} />
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0,1fr))', borderTop: '1px solid var(--linha)' }}>
                   {(['alto', 'medio', 'baixo', 'nao_estimavel'] as const).map((r, i) => (
                     <motion.div key={r} variants={surgir} custom={i} style={{ padding: '18px 16px 4px 0', borderRight: i < 3 ? '1px solid var(--linha)' : 0, paddingLeft: i ? 16 : 0 }}>
@@ -229,7 +273,7 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
                 </div>
               </motion.div>
               <motion.div variants={surgir} style={{ display: 'flex', gap: 12, marginTop: 24, flexWrap: 'wrap' }}>
-                <button className="nv-btn nv-claro" onClick={() => irPara('/app')}>Ver no grafo <Seta /></button>
+                <button className="nv-btn nv-claro" onClick={() => irPara('/app')}>Ver no mapa <Seta /></button>
                 <button className="nv-btn nv-contorno" onClick={() => irPara('/app/carteira')}>Ver carteira</button>
               </motion.div>
               <motion.ul variants={surgir} style={{ display: 'flex', flexWrap: 'wrap', gap: 2, margin: '32px 0 0', padding: 0 }} aria-label="Processos lidos">
@@ -273,7 +317,7 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
       {/* diário ao vivo */}
       <aside style={{ borderLeft: '1px solid var(--linhaE)', background: 'rgba(28,14,27,.4)', padding: '28px 26px', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-          <span className="eyebrow" style={{ color: 'var(--gelo-2)' }}>Diário</span>
+          <span className="eyebrow" style={{ color: 'var(--gelo-2)' }}>Registro da leitura</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 11.5, color: estado === 'lendo' ? 'var(--champ)' : 'var(--gelo-3)' }}>
             <span className={estado === 'lendo' ? 'nv-pulsa' : undefined} style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor' }} />
             {estado === 'lendo' ? 'ao vivo' : estado === 'fim' ? 'encerrado' : 'interrompido'}
@@ -291,10 +335,9 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
               </motion.li>
             ))}
           </AnimatePresence>
-          {!diario.length && estado === 'lendo' && <li style={{ fontSize: 13, color: 'var(--gelo-3)' }}>Aguardando os primeiros eventos…</li>}
+          {!diario.length && estado === 'lendo' && <li style={{ fontSize: 13, color: 'var(--gelo-3)' }}>Aguardando o servidor…</li>}
         </ol>
         </div>
-        <p className="mono" style={{ margin: '14px 0 0', fontSize: 10.5, color: 'var(--gelo-3)', letterSpacing: '.04em' }}>job {jobId} · {carteira}</p>
       </aside>
     </div>
   )
