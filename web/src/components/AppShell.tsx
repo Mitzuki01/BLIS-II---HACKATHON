@@ -14,10 +14,32 @@ const NAV = [
   { to: '/app/teses', rotulo: 'Teses' },
 ]
 
+/** Símbolo da Baliza (logo A) sobre quadrado aubergine da identidade; o símbolo sai em porcelana. */
+export function LogoBaliza({ tamanho = 28, fundo = '#3B1F3D', simbolo = '#F4F1F3' }: { tamanho?: number; fundo?: string; simbolo?: string }) {
+  return (
+    <svg width={tamanho} height={tamanho} viewBox="0 0 100 100" aria-hidden style={{ display: 'block', flex: 'none' }}>
+      <defs>
+        <mask id="baliza-logo-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="#000" />
+          <circle cx="50" cy="80" r="50" fill="#fff" />
+          <circle cx="53" cy="90" r="41" fill="#000" />
+          <circle cx="60" cy="105" r="35" fill="#fff" />
+          <rect width="24" height="100" fill="#fff" />
+        </mask>
+        <clipPath id="baliza-logo-c"><rect width="100" height="100" /></clipPath>
+      </defs>
+      <rect width="100" height="100" fill={fundo} />
+      <g transform="translate(18 18) scale(.64)">
+        <rect width="100" height="100" fill={simbolo} mask="url(#baliza-logo-m)" clipPath="url(#baliza-logo-c)" />
+      </g>
+    </svg>
+  )
+}
+
 export function Marca({ cor = 'var(--porc)' }: { cor?: string }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, color: cor }}>
-      <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden><path d="M9 1v20M2 21h14" stroke="var(--champ)" strokeWidth="1.5" /><circle cx="9" cy="6" r="2.6" fill="var(--champ)" /></svg>
+      <LogoBaliza tamanho={30} />
       <span className="serif" style={{ fontSize: 24, letterSpacing: '.01em' }}>Baliza</span>
     </span>
   )
