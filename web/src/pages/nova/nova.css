@@ -1,0 +1,55 @@
+/* Nova análise: só o que não cabe bem em estilo inline (estados de hover/foco e respirações). */
+.nv-pagina { min-height: 100%; background: var(--veludo); color: var(--gelo); position: relative; overflow: hidden; }
+.nv-arcos { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
+
+.nv-cartao { background: var(--porc); color: var(--tinta); box-shadow: var(--sombra); }
+
+.nv-perfil { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 22px;
+  background: var(--branco); border: 1px solid var(--linha); cursor: pointer; transition: border-color var(--t-rapido) var(--ease), transform var(--t-base) var(--ease); }
+.nv-perfil:hover { border-color: var(--ameixa); transform: translateY(-2px); }
+.nv-perfil:focus-visible { outline: 1.5px solid var(--vinho); outline-offset: 3px; }
+
+.nv-campo { width: 100%; font: 400 26px/1.2 var(--serif); color: var(--tinta); background: transparent; border: 0;
+  border-bottom: 1px solid var(--linha); padding: 10px 0 12px; outline: none; transition: border-color var(--t-base) var(--ease); }
+.nv-campo::placeholder { color: var(--tinta-3); font-style: italic; }
+.nv-campo:focus { border-bottom-color: var(--vinho); }
+
+.nv-btn { display: inline-flex; align-items: center; gap: 12px; border: 1px solid transparent; padding: 14px 22px; font-size: 14.5px; letter-spacing: .01em;
+  transition: background var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease), border-color var(--t-rapido) var(--ease), opacity var(--t-base) var(--ease); }
+.nv-btn .nv-seta { transition: transform var(--t-base) var(--ease); }
+.nv-btn:hover:not(:disabled) .nv-seta { transform: translateX(4px); }
+.nv-btn:disabled { cursor: not-allowed; opacity: .38; }
+.nv-btn:focus-visible { outline: 1.5px solid var(--champ); outline-offset: 3px; }
+.nv-primario { background: var(--vinho); color: var(--porc); }
+.nv-primario:hover:not(:disabled) { background: var(--a900); }
+.nv-secundario { background: transparent; color: var(--vinho); border-color: var(--linha); }
+.nv-secundario:hover:not(:disabled) { border-color: var(--vinho); }
+.nv-claro { background: var(--porc); color: var(--a950); }
+.nv-claro:hover:not(:disabled) { background: var(--branco); }
+.nv-contorno { background: transparent; color: var(--gelo); border-color: var(--linhaE); }
+.nv-contorno:hover:not(:disabled) { border-color: var(--champ); color: var(--porc); }
+.nv-texto { all: unset; cursor: pointer; color: var(--vinho); font-size: 13px; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.nv-texto:hover { color: var(--a900); }
+
+.nv-zona { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center;
+  padding: 44px 32px; min-height: 220px; background: var(--branco); border: 1.5px dashed rgba(122, 75, 107, .55); cursor: pointer;
+  transition: border-color var(--t-base) var(--ease), background var(--t-base) var(--ease); }
+.nv-zona:hover { border-color: var(--vinho); }
+.nv-zona:focus-visible { outline: 1.5px solid var(--vinho); outline-offset: 3px; }
+.nv-zona.arrastando { border-style: solid; border-color: var(--vinho); animation: nv-respira 2.4s var(--ease) infinite; }
+.nv-zona.erro { border-color: var(--ra); }
+@keyframes nv-respira {
+  0%, 100% { background: rgba(90, 26, 60, .03); border-color: rgba(90, 26, 60, .55); }
+  50% { background: rgba(90, 26, 60, .09); border-color: rgba(90, 26, 60, 1); }
+}
+
+.nv-pulsa { animation: nv-pulsa 1.6s var(--ease) infinite; }
+@keyframes nv-pulsa { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
+
+.nv-remover { all: unset; cursor: pointer; color: var(--tinta-3); font-size: 18px; line-height: 1; padding: 4px 6px; transition: color var(--t-rapido) var(--ease); }
+.nv-remover:hover { color: var(--ra); }
+
+@media (max-width: 1080px) {
+  .nv-leitura { grid-template-columns: 1fr !important; }
+  .nv-perfis { grid-template-columns: 1fr !important; }
+}
