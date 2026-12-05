@@ -1,0 +1,32 @@
+/* Baliza · tokens de marca (docs/BALIZA-BRAND.md v1.0). Raio 0. Sem brilho. Risco: cor sempre com rótulo. */
+:root {
+  --a950: #1C0E1B; --a900: #3B1F3D; --vinho: #5A1A3C; --ameixa: #7A4B6B;
+  --gelo: #D8C8D6; --porc: #F4F1F3; --branco: #FFFFFF; --champ: #D2BE8C;
+  /* régua de risco: escuro = na moldura (fundo aubergine), claro = na mesa (fundo porcelana) */
+  --rb: #5E7A5A; --rm: #8A6A2C; --ra: #A63A32;
+  --rbE: #A7B7A2; --rmE: #D2BE8C; --raE: #E07A6A;
+  --linha: rgba(59, 31, 61, .14); --linhaE: rgba(216, 200, 214, .16);
+  --tinta: #2A1529; --tinta-2: rgba(42, 21, 41, .66); --tinta-3: rgba(42, 21, 41, .44);
+  --gelo-2: rgba(216, 200, 214, .7); --gelo-3: rgba(216, 200, 214, .45);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  /* movimento: mola criticamente amortecida, sem quique */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-rapido: 250ms; --t-base: 370ms; --t-marco: 465ms; --t-lento: 665ms; --t-camera: 1240ms;
+  --sombra: 0 12px 34px rgba(28, 14, 27, .22);
+  --veludo: radial-gradient(120% 80% at 15% 0%, rgba(122, 75, 107, .28), transparent 60%),
+            radial-gradient(90% 70% at 100% 100%, rgba(90, 26, 60, .35), transparent 65%), var(--a950);
+}
+* { box-sizing: border-box; border-radius: 0; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: var(--sans); color: var(--tinta); background: var(--porc); -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.serif { font-family: var(--serif); font-weight: 400; }
+.serif em { font-style: italic; }
+.mono { font-family: var(--mono); }
+.moldura { background: var(--veludo); color: var(--gelo); }
+::selection { background: var(--champ); color: var(--a950); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
