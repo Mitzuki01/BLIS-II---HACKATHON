@@ -200,3 +200,23 @@ def rastreio(q: str):
 @app.get("/api/alertas")
 def alertas(carteira: Optional[str] = None):
     return svc.alertas_litigancia(carteira)
+
+
+# ---------------------------------------------------------------- front (web/dist) na mesma URL, com fallback de SPA
+from pathlib import Path as _Path  # noqa: E402
+
+from fastapi.responses import FileResponse  # noqa: E402
+
+_WEB = _Path(__file__).resolve().parent.parent / "web" / "dist"
+
+
+@app.get("/{caminho:path}", include_in_schema=False)
+def _spa(caminho: str):
+    if caminho.startswith(("api/", "mcp")):
+        raise HTTPException(404)
+    if not _WEB.exists():
+        raise HTTPException(404, "front não compilado: rode `cd web && npm run build`")
+    alvo = (_WEB / caminho).resolve()
+    if caminho and alvo.is_file() and _WEB in alvo.parents:
+        return FileResponse(alvo)
+    return FileResponse(_WEB / "index.html")
