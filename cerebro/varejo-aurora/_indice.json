@@ -408,7 +408,7 @@
    "vara": "5a Vara Civel do Foro Central",
    "classe": "Procedimento Comum Civel",
    "tese": "negativacao-indevida",
-   "fase": "conhecimento",
+   "fase": "sentenca",
    "valorCausa": 30000,
    "dataAjuizamento": "2024-07-18",
    "desfecho": null,
@@ -427,8 +427,9 @@
    "urgencias": [
     {
      "tipo": "prazo",
-     "data": "2026-12-22",
-     "texto": "prazo para replica"
+     "data": "2026-12-20",
+     "texto": "prazo de recurso (apelacao)",
+     "fonte": null
     }
    ],
    "documentos": {
@@ -438,7 +439,8 @@
      "despacho inicial",
      "certidao de citacao",
      "procuracao",
-     "contestacao"
+     "contestacao",
+     "sentenca"
     ],
     "faltantes": [
      "contestacao"
@@ -448,14 +450,12 @@
    "autosIlegivel": false,
    "baliza": {
     "status": "estimado",
-    "estimativa": 55,
-    "justificativa": "Tese negativacao-indevida na fase conhecimento; taxa da carteira e estatistica do juizo ponderadas.",
+    "estimativa": 80,
+    "justificativa": "Sentenca de procedencia publicada: condenacao em R$ 8.000 de dano moral. Evento materializado em 1a instancia; risco recai sobre o recurso.",
     "evidencias": [
-     "urgencia ativa: prazo para replica"
+     "sentenca de procedencia (t2_sentenca_P17.json)"
     ],
-    "limitacoes": [
-     "documentos faltantes: contestacao"
-    ],
+    "limitacoes": [],
     "versao": "v0"
    },
    "fontes": {
@@ -467,8 +467,9 @@
     "avaliacao_anterior": "planilha#L9",
     "nota_anterior": "planilha#L9"
    },
-   "atualizado_em": "2026-12-05T09:00:00-03:00",
-   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao"
+   "atualizado_em": "2026-12-05T15:00:00-03:00",
+   "comparacao": "escalas nao comparaveis — lado a lado, sem conversao",
+   "ultimoAto": "2026-12-05 - sentenca de procedencia: condenacao R$ 8.000 dano moral"
   },
   {
    "id": "P-09",
@@ -3078,8 +3079,30 @@
    "texto": "P-03 aparece 2x na planilha (L4 e L5)"
   }
  ],
- "avisosDuvidosos": [],
- "historico": [],
+ "avisosDuvidosos": [
+  "decisao com CNJ 1 digito diferente do P-08 (partes ['Helga Prado Lima', 'Mercadinho Sol Ltda.'] e vara 9a Vara Civel de Campinas diferentes) - vinculo duvidoso, revisar; nada alterado no P-08."
+ ],
+ "historico": [
+  {
+   "alvo": "P-17",
+   "em": "2026-12-05",
+   "antes": {
+    "fase": "conhecimento",
+    "estimativa": 55,
+    "urgencias": [
+     "prazo para replica"
+    ]
+   },
+   "depois": {
+    "fase": "sentenca",
+    "estimativa": 80,
+    "urgencias": [
+     "prazo de recurso (apelacao)"
+    ]
+   },
+   "fonte": "tribunal/movimentos_novos/t2_sentenca_P17.json"
+  }
+ ],
  "jurisprudencia": {
   "simulada": true
  }
