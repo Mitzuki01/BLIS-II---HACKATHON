@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+.venv
+.claude
+.coord
+legacy
+web/node_modules
+tests
+**/__pycache__
+**/*.pyc
+data/uploads
