@@ -4,17 +4,41 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { ArestaGrafo, NoGrafo } from '../../lib/api'
 import { suave } from '../../lib/motion'
 import { criarObjeto, easeMarca, type Anim } from './objetos'
-import { linhasTooltip, tipoCfg } from './tipos'
+import * as THREE from 'three'
+import { CATS, catAresta, linhasTooltip, tipoCfg } from './tipos'
 
-export interface Foco { id?: string; ids: Set<string> }
-type No = NoGrafo & { ordem: number; x?: number; y?: number; z?: number }
-type Ln = { source: string | No; target: string | No; tipo: string }
+export interface Foco { id?: string; ids: Set<string>; voo?: boolean }
+type No = NoGrafo & { ordem: number; x?: number; y?: number; z?: number; vx?: number; vy?: number; vz?: number; fx?: number; fy?: number; fz?: number }
+type Ln = { source: string | No; target: string | No; tipo: string; cat: string }
 
 const idDe = (v: string | No) => (typeof v === 'object' ? v.id : v)
-const DIST: Record<string, number> = { NA_CARTEIRA: 95, PARTE_EM: 85, DO_DEPARTAMENTO: 55, SOBRE_TESE: 20, ENVOLVE: 30, ALVO: 60 }
+// distância e rigidez por categoria de aresta: processo→tese curta e forte; processo→carteira longa e fraca
+const LINK: Record<string, [number, number]> = {
+  SOBRE_TESE: [60, 0.05], ENVOLVE: [48, 0.3], REPRESENTA: [34, 0.12], PARTE_EM: [170, 0.008],
+  DEPTO: [140, 0.002], NA_CARTEIRA: [220, 0.004], ESTRUTURA: [70, 0.3],
+}
+const CARGA: Record<string, number> = { Carteira: -420, Escritorio: -160, GrupoEconomico: -300, Empresa: -220, Departamento: -260, Tese: -140, Alerta: -60, Advogado: -40, Processo: -34 }
+const LADO_X = 360
 
-export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, reduz, onClicar, desloc = { x: 0, y: 0 } }: {
-  nos: NoGrafo[]; arestas: ArestaGrafo[]; adj: Map<string, Set<string>>; ocultos: Set<string>
+/** força-alvo leve (força d3 própria): puxa cada nó para um ponto (x,y,z) com rigidez k */
+function forcaAlvo(alvos: Map<string, { x?: number; y?: number; z?: number; k: number }>) {
+  let nodes: No[] = []
+  const f = (alpha: number) => {
+    for (const n of nodes) {
+      const a = alvos.get(n.id)
+      if (!a) continue
+      const k = a.k * alpha
+      if (a.x != null) n.vx = (n.vx ?? 0) + (a.x - (n.x ?? 0)) * k
+      if (a.y != null) n.vy = (n.vy ?? 0) + (a.y - (n.y ?? 0)) * k
+      if (a.z != null) n.vz = (n.vz ?? 0) + (a.z - (n.z ?? 0)) * k
+    }
+  }
+  f.initialize = (ns: No[]) => { nodes = ns }
+  return f
+}
+
+export default function Grafo3D({ nos, arestas, adj, ocultos, catsOcultas, foco, resetN, reduz, onClicar, desloc = { x: 0, y: 0 } }: {
+  nos: NoGrafo[]; arestas: ArestaGrafo[]; adj: Map<string, Set<string>>; ocultos: Set<string>; catsOcultas: Set<string>
   foco: Foco | null; resetN: number; reduz: boolean; onClicar: (n: NoGrafo) => void; desloc?: { x: number; y: number }
 }) {
   const fg = useRef<ForceGraphMethods<any, any> | undefined>(undefined)
@@ -23,15 +47,17 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
   const mouse = useRef({ x: 0, y: 0 })
   const [tam, setTam] = useState({ w: 800, h: 600 })
   const [hover, setHover] = useState<No | null>(null)
-  const [ocioso, setOcioso] = useState(true)
   const focoRef = useRef(foco); focoRef.current = foco
 
   // dados memoizados: o force-graph muta x/y/z nos próprios objetos
   const dados = useMemo(() => {
     const ord = [...nos].sort((a, b) => tipoCfg(a.tipo).ordem - tipoCfg(b.tipo).ordem)
-    const nodes: No[] = ord.slice(0, 1000).map((n, i) => ({ ...n, ordem: i }))
+    const destaque = new Set(nos.filter(n => n.tipo === 'Alerta').flatMap(n => (n.props?.entidades ?? []) as string[]))
+    const nodes: No[] = ord.slice(0, 1000).map((n, i) => ({ ...n, props: destaque.has(n.id) ? { ...n.props, destaque: true } : n.props, ordem: i }))
     const ids = new Set(nodes.map(n => n.id))
-    const links: Ln[] = arestas.filter(a => ids.has(a.origem) && ids.has(a.destino)).map(a => ({ source: a.origem, target: a.destino, tipo: a.tipo }))
+    const tipo = new Map(nodes.map(n => [n.id, n.tipo]))
+    const links: Ln[] = arestas.filter(a => ids.has(a.origem) && ids.has(a.destino))
+      .map(a => ({ source: a.origem, target: a.destino, tipo: a.tipo, cat: catAresta(a.tipo, tipo.get(a.origem)) }))
     return { nodes, links }
   }, [nos, arestas])
   const tipoPorId = useMemo(() => new Map(dados.nodes.map(n => [n.id, n.tipo])), [dados])
@@ -41,7 +67,7 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
   const inicio = useRef(performance.now())
   useEffect(() => { inicio.current = performance.now() }, [dados])
 
-  const passo = Math.min(55, 1600 / Math.max(1, dados.nodes.length))
+  const passo = Math.min(30, 1200 / Math.max(1, dados.nodes.length))
   const nodeThreeObject = useCallback((n: No) => {
     let a = anims.get(n.id)
     if (!a) {
@@ -65,9 +91,13 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
         let s = a.base * Math.max(e, 0.0001) * a.esc
         let op = a.atual * e
         if (a.pulsa && !reduz) { const ph = (Math.sin(now / 650) + 1) / 2; s *= 1 + 0.14 * ph; op *= 0.55 + 0.45 * ph }
-        a.obj.scale.setScalar(s)
+        a.mesh.scale.setScalar(s)
         for (const m of a.mats) m.opacity = op
-        if (a.vira && cam) a.obj.quaternion.copy(cam.quaternion)
+        if (a.rotulo) {
+          a.rotulo.position.set(0, -a.base * 0.6, 0)
+          ;(a.rotulo.material as THREE.SpriteMaterial).opacity = Math.min(1, (a.atual / a.opMax) * e) ** 1.6
+        }
+        if (a.vira && cam) a.mesh.quaternion.copy(cam.quaternion)
       })
       raf = requestAnimationFrame(tick)
     }
@@ -75,52 +105,89 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
     return () => cancelAnimationFrame(raf)
   }, [anims, reduz])
 
-  // foco: esmaece fora da vizinhança e voa até o nó
+  // destaque: hover tem prioridade sobre o foco; fora da vizinhança esmaece
+  const vizHover = useMemo(() => (hover ? new Set([hover.id, ...(adj.get(hover.id) ?? [])]) : null), [hover, adj])
   useEffect(() => {
-    anims.forEach((a, id) => { a.alvo = !foco || foco.ids.has(id) ? a.opMax : 0.07 })
+    anims.forEach((a, id) => {
+      const noFoco = !foco || foco.ids.has(id)
+      if (vizHover) a.alvo = vizHover.has(id) ? a.opMax : noFoco ? a.opMax * 0.22 : 0.05
+      else a.alvo = noFoco ? a.opMax : 0.07
+    })
+  }, [foco, vizHover, anims])
+
+  // foco: voa até o nó ou conjunto (mola da câmera, 1240ms)
+  useEffect(() => {
     const g = fg.current
-    if (!foco || !g) return
-    const alvos = foco.id ? dados.nodes.filter(n => n.id === foco.id) : dados.nodes.filter(n => foco.ids.has(n.id))
+    if (!foco || !g || foco.voo === false) return
+    const alvos = dados.nodes.filter(n => foco.ids.has(n.id))
     if (!alvos.length) return
     const c = alvos.reduce((s, n) => ({ x: s.x + (n.x ?? 0) / alvos.length, y: s.y + (n.y ?? 0) / alvos.length, z: s.z + (n.z ?? 0) / alvos.length }), { x: 0, y: 0, z: 0 })
-    const dist = foco.id ? Math.min(560, 150 + foco.ids.size * 3) : 280
-    const r = Math.hypot(c.x, c.y, c.z)
-    const pos = r < 1 ? { x: c.x, y: c.y, z: c.z + dist } : { x: c.x * (1 + dist / r), y: c.y * (1 + dist / r), z: c.z * (1 + dist / r) }
-    g.cameraPosition(pos, c, reduz ? 0 : 1240)
-  }, [foco, anims, dados, reduz])
+    const raio = Math.max(...alvos.map(n => Math.hypot((n.x ?? 0) - c.x, (n.y ?? 0) - c.y, (n.z ?? 0) - c.z)))
+    const dist = Math.min(1300, Math.max(190, raio * 3.2))
+    g.cameraPosition({ x: c.x, y: c.y, z: c.z + dist }, c, reduz ? 0 : 1240)
+  }, [foco, dados, reduz])
 
-  // "Ver tudo"
-  useEffect(() => { if (resetN > 0) fg.current?.zoomToFit(reduz ? 0 : 1240, 70) }, [resetN, reduz])
+  // "Ver tudo" e enquadramento inicial
+  const enquadrar = useCallback((ms: number) => fg.current?.zoomToFit(reduz ? 0 : ms, 110), [reduz])
+  useEffect(() => { if (resetN > 0) enquadrar(1240) }, [resetN, enquadrar])
+  const enquadrado = useRef(false)
+  useEffect(() => { enquadrado.current = false }, [dados])
 
-  // forças + dolly-in inicial
+  // forças: carteiras em lados opostos (continentes), hubs com carga maior, profundidade achatada
   useEffect(() => {
     const g = fg.current
     if (!g) return
     const link = g.d3Force('link') as any
-    link?.distance?.((l: Ln) => DIST[l.tipo] ?? 40)
+    link?.distance?.((l: Ln) => LINK[l.cat]?.[0] ?? 40)
+    link?.strength?.((l: Ln) => LINK[l.cat]?.[1] ?? 0.2)
     const carga = g.d3Force('charge') as any
-    carga?.strength?.(-48)
-    g.cameraPosition({ x: 0, y: 60, z: 1700 })
-    const t = setTimeout(() => g.cameraPosition({ x: 0, y: 30, z: 640 }, { x: 0, y: 0, z: 0 }, reduz ? 0 : 2600), 80)
-    return () => clearTimeout(t)
-  }, [dados, reduz])
+    carga?.strength?.((n: No) => CARGA[n.tipo] ?? -30)
+    carga?.distanceMax?.(520)
 
-  // rotação lenta quando ocioso
+    // lado de cada nó: −1/+1 pela carteira do processo; os demais herdam a média dos vizinhos
+    const carts = dados.nodes.filter(n => n.tipo === 'Carteira').map(n => n.id).sort()
+    const sinal = new Map<string, number>()
+    carts.forEach((c, i) => sinal.set(c, carts.length > 1 ? (i / (carts.length - 1)) * 2 - 1 : 0))
+    dados.links.forEach(l => { if (l.tipo === 'NA_CARTEIRA') sinal.set(idDe(l.source), sinal.get(idDe(l.target)) ?? 0) })
+    for (let r = 0; r < 2; r++) {
+      dados.nodes.forEach(n => {
+        if (n.tipo === 'Processo' || n.tipo === 'Carteira') return
+        const vs = [...(adj.get(n.id) ?? [])].filter(v => tipoPorId.get(v) !== 'Carteira' || n.tipo === 'Escritorio').map(v => sinal.get(v)).filter((v): v is number => v != null)
+        if (vs.length) sinal.set(n.id, vs.reduce((a, b) => a + b, 0) / vs.length)
+      })
+    }
+    const deps = dados.nodes.filter(n => n.tipo === 'Departamento').map(n => n.id)
+    // teses formam a espinha central (as duas carteiras compartilham teses), agrupadas por departamento
+    const depDe = (t: string) => [...(adj.get(t) ?? [])].find(v => tipoPorId.get(v) === 'Departamento') ?? ''
+    const teses = dados.nodes.filter(n => n.tipo === 'Tese').map(n => n.id).sort((a, b) => deps.indexOf(depDe(a)) - deps.indexOf(depDe(b)))
+    const passoT = Math.min(50, 540 / Math.max(1, teses.length - 1))
+    const alvos = new Map<string, { x?: number; y?: number; z?: number; k: number }>()
+    dados.nodes.forEach(n => {
+      const s = sinal.get(n.id) ?? 0
+      switch (n.tipo) {
+        case 'Carteira': n.fx = s * (LADO_X + 150); n.fy = 60; n.fz = 0; break
+        case 'Escritorio': alvos.set(n.id, { x: s * (LADO_X + 170), y: 190, z: 0, k: 0.3 }); break
+        case 'Empresa': alvos.set(n.id, { x: s * (LADO_X - 40), y: 300, z: 0, k: 0.25 }); break
+        case 'GrupoEconomico': alvos.set(n.id, { x: s * LADO_X * 0.8, y: 380, z: 0, k: 0.3 }); break
+        case 'Departamento': n.fx = (deps.indexOf(n.id) - (deps.length - 1) / 2) * 230; n.fy = -350; n.fz = 0; break
+        case 'Tese': n.fx = s * 20; n.fy = 250 - teses.indexOf(n.id) * passoT; n.fz = 0; break
+        case 'Processo': alvos.set(n.id, { x: s * LADO_X, y: 20, z: 0, k: 0.16 }); break
+        default: alvos.set(n.id, { x: s * LADO_X * 0.8, z: 0, k: 0.05 })
+      }
+    })
+    g.d3Force('alvo', forcaAlvo(alvos) as any)
+    g.d3ReheatSimulation()
+    g.cameraPosition({ x: 0, y: 0, z: 1500 }, { x: 0, y: 0, z: 0 })
+  }, [dados, adj, tipoPorId])
+
+  // sem rotação automática: a leitura esquerda/direita das carteiras importa
   useEffect(() => {
     const c = fg.current?.controls() as any
     if (!c) return
-    c.autoRotate = ocioso && !reduz && !foco
-    c.autoRotateSpeed = 0.35
+    c.autoRotate = false
     c.enableDamping = true
     c.dampingFactor = 0.08
-  }, [ocioso, reduz, foco, dados])
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const interagiu = () => {
-    setOcioso(false)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setOcioso(true), 9000)
-  }
-  useEffect(() => () => clearTimeout(timer.current), [])
+  }, [dados])
 
   useEffect(() => {
     const el = caixa.current
@@ -130,7 +197,7 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
     return () => ro.disconnect()
   }, [])
 
-  // desloca o centro óptico para baixo/à esquerda: o título ocupa o topo e o painel a direita
+  // desloca o centro óptico: o título ocupa o topo e o painel a direita
   useEffect(() => {
     const cam = fg.current?.camera() as any
     if (!cam?.setViewOffset) return
@@ -147,12 +214,26 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
   }
 
   const nodeVisibility = useCallback((n: No) => !ocultos.has(n.tipo), [ocultos])
-  const linkVisibility = useCallback((l: Ln) => !ocultos.has(tipoPorId.get(idDe(l.source)) ?? '') && !ocultos.has(tipoPorId.get(idDe(l.target)) ?? ''), [ocultos, tipoPorId])
+  // aresta "acesa": toca o nó em hover/foco, ou liga dois nós do conjunto em foco
+  const acesa = useCallback((l: Ln): 0 | 1 | 2 => {
+    const s = idDe(l.source), t = idDe(l.target)
+    if (hover) return s === hover.id || t === hover.id ? 2 : 0
+    if (!foco) return 0
+    if (foco.id) return s === foco.id || t === foco.id ? 2 : foco.ids.has(s) && foco.ids.has(t) ? 1 : 0
+    return foco.ids.has(s) && foco.ids.has(t) ? 2 : 0
+  }, [hover, foco])
+  const linkVisibility = useCallback((l: Ln) => {
+    if (ocultos.has(tipoPorId.get(idDe(l.source)) ?? '') || ocultos.has(tipoPorId.get(idDe(l.target)) ?? '')) return false
+    return !catsOcultas.has(l.cat) || acesa(l) > 0
+  }, [ocultos, tipoPorId, catsOcultas, acesa])
   const linkColor = useCallback((l: Ln) => {
-    if (!foco) return 'rgba(216,200,214,0.13)'
-    return foco.ids.has(idDe(l.source)) && foco.ids.has(idDe(l.target)) ? 'rgba(216,200,214,0.5)' : 'rgba(216,200,214,0.025)'
-  }, [foco])
-  const particulas = useCallback((l: Ln) => (!reduz && foco?.id && (idDe(l.source) === foco.id || idDe(l.target) === foco.id) ? 2 : 0), [foco, reduz])
+    const c = CATS[l.cat] ?? CATS.ESTRUTURA
+    const ac = acesa(l)
+    const op = ac === 2 ? 0.8 : ac === 1 ? 0.32 : hover || foco ? Math.min(0.03, c.base * 0.3) : c.base
+    return `rgba(${c.rgb},${op})`
+  }, [acesa, hover, foco])
+  const linkWidth = useCallback((l: Ln) => (acesa(l) === 2 ? 0.45 : 0), [acesa])
+  const particulas = useCallback((l: Ln) => (!reduz && !hover && foco?.id && acesa(l) === 2 ? 2 : 0), [foco, hover, reduz, acesa])
 
   const onHover = useCallback((n: No | null) => {
     setHover(prev => { if (prev) { const a = anims.get(prev.id); if (a) a.hover = false } return n })
@@ -164,7 +245,7 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
 
   return (
     <div ref={caixa} style={{ position: 'absolute', inset: 0, cursor: 'grab' }}
-      onPointerDown={interagiu} onWheel={interagiu}
+
       onMouseMove={e => { const r = caixa.current!.getBoundingClientRect(); mouse.current = { x: e.clientX - r.left, y: e.clientY - r.top }; posTip() }}>
       <ForceGraph3D
         ref={fg as any}
@@ -180,17 +261,19 @@ export default function Grafo3D({ nos, arestas, adj, ocultos, foco, resetN, redu
         linkVisibility={linkVisibility as any}
         linkColor={linkColor as any}
         linkOpacity={1}
-        linkWidth={0}
+        linkWidth={linkWidth as any}
+        linkResolution={4}
         linkDirectionalParticles={particulas as any}
         linkDirectionalParticleSpeed={0.0045}
         linkDirectionalParticleWidth={1.1}
         linkDirectionalParticleColor={() => '#D2BE8C'}
-        cooldownTicks={160}
-        d3AlphaDecay={0.03}
+        cooldownTicks={220}
+        onEngineStop={() => { if (!enquadrado.current) { enquadrado.current = true; enquadrar(1240) } }}
+        d3AlphaDecay={0.025}
         d3VelocityDecay={0.32}
         enableNodeDrag={false}
         onNodeHover={onHover as any}
-        onNodeClick={((n: No) => { interagiu(); onClicar(n) }) as any}
+        onNodeClick={((n: No) => onClicar(n)) as any}
       />
       <div ref={tip} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none', zIndex: 4 }}>
         <AnimatePresence>
