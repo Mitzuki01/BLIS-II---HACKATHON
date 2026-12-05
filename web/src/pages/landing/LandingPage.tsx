@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { Marca } from '../../components/AppShell'
 import { EASE, T, cascata, suave, surgir } from '../../lib/motion'
 import { fmtBRLCurto, fmtInt } from '../../lib/format'
@@ -14,6 +14,7 @@ const rolarPara = (id: string) => document.getElementById(id)?.scrollIntoView({ 
 
 export default function LandingPage() {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="lp escuro">
       <Cabecalho />
       <Hero />
@@ -29,6 +30,7 @@ export default function LandingPage() {
       <Jurimetria />
       <Rodape />
     </div>
+    </MotionConfig>
   )
 }
 
@@ -77,12 +79,6 @@ function Hero() {
           </div>
         </div>
       </div>
-      <motion.div className="legenda eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento', 1.1)} style={{ fontSize: 10 }}>
-        <span><i style={{ background: 'var(--raE)' }} />Risco alto</span>
-        <span><i style={{ background: 'var(--rmE)' }} />Risco médio</span>
-        <span><i style={{ background: 'var(--rbE)' }} />Risco baixo</span>
-        <span className="lp-selo" style={{ padding: '4px 8px' }}>Dados fictícios na demonstração</span>
-      </motion.div>
     </section>
   )
 }
@@ -99,7 +95,6 @@ function Titulo({ eb, t, lead }: { eb: string; t: React.ReactNode; lead?: string
 
 const NUMEROS: { v: React.ReactNode; rot: string; fonte: string }[] = [
   { v: <><Contador valor={75.5} casas={1} /><small>mi</small></>, rot: 'processos pendentes na Justiça brasileira no fim de 2025', fonte: 'CNJ · estoque de 2025' },
-  { v: <><Contador valor={3} atraso={0.1} /><small>a</small> <Contador valor={7} atraso={0.1} /><small>m</small></>, rot: 'tempo médio de tramitação de um processo pendente', fonte: 'CNJ · estoque de 2025' },
   { v: <><Contador valor={76} atraso={0.2} /><small>%</small></>, rot: 'das companhias do IBrX-100 divulgam contingências conforme o CPC 25', fonte: 'Contabilidade Vista & Revista · UFMG' },
   { v: <><small style={{ marginLeft: 0, marginRight: 6 }}>R$</small><Contador valor={10.7} casas={1} atraso={0.3} /><small>bi</small></>, rot: 'de prejuízo com litigância predatória em 2020, em apenas 2 assuntos', fonte: 'Nota Técnica 1/2022 · CI-TJMG' },
 ]
@@ -143,8 +138,8 @@ function Perda() {
       <div className="lp-wrap">
         <Titulo eb="Onde o valor escapa" t={<>Perda visível <em>× perda invisível</em></>} lead="A parte visível entra no preço. A invisível aparece depois do fechamento." />
         <div className="cols">
-          <Coluna eb="Visível · entra no preço" titulo="O que já entra na negociação" itens={visivel.map(t => [t, false])} />
-          <Coluna eb="Invisível · fica na operação" titulo="O que não tem número público" itens={invisivel} />
+          <Coluna titulo="O que já entra na negociação" itens={visivel.map(t => [t, false])} />
+          <Coluna titulo="O que não tem número público" itens={invisivel} nota="Hipóteses: não há número público para estes itens." />
         </div>
         <motion.div className="lp-calc" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={suave('lento')}>
           <div>
@@ -155,14 +150,14 @@ function Perda() {
             <div className="nota" style={{ display: 'flex', justifyContent: 'space-between' }}><span>100</span><span>50.000</span></div>
           </div>
           <div>
-            <span className="eyebrow lbl">Horas de triagem <span className="lp-premissa" style={{ color: 'var(--rmE)', borderColor: 'rgba(210,190,140,.4)' }}>premissa</span></span>
+            <span className="eyebrow lbl">Horas de triagem</span>
             <div className="big"><NumeroVivo valor={hMin} f={fInt} /> <small style={{ marginLeft: 0 }}>a</small> <NumeroVivo valor={hMax} f={fInt} /></div>
-            <div className="nota">1 a 3 h por processo</div>
+            <div className="nota">premissa: 1 a 3 h por processo</div>
           </div>
           <div>
-            <span className="eyebrow lbl">Custo da triagem manual <span className="lp-premissa" style={{ color: 'var(--rmE)', borderColor: 'rgba(210,190,140,.4)' }}>premissa</span></span>
-            <div className="big" style={{ fontSize: 'clamp(28px, 2.8vw, 42px)' }}><NumeroVivo valor={cMin} f={fBRL} /> <small style={{ marginLeft: 0 }}>a</small> <NumeroVivo valor={cMax} f={fBRL} /></div>
-            <div className="nota">hora de advogado: R$ 194 a R$ 765 (tabela OAB-SP)</div>
+            <span className="eyebrow lbl">Custo da triagem manual</span>
+            <div className="big" style={{ fontSize: 'clamp(26px, 2.8vw, 42px)' }}><NumeroVivo valor={cMin} f={fBRL} /> <small style={{ marginLeft: 0 }}>a</small> <NumeroVivo valor={cMax} f={fBRL} /></div>
+            <div className="nota">premissa: hora de advogado de R$ 194 a R$ 765 (tabela OAB-SP)</div>
           </div>
         </motion.div>
       </div>
@@ -170,19 +165,19 @@ function Perda() {
   )
 }
 
-function Coluna({ eb, titulo, itens }: { eb: string; titulo: string; itens: [string, boolean][] }) {
+function Coluna({ titulo, itens, nota }: { titulo: string; itens: [string, boolean][]; nota?: string }) {
   return (
     <motion.div className="col" variants={cascata} initial="oculto" whileInView="visivel" viewport={{ once: true, amount: 0.3 }}>
-      <motion.div variants={surgir} className="eyebrow lp-eb">{eb}</motion.div>
-      <motion.h3 variants={surgir} custom={1}>{titulo}</motion.h3>
+      <motion.h3 variants={surgir}>{titulo}</motion.h3>
       <ul>
-        {itens.map(([t, premissa], i) => (
-          <motion.li key={i} variants={surgir} custom={i + 2}>
+        {itens.map(([t], i) => (
+          <motion.li key={i} variants={surgir} custom={i + 1}>
             <span className="n">{String(i + 1).padStart(2, '0')}</span>
-            <span>{t}{premissa && <span className="lp-premissa">hipótese</span>}</span>
+            <span>{t}</span>
           </motion.li>
         ))}
       </ul>
+      {nota && <motion.p variants={surgir} custom={itens.length + 1} className="nota-col">{nota}</motion.p>}
     </motion.div>
   )
 }
@@ -212,7 +207,7 @@ function Mcp() {
               <li>No chat de IA, adicione um conector personalizado com essa URL.</li>
               <li>Pergunte sobre a carteira.</li>
             </ol>
-            <div className="mono" style={{ fontSize: 11, color: 'var(--tinta-3)', marginTop: 16 }}>demonstração: acesso por token na URL · OAuth 2.1 previsto para produção</div>
+            <p className="lp-nota">Demonstração: acesso por token na URL. OAuth 2.1 previsto para produção.</p>
           </motion.div>
         </div>
         <ChatMcp />
@@ -239,7 +234,7 @@ function Jurimetria() {
           {JURI.map((j, i) => <LinhaJuri key={j.tema} j={j} i={i} />)}
           <div className="pe">
             <div className="lp-leg">{ROT_J.map((r, k) => <span key={r}><i style={{ background: CORES_J[k], border: k === 2 ? '1px solid var(--hair-2)' : undefined }} />{r}</span>)}</div>
-            <span className="lp-selo claro mono" style={{ fontSize: 11 }}>fonte: Basaltu · sentenças do TJSP</span>
+            <span className="lp-nota" style={{ margin: 0 }}>fonte: Basaltu · sentenças do TJSP</span>
           </div>
         </div>
       </div>
@@ -255,7 +250,7 @@ function LinhaJuri({ j, i }: { j: typeof JURI[number]; i: number }) {
     <div className="linha" ref={ref}>
       <div>
         <div className="tema">{j.tema}</div>
-        <div className="meta">TJSP · 2021–2024 · assunto CNJ: {j.assunto}</div>
+        <div className="meta">Assunto CNJ: {j.assunto}</div>
       </div>
       <div className="n"><Contador valor={j.n} atraso={i * 0.1} /><small>sentenças</small></div>
       <div className="lp-barra" role="img" aria-label={ROT_J.map((r, k) => `${r} ${j.p[k]}%`).join(', ')}>
@@ -282,10 +277,9 @@ function Rodape() {
           </div>
           <Link to="/app" className="lp-btn champ">Abrir a carteira de exemplo <span className="seta">→</span></Link>
         </div>
-        <div className="base eyebrow" style={{ fontSize: 10 }}>
+        <div className="base">
           <span>BLIS II · 2026</span>
-          <span className="lp-selo" style={{ padding: '4px 8px' }}>Dados fictícios na demonstração</span>
-          <span>Estimativa de êxito, sem promessa de resultado</span>
+          <span>Dados fictícios na demonstração · estimativa de êxito, sem promessa de resultado</span>
         </div>
       </div>
     </footer>
