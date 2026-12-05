@@ -82,12 +82,34 @@ def resumo_carteira(carteira: str) -> Envelope:
 
 
 # ---------------------------------------------------------------- processos
+def _versoes(ps: list[Processo]) -> dict[str, list[Processo]]:
+    """CNJ (dígitos) → cópias nas carteiras, da mais antiga para a mais recente. Ids sem CNJ (TMP-n) não se
+    agrupam entre carteiras."""
+    from baliza.services import estado
+
+    grupos: dict[str, list[Processo]] = defaultdict(list)
+    for p in ps:
+        d = _digitos(p.id)
+        grupos[d if len(d) == 20 else f"{p.carteira_id}/{p.id}"].append(p)
+    for d, lst in grupos.items():
+        ult = estado.carteira_mais_recente(d) if len(lst) > 1 else None
+        if ult:  # runtime posterior vence a seed e cópias anteriores
+            lst.sort(key=lambda p: p.carteira_id == ult)
+    return grupos
+
+
 def buscar_processos(
     carteira: Optional[str] = None, risco: Optional[str] = None, departamento: Optional[str] = None,
     tese: Optional[str] = None, texto: Optional[str] = None, divergencia: Optional[bool] = None,
     valor_min: Optional[float] = None, limite: int = 50,
 ) -> Envelope:
     ps = _processos(carteira)
+    carteiras_de: dict[int, list[str]] = {}
+    if carteira is None:  # mesmo CNJ em várias carteiras (reenvio): fica a versão mais recente
+        ps = []
+        for lst in _versoes(_processos()).values():
+            ps.append(lst[-1])
+            carteiras_de[id(lst[-1])] = [p.carteira_id for p in lst]
     if risco:
         ps = [p for p in ps if p.risco_comprador == risco]
     if departamento:
@@ -105,18 +127,25 @@ def buscar_processos(
     ps.sort(key=lambda p: (-(p.valor_causa or 0)))
     linhas = [p.model_dump(include={"id", "carteira_id", "tese", "departamento", "comarca", "valor_causa",
                                     "avaliacao_advogado", "exito_baliza", "risco_comprador", "diverge",
-                                    "sentido_divergencia", "fase"}) for p in ps[:limite]]
+                                    "sentido_divergencia", "fase"})
+              | {"carteiras": carteiras_de.get(id(p), [p.carteira_id])} for p in ps[:limite]]
     return _env({"total": len(ps), "processos": linhas})
 
 
 def ver_processo(cnj: str) -> Envelope:
     alvo = _digitos(cnj)
-    for p in _processos():
-        if _digitos(p.id) == alvo:
-            fontes = [FonteRef(ref=c.fonte, trecho=c.trecho) for c in p.campos.values() if c.fonte]
-            tese = _teses().get(p.tese or "")
-            return _env({"processo": p.model_dump(), "tese": tese.model_dump() if tese else None},
-                        fontes=fontes, lacunas=p.lacunas)
+    copias = [p for p in _processos() if _digitos(p.id) == alvo]
+    if copias:
+        lst = _versoes(copias)[alvo] if len(alvo) == 20 else copias
+        p = lst[-1]  # versão mais recente
+        fontes = [FonteRef(ref=c.fonte, trecho=c.trecho) for c in p.campos.values() if c.fonte]
+        tese = _teses().get(p.tese or "")
+        avisos = [AVISO_FICTICIO] + p.avisos
+        if len(lst) > 1:
+            avisos.append(f"CNJ presente em {len(lst)} carteiras; mostrando a versão mais recente ({p.carteira_id}).")
+        return _env({"processo": p.model_dump(), "tese": tese.model_dump() if tese else None,
+                     "carteiras": [x.carteira_id for x in lst]},
+                    fontes=fontes, lacunas=p.lacunas, avisos=avisos)
     return _env(None, avisos=[f"Processo {cnj} não está em nenhuma carteira carregada."])
 
 

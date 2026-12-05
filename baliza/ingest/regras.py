@@ -229,6 +229,9 @@ class Extracao:
     campos: dict[str, Campo] = field(default_factory=dict)
     falhas: list[str] = field(default_factory=list)  # motivos legíveis: "valor_causa: fontes divergem"
     paginas_relevantes: dict[str, list[str]] = field(default_factory=dict)  # campo → ["doc#p2", ...]
+    # campo → candidatos distintos quando as fontes do documento divergem:
+    # [{"valor", "fonte", "extenso": bool (extenso confere com o numeral)}]
+    conflitos: dict[str, list[dict]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- regexes
@@ -391,6 +394,12 @@ def extrair(paginas: list[tuple[str, Pagina]]) -> Extracao:
         if conc < 1.0:
             vals = sorted({str(chave(x)) for x in achados})
             ex.falhas.append(f"{nome}: {motivo_div} ({' vs '.join(vals)})")
+            vistos: dict = {}
+            for x in sorted(achados, key=lambda x: (x.doc, x.pagina.numero, x.ini)):
+                c = vistos.setdefault(chave(x), {"valor": x.valor, "fonte": f"{x.doc}#p{x.pagina.numero}",
+                                                 "extenso": False})
+                c["extenso"] = c["extenso"] or x.validacao == cf.VALIDACAO_CHECKSUM
+            ex.conflitos[nome] = list(vistos.values())
 
     cnjs, invalidos = _cnj(paginas)
     registra("cnj", cnjs)
@@ -426,4 +435,43 @@ def extrair(paginas: list[tuple[str, Pagina]]) -> Extracao:
 
     registra("vara", _simples(RE_VARA, paginas, _vara), chave=norm)
     registra("comarca", _simples(RE_COMARCA, paginas, _comarca), chave=norm)
+
+    f = fase(paginas)
+    if f:
+        ex.campos["fase"] = f.campo(1.0)
     return ex
+
+
+# ---------------------------------------------------------------- fase processual
+RE_FASE = re.compile(r"(?:^|\n)\s*(?:fase|situacao)(?:\s+(?:processual|do\s+processo))?\s*:\s*([^\n]{2,80})")
+# palavras-chave fortes (não basta "sentença" solta: a inicial sempre pede uma). Ordem = prioridade.
+FASE_CHAVES = [
+    ("Arquivado", re.compile(r"autos\s+arquivados|arquivado\s+definitivamente|arquivamento\s+definitivo|baixa\s+definitiva")),
+    ("Execução", re.compile(r"cumprimento\s+de\s+sentenca|fase\s+de\s+execucao|execucao\s+de\s+sentenca")),
+    ("Recurso", re.compile(r"recurso\s+de\s+apelacao|apelacao\s+interposta|recurso\s+interposto|recurso\s+inominado"
+                           r"|agravo\s+de\s+instrumento")),
+    ("Sentença", re.compile(r"sentenca\s+(?:de\s+\w+\s+)?(?:publicada|proferida)|julgo\s+(?:parcialmente\s+)?"
+                            r"(?:procedente|improcedente)")),
+]
+
+
+def fase(paginas: list[tuple[str, Pagina]]) -> Optional[Achado]:
+    """"Fase:"/"Situação:" explícito (a última ocorrência vence: andamentos vêm depois da capa); senão a
+    palavra-chave mais avançada (arquivado > execução > recurso > sentença)."""
+    explicitos: list[Achado] = []
+    chaves: list[tuple[int, Achado]] = []
+    for doc, p, n in _iter_paginas(paginas):
+        for m in RE_FASE.finditer(n):
+            ini, fim = m.span(1)
+            v = p.texto[ini:fim].strip(" .:-;")
+            if len(v) >= 2:
+                explicitos.append(Achado(v, p, doc, ini, fim, cf.VALIDACAO_FORMATO, True))
+        for prio, (nome, rx) in enumerate(FASE_CHAVES):
+            m = rx.search(n)
+            if m:
+                chaves.append((prio, Achado(nome, p, doc, m.start(), m.end(), cf.VALIDACAO_REGEX, False)))
+    if explicitos:
+        return explicitos[-1]
+    if chaves:
+        return min(chaves, key=lambda x: x[0])[1]
+    return None

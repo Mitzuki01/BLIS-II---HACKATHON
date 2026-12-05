@@ -7,6 +7,7 @@ Thread-safe (o pipeline roda em thread de background). Não importa seed (evita 
 from __future__ import annotations
 
 import asyncio
+import re
 import threading
 import uuid
 from dataclasses import dataclass, field
@@ -19,6 +20,8 @@ _LOCK = threading.RLock()
 _CARTEIRAS: dict[str, Carteira] = {}
 _TESES: dict[str, Tese] = {}
 _JOBS: dict[str, "Job"] = {}
+_ULTIMA: dict[str, str] = {}  # CNJ (só dígitos) → carteira que recebeu a versão mais recente
+
 
 ETAPAS_FINAIS = ("fim", "erro")
 
@@ -34,10 +37,28 @@ def teses() -> list[Tese]:
         return list(_TESES.values())
 
 
+def _digitos(s: str) -> str:
+    return re.sub(r"\D", "", s or "")
+
+
+def _marcar(carteira_id: str, processos: list[Processo]) -> None:
+    for p in processos:
+        d = _digitos(p.id)
+        if len(d) == 20:
+            _ULTIMA[d] = carteira_id
+
+
+def carteira_mais_recente(cnj: str) -> Optional[str]:
+    """Carteira de runtime onde o CNJ entrou por último (reenvio/importação), ou None se só existe na seed."""
+    with _LOCK:
+        return _ULTIMA.get(_digitos(cnj))
+
+
 def adicionar_carteira(c: Carteira) -> Carteira:
     """Insere ou substitui a carteira inteira (mesmo id)."""
     with _LOCK:
         _CARTEIRAS[c.id] = c
+        _marcar(c.id, c.processos)
     return c
 
 
@@ -50,6 +71,7 @@ def adicionar_processos(carteira_id: str, processos: list[Processo], nome: Optio
         c.processos = [p for p in c.processos if p.id not in ids] + [p.model_copy(update={"carteira_id": carteira_id})
                                                                        for p in processos]
         _CARTEIRAS[carteira_id] = c
+        _marcar(carteira_id, processos)
         return c
 
 
@@ -64,6 +86,7 @@ def resetar() -> None:
         _CARTEIRAS.clear()
         _TESES.clear()
         _JOBS.clear()
+        _ULTIMA.clear()
 
 
 # ---------------------------------------------------------------- jobs

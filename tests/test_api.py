@@ -188,6 +188,72 @@ def test_upload_pdf_processa_e_entra_no_catalogo(client):
     assert client.get("/api/processos", params={"carteira": cart}).json()["dados"]["total"] == 1
 
 
+def _pdf_paginas(paginas: list[str]) -> bytes:
+    import fitz
+
+    doc = fitz.open()
+    for texto in paginas:
+        doc.new_page().insert_text((50, 72), texto, fontsize=10)
+    dados = doc.tobytes()
+    doc.close()
+    return dados
+
+
+def _subir(client, nome, cnj, dados):
+    r = client.post("/api/carteiras", data={"nome": nome}, files={"file": (f"{cnj}.pdf", dados, "application/pdf")})
+    assert r.status_code == 202, r.text
+    st = _esperar(client, r.json()["job_id"])
+    assert st["status"] == "concluido", st
+    return r.json()["carteira"]
+
+
+def test_reenvio_mostra_versao_mais_recente_e_carteiras(client):
+    cnj = cnj_valido("0007777", "2024", "8", "26", "0114")
+    outro = cnj_valido("0007778", "2024", "8", "26", "0114")
+    c1 = _subir(client, "Primeira", cnj, pdf_peticao(cnj))
+    _subir(client, "Outro", outro, pdf_peticao(outro))
+    antes_outro = client.get(f"/api/processos/{outro}").json()["dados"]["processo"]
+    v2 = _pdf_paginas([
+        f"Processo nº {cnj}\nJOSÉ FICTÍCIO DA SILVA em face de ALFA DISTRIBUIDORA S.A.\n"
+        "Dá-se à causa o valor de R$ 21.000,00 (vinte e um mil reais).",
+        "Fase: sentença de procedência publicada",
+    ])
+    c2 = _subir(client, "Reenvio", cnj, v2)
+    assert c1 != c2
+
+    d = client.get(f"/api/processos/{cnj}").json()
+    p = d["dados"]["processo"]
+    assert p["carteira_id"] == c2 and p["valor_causa"] == 21000.0
+    assert p["fase"] == "sentença de procedência publicada"
+    assert d["dados"]["carteiras"] == [c1, c2]
+    assert any("mais recente" in a for a in d["avisos"])
+    # busca sem carteira: uma linha por CNJ, a mais recente, com as carteiras onde aparece
+    linhas = client.get("/api/processos", params={"texto": cnj}).json()["dados"]["processos"]
+    assert len(linhas) == 1 and linhas[0]["carteira_id"] == c2 and linhas[0]["carteiras"] == [c1, c2]
+    # filtrando pela carteira antiga, a cópia antiga segue lá
+    velho = client.get("/api/processos", params={"carteira": c1}).json()["dados"]["processos"]
+    assert velho[0]["valor_causa"] == 15000.0
+    # só o processo afetado muda
+    assert client.get(f"/api/processos/{outro}").json()["dados"]["processo"] == antes_outro
+
+
+def test_avisos_de_conflito_aparecem_no_processo(client):
+    cnj = cnj_valido("0008888", "2024", "8", "26", "0114")
+    dados = _pdf_paginas([
+        f"Processo nº {cnj}\nValor da causa: R$ 50.000,00",
+        "JOSÉ FICTÍCIO DA SILVA em face de ALFA DISTRIBUIDORA S.A.",
+        "Dá-se à causa o valor de R$ 5.000,00 (cinco mil reais).",
+    ])
+    _subir(client, "Ambíguo", cnj, dados)
+    d = client.get(f"/api/processos/{cnj}").json()
+    p = d["dados"]["processo"]
+    av = [a for a in p["avisos"] if a.startswith("conflito capa × corpo")]
+    assert av and "R$ 50.000,00" in av[0] and "R$ 5.000,00" in av[0] and "revisar" in av[0]
+    assert av[0] in d["avisos"]
+    assert p["campos"]["valor_causa"]["confianca"] < 0.8
+    assert any(l.startswith("valor_causa: conflito") for l in d["lacunas"])
+
+
 def test_upload_rejeita_formato(client):
     r = client.post("/api/carteiras", data={"nome": "x"}, files={"file": ("a.txt", b"oi", "text/plain")})
     assert r.status_code == 415

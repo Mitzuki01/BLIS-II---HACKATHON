@@ -306,3 +306,73 @@ def test_pipeline_sem_bedrock_nem_textract(tmp_path):
                     on_evento=eventos.append, textract=Quebrado(), bedrock=SemBedrock(), teses=TESES)
     assert p.id == CNJ and p.valor_causa == 45000.0
     assert "ocr" in [e.etapa for e in eventos]
+
+
+# ---------------------------------------------------------------- conflito capa × corpo, avisos e fase
+def _ambiguo(tmp_path):
+    return _pdf([
+        f"Processo nº {CNJ}\nValor da causa: R$ 50.000,00",
+        "Autor: Fulano Fictício\nRéu: Loja Exemplo Ltda\n2ª Vara Cível da Comarca de Campinas",
+        "Dá-se à causa o valor de R$ 5.000,00 (cinco mil reais).",
+    ], tmp_path / "amb.pdf")
+
+
+def _processar_ambiguo(tmp_path, bedrock):
+    a = _ambiguo(tmp_path)
+    [p] = processar([ProcessoBruto(fonte="pdf", documentos=[DocumentoRef(nome="amb.pdf", caminho=a)])], "c",
+                    bedrock=bedrock, teses=TESES)
+    return p
+
+
+def test_regras_registram_candidatos_do_conflito(tmp_path):
+    _, ex = _extrair(_ambiguo(tmp_path))
+    cands = ex.conflitos["valor_causa"]
+    assert sorted(c["valor"] for c in cands) == [5000.0, 50000.0]
+    assert [c["valor"] for c in cands if c["extenso"]] == [5000.0]
+    assert ex.campos["valor_causa"].confianca < 0.8
+
+
+def test_ia_nao_apaga_conflito_capa_corpo(tmp_path):
+    fake = FakeBedrock(lambda kw: {"valor_causa": 50000, "valor_causa_trecho": "Valor da causa: R$ 50.000,00"})
+    p = _processar_ambiguo(tmp_path, fake)
+    c = p.campos["valor_causa"]
+    assert c.origem == "llm" and c.valor == 50000.0
+    assert c.confianca < 0.8  # sem corroboração determinística não passa do limiar
+    av = [a for a in p.avisos if a.startswith("conflito capa × corpo")]
+    assert av and "R$ 50.000,00" in av[0] and "R$ 5.000,00" in av[0]
+    assert "IA escolheu R$ 50.000,00" in av[0] and "revisar" in av[0]
+    assert any(l.startswith("valor_causa: conflito") for l in p.lacunas)
+
+
+def test_ia_corroborada_pelo_extenso_mantem_confianca_e_aviso(tmp_path):
+    fake = FakeBedrock(lambda kw: {"valor_causa": 5000, "valor_causa_trecho": "R$ 5.000,00 (cinco mil reais)"})
+    p = _processar_ambiguo(tmp_path, fake)
+    c = p.campos["valor_causa"]
+    assert c.valor == 5000.0 and c.confianca >= 0.8
+    assert any("confere com o valor por extenso" in a and "R$ 50.000,00" in a for a in p.avisos)
+    assert not any(l.startswith("valor_causa: conflito") for l in p.lacunas)
+
+
+def test_avisos_do_pipeline_ficam_no_processo(tmp_path):
+    p = _processar_ambiguo(tmp_path, SemBedrock())
+    assert any("IA indisponível" in a for a in p.avisos)
+    assert any(a.startswith("conflito capa × corpo") and "regra escolheu" in a for a in p.avisos)
+    assert p.campos["valor_causa"].confianca < 0.8
+
+
+def test_fase_extraida_do_pdf(tmp_path):
+    a = _pdf([INICIAL, "Andamento\nFase: sentença de procedência publicada"], tmp_path / "f.pdf")
+    [p] = processar([ProcessoBruto(fonte="pdf", documentos=[DocumentoRef(nome="f.pdf", caminho=a)])], "c",
+                    bedrock=SemBedrock(), teses=TESES)
+    assert p.fase == "sentença de procedência publicada"
+    assert p.campos["fase"].fonte.endswith("#p2")
+    # palavra-chave forte, sem rótulo
+    _, ex = _extrair(_pdf([INICIAL, "Iniciado o cumprimento de sentença pelo exequente."], tmp_path / "g.pdf"))
+    assert ex.campos["fase"].valor == "Execução"
+    # inicial pedindo sentença não é fase
+    _, ex = _extrair(_pdf([INICIAL + "\nRequer a procedência e a sentença."], tmp_path / "h.pdf"))
+    assert "fase" not in ex.campos
+    # planilha/API continuam vencendo
+    [p2] = processar([ProcessoBruto(fonte="pdf", fase="Recurso", documentos=[DocumentoRef(nome="f.pdf", caminho=a)])],
+                     "c", bedrock=SemBedrock(), teses=TESES)
+    assert p2.fase == "Recurso"

@@ -105,6 +105,44 @@ def _juntar_bruto(campos: dict[str, Campo], pb: ProcessoBruto) -> None:
                 atual.trecho = (atual.trecho or "") + f" [diverge de {pb.fonte}: {v}]"
 
 
+def _fmt(nome: str, v: Any) -> str:
+    if nome == "valor_causa" and isinstance(v, (int, float)):
+        return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return str(v)
+
+
+def _mesmo(a: Any, b: Any) -> bool:
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(float(a) - float(b)) < 0.01
+    return regras.sem_acento(str(a)).lower().strip() == regras.sem_acento(str(b)).lower().strip()
+
+
+def _tratar_conflito(nome: str, cands: list[dict], campo: Optional[Campo], conf_regra: Optional[float]
+                     ) -> tuple[Optional[Campo], str, bool]:
+    """As regras acharam valores diferentes para `nome` no documento. Devolve (campo ajustado, aviso, revisar).
+
+    A escolha da IA só passa do limiar se um cheque determinístico a corrobora: é o único candidato cujo valor por
+    extenso confere com o numeral. Senão a confiança volta à da regra (< limiar) e o processo fica para revisão.
+    Os dois (ou mais) candidatos ficam visíveis no aviso; nada é inventado."""
+    vals = " vs ".join(f"{_fmt(nome, c['valor'])} ({c['fonte']})" for c in cands)
+    paginas = {c["fonte"] for c in cands}
+    titulo = ("conflito capa × corpo" if len(paginas) > 1 else "conflito no documento") if nome == "valor_causa" \
+        else f"conflito no documento ({nome})"
+    if campo is None or campo.valor is None:
+        return campo, f"{titulo}: {vals} — nenhum valor confirmado; revisar", True
+    quem = "IA" if campo.origem == "llm" else "regra"
+    escolhido = _fmt(nome, campo.valor)
+    if campo.origem == "llm":
+        por_extenso = [c for c in cands if c.get("extenso")]
+        if len(por_extenso) == 1 and _mesmo(por_extenso[0]["valor"], campo.valor):
+            return campo, f"{titulo}: {vals} — IA escolheu {escolhido} (confere com o valor por extenso); revisar", False
+    teto = conf_regra if conf_regra is not None else 0.5
+    teto = min(teto, round(config.CONFIANCA_MIN - 0.01, 3))
+    if campo.confianca > teto:
+        campo = campo.model_copy(update={"confianca": teto})
+    return campo, f"{titulo}: {vals} — {quem} escolheu {escolhido}; revisar", True
+
+
 def processar(
     entradas: list[ProcessoBruto],
     carteira_id: str,
@@ -157,6 +195,7 @@ def processar(
         campos = dict(ex.campos)
         _juntar_bruto(campos, pb)
         ev("extracao", "regras: " + ", ".join(f"{k}={v.confianca:.2f}" for k, v in campos.items()) or "nada", i, ref)
+        conf_regra = {k: c.confianca for k, c in campos.items()}
 
         # IA para o que ficou abaixo do limiar
         lacunas: list[str] = []
@@ -169,6 +208,15 @@ def processar(
             avisos.extend(av)
             ev("extracao", f"IA: {', '.join(baixos)}" + (f" · {av[0]}" if av else ""), i, ref)
         lacunas = [k for k in CAMPOS_ESSENCIAIS if campos.get(k) is None or campos[k].valor is None]
+
+        # conflito entre candidatos detectado pelas regras: a IA não o apaga
+        for k, cands in ex.conflitos.items():
+            c, aviso, revisar = _tratar_conflito(k, cands, campos.get(k), conf_regra.get(k))
+            if c is not None:
+                campos[k] = c
+            avisos.append(aviso)
+            if revisar and k not in lacunas:
+                lacunas.append(f"{k}: conflito no documento, revisar")
 
         # classificação
         texto = "\n".join(p.texto for _, p in paginas)
@@ -229,7 +277,7 @@ def processar(
             polo_empresa=polo if empresa else None,
             advogado_adverso=adv,
             distribuicao=pb.data_ajuizamento,
-            fase=pb.fase,
+            fase=pb.fase or v("fase"),
             valor_causa=v("valor_causa"),
             avaliacao_advogado=pb.avaliacao_advogado,  # como veio, sem conversão
             exito_baliza=exito,
@@ -243,6 +291,7 @@ def processar(
                            f"(improcedentes + metade das parciais)") if exito is not None else None,
             campos=campos,
             lacunas=sorted(set(lacunas)),
+            avisos=list(dict.fromkeys(avisos)),
         )
         saida.append(proc)
         estado = "estimado" if exito is not None else "nao_estimavel"
