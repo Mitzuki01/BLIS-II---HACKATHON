@@ -1,0 +1,44 @@
+[
+ {
+  "oab": "SP100001",
+  "nome": "Ana Lima",
+  "escritorio": null,
+  "departamentos": [
+   "Trabalhista"
+  ],
+  "capacidade": 30,
+  "token": null,
+  "historico": [
+   {
+    "cnj": "5000001-01.2022.5.02.0001",
+    "tese": "horas-extras-gerente",
+    "departamento": "Trabalhista",
+    "tribunal": null,
+    "exito_esperado": 40,
+    "resultado": "ganho",
+    "encerrado_em": "2023-05-01"
+   }
+  ]
+ },
+ {
+  "oab": "SP100002",
+  "nome": "Bruno Sato",
+  "escritorio": null,
+  "departamentos": [
+   "Consumidor"
+  ],
+  "capacidade": 25,
+  "token": null,
+  "historico": [
+   {
+    "cnj": "5000002-02.2022.8.26.0100",
+    "tese": "negativacao-indevida",
+    "departamento": "Consumidor",
+    "tribunal": null,
+    "exito_esperado": 55,
+    "resultado": "perdido",
+    "encerrado_em": "2023-08-01"
+   }
+  ]
+ }
+]

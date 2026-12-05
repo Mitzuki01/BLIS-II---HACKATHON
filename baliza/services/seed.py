@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
+from pathlib import Path
 
 from baliza.config import DADOS, RAIZ
 from baliza.contracts import Advogado, Carteira, Pessoa, Processo, Tese, risco_por_exito
@@ -39,7 +41,8 @@ def _do_prototipo() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
 
 @lru_cache
 def carregar() -> tuple[list[Carteira], list[Tese], list[Advogado]]:
-    arq_c, arq_t, arq_a = SEED / "carteiras.json", SEED / "teses.json", SEED / "advogados.json"
+    base = Path(os.environ["BALIZA_SEED_DIR"]) if os.environ.get("BALIZA_SEED_DIR") else SEED  # override p/ testes
+    arq_c, arq_t, arq_a = base / "carteiras.json", base / "teses.json", base / "advogados.json"
     if arq_c.exists() and arq_t.exists():
         carteiras = [Carteira(**x) for x in json.loads(arq_c.read_text(encoding="utf-8"))]
         teses = [Tese(**x) for x in json.loads(arq_t.read_text(encoding="utf-8"))]
