@@ -64,14 +64,15 @@ export function agregar(nos: NoGrafo[], arestas: ArestaGrafo[], alertasApi: any[
   })
   const porDept = new Map<string, TeseM[]>()
   teses.forEach(t => porDept.set(t.dept, [...(porDept.get(t.dept) ?? []), t]))
-  const depts: DeptM[] = [...porDept.entries()].map(([nome, ts]) => ({ nome, teses: ts.sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome)), n: ts.reduce((s, t) => s + t.n, 0) }))
+  const depts: DeptM[] = [...porDept.entries()].map(([nome, ts0]) => ({ nome, ts: filtro ? ts0.filter(t => t.n > 0) : ts0 })).filter(d => d.ts.length).map(({ nome, ts }) => ({ nome, teses: ts.sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome)), n: ts.reduce((s, t) => s + t.n, 0) }))
     .sort((a, b) => b.n - a.n)
 
   const alertas: AlertaM[] = alertasApi.map(a => {
     const ent: string[] = a.entidades ?? []
     return { id: a.id, noId: `al:${a.id}`, regra: String(a.regra ?? '').replace(/^rec159-/, ''), titulo: a.titulo ?? '', descricao: a.descricao ?? '', gravidade: a.gravidade ?? 'baixa',
       procs: new Set<string>((a.processos ?? []).map((c: string) => `p:${c}`)), teses: ent.filter(e => e.startsWith('t:')), advs: ent.filter(e => e.startsWith('a:')) }
-  }).sort((a, b) => (ORD_GRAV[a.gravidade] ?? 3) - (ORD_GRAV[b.gravidade] ?? 3) || b.procs.size - a.procs.size)
+  }).filter(a => !filtro || procs.some(p => a.procs.has(p.id)))
+    .sort((a, b) => (ORD_GRAV[a.gravidade] ?? 3) - (ORD_GRAV[b.gravidade] ?? 3) || b.procs.size - a.procs.size)
   const advComAlerta = new Set(alertas.flatMap(a => a.advs))
 
   const advs: AdvM[] = nos.filter(n => n.tipo === 'Advogado' && !n.props?.interno).map(n => {
@@ -112,3 +113,19 @@ export function deProcessos(m: Mapa, ids: Iterable<string>, extra: Partial<Desta
   for (const k of Object.keys(extra) as (keyof Destaque)[]) extra[k]!.forEach(v => d[k].add(v))
   return d
 }
+
+/** Onde mais o grupo econômico desta carteira aparece: a outra carteira, a empresa e quantos processos. */
+export interface TambemEm { grupo: GrupoM; cart: CartM; empresa: string; n: number }
+export function tambemEm(m: Mapa, cart: string): TambemEm | null {
+  for (const g of m.grupos) {
+    if (!g.carts.includes(cart) || g.carts.length < 2) continue
+    const outra = g.carts.find(c => c !== cart)!
+    const c = m.carts.find(x => x.id === outra); if (!c) continue
+    const emps = g.empresas.filter(e => e.porCart[outra]).sort((a, b) => b.porCart[outra] - a.porCart[outra])
+    const n = emps.reduce((s, e) => s + e.porCart[outra], 0)
+    return { grupo: g, cart: c, empresa: emps[0]?.nome ?? '', n }
+  }
+  return null
+}
+/** nome curto da carteira para rótulos: "Carteira Alfa Distribuidora" → "Alfa" */
+export const nomeCurto = (nome: string) => nome.replace(/^Carteira\s+/i, '').split(/\s+/)[0] || nome

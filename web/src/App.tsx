@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import AppShell from './components/AppShell'
 
 const LandingPage = lazy(() => import('./pages/landing/LandingPage'))
@@ -15,11 +15,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/app" element={<AppShell />}>
-            <Route index element={<GrafoPage />} />
+            <Route index element={<NovaPage />} />
+            <Route path="mapa" element={<GrafoPage />} />
             <Route path="carteira" element={<CarteiraPage />} />
             <Route path="teses" element={<TesesPage />} />
             <Route path="teses/:tese" element={<TesesPage />} />
-            <Route path="nova" element={<NovaPage />} />
+            <Route path="nova" element={<Navigate to="/app" replace />} />
           </Route>
         </Routes>
       </Suspense>

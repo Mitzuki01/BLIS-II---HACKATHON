@@ -8,10 +8,11 @@ import { EASE, suave, surgir } from '../../lib/motion'
 import Grafo3D, { type Foco } from './Grafo3D'
 import Painel from './Painel'
 import MapaOntologia from './MapaOntologia'
+import { agregar, nomeCurto, tambemEm } from './mapaDados'
 import { CATS_OCULTAS_PADRAO, cnjDe } from './tipos'
 
 type Cena = 'geral' | 'rastreio' | 'litigancia' | 'alto'
-const CENAS: [Cena, string][] = [['geral', 'Visão geral'], ['rastreio', 'Rastreio entre carteiras'], ['litigancia', 'Litigância abusiva'], ['alto', 'Risco alto']]
+const CENAS: [Cena, string][] = [['geral', 'Visão geral'], ['rastreio', 'Rastreio'], ['litigancia', 'Litigância abusiva'], ['alto', 'Risco alto']]
 const FAIXA = 148
 
 interface Resumo { processos: number; alto: number; valor: number; valorAlto: number; divergencias: number }
@@ -39,15 +40,24 @@ function Contador({ valor, fmt = fmtInt }: { valor: number; fmt?: (v: number) =>
     const c = animate(0, valor, { duration: 1.24, ease: EASE, onUpdate: setV })
     return () => c.stop()
   }, [valor, reduz])
-  return <>{fmt(v)}</>
+  return <>{fmt(Math.round(v))}</>
 }
 
 export default function GrafoPage() {
-  const { carteira, abrirProcesso } = useApp()
+  const { carteira, setCarteira, abrirProcesso } = useApp()
   const reduz = !!useReducedMotion()
-  const { dados, erro, carregando } = useApi(() => api.grafo({ carteira, limite: 1000 }), [carteira])
-  const { dados: alertas } = useApi(() => api.alertas(carteira), [carteira])
-  const resumo = useResumo(carteira)
+  // uma carteira por vez: a do seletor global; em "Todas", a escolhida aqui (padrão: a maior)
+  const { dados: lista } = useApi(() => api.carteiras(), [carteira])
+  const carts = useMemo(() => [...(lista ?? [])].sort((a, b) => b.processos - a.processos), [lista])
+  const [local, setLocal] = useState<string | undefined>()
+  const efetiva = carteira ?? (local && carts.some(c => c.id === local) ? local : carts[0]?.id)
+  const trocar = (id: string) => { const k = id.replace(/^c:/, ''); if (carteira) setCarteira(k); else setLocal(k) }
+  const pendente = () => new Promise<never>(() => {})
+  const { dados, erro, carregando } = useApi(() => (efetiva ? api.grafo({ carteira: efetiva, limite: 1000 }) : pendente()), [efetiva])
+  const { dados: alertas } = useApi(() => (efetiva ? api.alertas(efetiva) : pendente()), [efetiva])
+  // o mapa lê o grafo inteiro para saber onde mais o grupo econômico aparece, mas desenha só a carteira atual
+  const { dados: todo } = useApi(() => api.grafo({ limite: 1000 }), [carteira])
+  const resumo = useResumo(efetiva)
 
   const [ocultos, setOcultos] = useState<Set<string>>(new Set())
   const [foco, setFoco] = useState<Foco | null>(null)
@@ -57,7 +67,7 @@ export default function GrafoPage() {
   const [cena, setCena] = useState<Cena>('geral')
   const [modo, setModo] = useState<'mapa' | '3d'>('mapa')
   const mapa = modo === 'mapa'
-  useEffect(() => { setFoco(null); setCena('geral') }, [carteira])
+  useEffect(() => { setFoco(null); setCena('geral') }, [efetiva])
 
   const nos = dados?.nos ?? []
   const arestas = dados?.arestas ?? []
@@ -131,6 +141,13 @@ export default function GrafoPage() {
     if (c === 'alto') { setFoco({ ids: cenas.alto, voo: false }); setResetN(n => n + 1) }
   }
 
+  const agMapa = useMemo(() => (todo && efetiva ? agregar(todo.nos, todo.arestas, alertas ?? [], `c:${efetiva}`) : null), [todo, alertas, efetiva])
+  const dispMapa = {
+    rastreio: !!(agMapa && efetiva && tambemEm(agMapa, `c:${efetiva}`)),
+    litigancia: !!agMapa?.alertas.some(a => a.regra === 'A13' || a.advs.length),
+    alto: !!agMapa?.procs.some(p => p.risco === 'alto'),
+  }
+  const nomeEf = carts.find(c => c.id === efetiva)?.nome
   const pctAlto = resumo && resumo.valor ? Math.round((resumo.valorAlto / resumo.valor) * 100) : 0
   const nAlertas = alertas?.length ?? 0
   const LARG = 340
@@ -138,9 +155,14 @@ export default function GrafoPage() {
   return (
     <div className="moldura" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       {/* mapa da ontologia (padrão) */}
-      {mapa && nos.length > 0 && (
-        <MapaOntologia nos={nos} arestas={arestas} alertas={alertas ?? []} cena={cena} topo={FAIXA} reduz={reduz} abrirProcesso={abrirProcesso} />
-      )}
+      <AnimatePresence mode="wait">
+        {mapa && todo && efetiva && (
+          <motion.div key={efetiva} initial={reduz ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduz ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={reduz ? { duration: 0 } : suave('marco')} style={{ position: 'absolute', inset: 0 }}>
+            <MapaOntologia nos={todo.nos} arestas={todo.arestas} alertas={alertas ?? []} cart={`c:${efetiva}`} cena={cena} topo={FAIXA} reduz={reduz} abrirProcesso={abrirProcesso} trocar={trocar} />
+          </motion.div>
+        )}
+      </AnimatePresence>
       {/* palco 3D */}
       {!mapa && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={suave('lento')} style={{ position: 'absolute', inset: 0 }}>
         {nos.length > 0 && (
@@ -156,11 +178,25 @@ export default function GrafoPage() {
       <div style={{ position: 'absolute', top: 0, left: 0, right: aberto && !mapa ? LARG : 0, height: FAIXA, pointerEvents: 'none', padding: '22px 40px 0', background: 'linear-gradient(180deg, rgba(28,14,27,.94) 0%, rgba(28,14,27,.82) 78%, rgba(28,14,27,0) 100%)', transition: 'right var(--t-lento) var(--ease)', zIndex: 2 }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
-            <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" className="eyebrow" style={{ color: 'var(--champ)', fontSize: 10 }}>
-              Mapa · {carteira ? 'carteira selecionada' : 'todas as carteiras'}
+            <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" style={{ display: 'flex', alignItems: 'center', gap: 14, pointerEvents: 'auto' }}>
+              <span className="eyebrow" style={{ color: 'var(--champ)', fontSize: 10 }}>Mapa · {nomeEf ?? 'carteira'}</span>
+              {!carteira && carts.length > 1 && (
+                <span role="tablist" aria-label="Carteira no mapa" style={{ display: 'inline-flex', border: '1px solid rgba(216,200,214,.14)' }}>
+                  {carts.map(c => {
+                    const sel = c.id === efetiva
+                    return (
+                      <button key={c.id} role="tab" aria-selected={sel} onClick={() => setLocal(c.id)}
+                        style={{ position: 'relative', background: 'transparent', border: 0, color: sel ? 'var(--porc)' : 'var(--gelo-3)', padding: '4px 12px', fontSize: 11.5, letterSpacing: '.04em', transition: 'color var(--t-rapido) var(--ease)' }}>
+                        {sel && <motion.span layoutId="mapa-cart" transition={reduz ? { duration: 0 } : suave('marco')} style={{ position: 'absolute', inset: 0, background: 'rgba(122,75,107,.38)' }} />}
+                        <span style={{ position: 'relative' }}>{nomeCurto(c.nome)}</span>
+                      </button>
+                    )
+                  })}
+                </span>
+              )}
             </motion.div>
             <AnimatePresence mode="wait">
-              <motion.h1 key={`${carteira}-${resumo?.processos}`} variants={surgir} custom={1} initial="oculto" animate="visivel" exit={{ opacity: 0, transition: suave('rapido') }}
+              <motion.h1 key={`${efetiva}-${resumo?.processos}`} variants={surgir} custom={1} initial="oculto" animate="visivel" exit={{ opacity: 0, transition: suave('rapido') }}
                 className="serif" style={{ fontSize: 'clamp(24px, 2.2vw, 32px)', lineHeight: 1.08, letterSpacing: '-.01em', color: 'var(--porc)', margin: '8px 0 0', fontWeight: 400, whiteSpace: 'nowrap' }}>
                 {resumo ? <>{fmtInt(resumo.processos)} processos, <em style={{ color: 'var(--gelo)' }}>{fmtInt(resumo.alto)} em risco alto.</em></> : <span style={{ color: 'var(--gelo-3)' }}>Carregando a carteira…</span>}
               </motion.h1>
@@ -170,7 +206,6 @@ export default function GrafoPage() {
             {[
               { r: 'Valor da causa (ref.)', v: <Contador valor={resumo?.valor ?? 0} fmt={fmtBRLCurto} /> },
               { r: 'Do valor em risco alto', v: <><Contador valor={pctAlto} />%</> },
-              { r: 'Divergem da avaliação', v: <Contador valor={resumo?.divergencias ?? 0} /> },
               { r: 'Indícios Rec. CNJ 159', v: <Contador valor={nAlertas} />, cor: nAlertas ? '#E07A6A' : undefined },
             ].map((k, i) => (
               <motion.div key={k.r} variants={surgir} custom={i + 2} initial="oculto" animate="visivel"
@@ -186,7 +221,9 @@ export default function GrafoPage() {
           <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, marginRight: 6 }}>Destacar</span>
           {CENAS.map(([c, rot], i) => {
             const on = cena === c
-            const indisponivel = (c === 'rastreio' && !cenas.rastreio) || (c === 'litigancia' && !cenas.lit) || (c === 'alto' && !cenas.alto.size)
+            const indisponivel = mapa
+              ? (c === 'rastreio' && !dispMapa.rastreio) || (c === 'litigancia' && !dispMapa.litigancia) || (c === 'alto' && !dispMapa.alto)
+              : (c === 'rastreio' && !cenas.rastreio) || (c === 'litigancia' && !cenas.lit) || (c === 'alto' && !cenas.alto.size)
             return (
               <motion.button key={c} role="tab" aria-selected={on} disabled={indisponivel} onClick={() => irCena(c)}
                 variants={surgir} custom={i + 4} initial="oculto" animate="visivel" whileHover={indisponivel ? undefined : { y: -2 }}
@@ -220,7 +257,7 @@ export default function GrafoPage() {
           )}
         </AnimatePresence>
         <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 10, border: '1px solid var(--linhaE)', padding: '6px 10px' }}>Dados fictícios</span>
-        <span style={{ color: 'var(--gelo-3)', fontSize: 12 }}>{mapa ? 'Clique numa carteira para filtrar; numa tese, para listar os processos' : 'Arraste para girar, role para aproximar, clique num processo para abri-lo'}</span>
+        <span style={{ color: 'var(--gelo-3)', fontSize: 12 }}>{mapa ? 'Clique numa tese para ver os processos' : 'Arraste para girar, role para aproximar, clique num processo para abri-lo'}</span>
       </div>
 
       {/* estados */}

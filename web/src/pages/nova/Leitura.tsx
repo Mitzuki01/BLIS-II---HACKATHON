@@ -273,7 +273,7 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
                 </div>
               </motion.div>
               <motion.div variants={surgir} style={{ display: 'flex', gap: 12, marginTop: 24, flexWrap: 'wrap' }}>
-                <button className="nv-btn nv-claro" onClick={() => irPara('/app')}>Ver no mapa <Seta /></button>
+                <button className="nv-btn nv-claro" onClick={() => irPara('/app/mapa')}>Ver no mapa <Seta /></button>
                 <button className="nv-btn nv-contorno" onClick={() => irPara('/app/carteira')}>Ver carteira</button>
               </motion.div>
               <motion.ul variants={surgir} style={{ display: 'flex', flexWrap: 'wrap', gap: 2, margin: '32px 0 0', padding: 0 }} aria-label="Processos lidos">
