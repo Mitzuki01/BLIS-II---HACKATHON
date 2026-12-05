@@ -52,11 +52,13 @@ function BarraRisco({ r, largura, altura = 6, atraso = 0 }: { r: Contagem; largu
 
 interface Props {
   nos: NoGrafo[]; arestas: ArestaGrafo[]; alertas: any[]; cart: string; cena: CenaMapa; topo: number; reduz: boolean
+  /** celular: colunas empilhadas em lista vertical, sem fitas */
+  movel?: boolean
   abrirProcesso: (cnj: string) => void
   trocar: (cartId: string) => void
 }
 
-export default function MapaOntologia({ nos, arestas, alertas, cart, cena, topo, reduz, abrirProcesso, trocar }: Props) {
+export default function MapaOntologia({ nos, arestas, alertas, cart, cena, topo, reduz, abrirProcesso, trocar, movel }: Props) {
   const [ref, { w: W, h: H }] = useTamanho<HTMLDivElement>()
   const [hover, setHover] = useState<Hover>(null)
   const [dica, setDica] = useState<Dica | null>(null)
@@ -178,6 +180,152 @@ export default function MapaOntologia({ nos, arestas, alertas, cart, cena, topo,
   const TeseAberta = teseAberta ? m.teses.get(teseAberta) : undefined
   const larguraPainel = Math.max(460, L.c3w + 80)
   if (!c) return null
+
+  // ---------------- celular: carteira → teses → outro lado, em lista vertical ----------------
+  if (movel) {
+    const larg = Math.max(160, W - 28)
+    const secao = (rot: ReactNode) => <div className="eyebrow" style={{ color: TXT3, fontSize: 10.5, margin: '6px 0 10px' }}>{rot}</div>
+    const fade = (i: number, o = 1) => (reduz ? { initial: false as const, animate: { opacity: o } } : { initial: { opacity: 0 }, animate: { opacity: o }, transition: suave('base', Math.min(i, 8) * 0.03) })
+    const procsTese = TeseAberta ? m.procs.filter(p => p.tese === TeseAberta.id).sort((a, b) => RISCOS.indexOf(a.risco) - RISCOS.indexOf(b.risco) || b.valor - a.valor) : []
+    return (
+      <div ref={ref} className="mp-movel" style={{ padding: '6px 14px 40px', display: 'flex', flexDirection: 'column', gap: 22, color: TXT }}>
+        <section>
+          {secao('Carteira')}
+          <motion.div {...fade(0)} style={{ ...SUP, padding: '18px 16px', display: 'flex', flexDirection: 'column' }}>
+            <span className="eyebrow" style={{ fontSize: 10, color: TXT3 }}>{c.escritorio}</span>
+            <span className="serif" style={{ fontSize: 30, lineHeight: 1.05, marginTop: 8 }}>{c.curto}</span>
+            <span style={{ fontSize: 14, color: TXT3, marginTop: 4 }}>{c.alvo}</span>
+            <span style={{ display: 'flex', gap: 18, alignItems: 'flex-end', marginTop: 16, flexWrap: 'wrap' }}>
+              {([['processos', fmtInt(c.n)], ['valor da causa', fmtBRLCurto(c.valor)], ['risco alto', fmtInt(c.risco.alto)]] as [string, string][]).map(([r, v], j) => (
+                <span key={j} style={{ display: 'grid', gap: 2 }}>
+                  <span className="serif" style={{ fontSize: 24, color: j === 2 && c.risco.alto ? '#EAA597' : TXT, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{v}</span>
+                  <span className="eyebrow" style={{ fontSize: 9.5, color: TXT3, whiteSpace: 'nowrap', letterSpacing: '.12em' }}>{r}</span>
+                </span>
+              ))}
+            </span>
+            <span style={{ marginTop: 14 }}><BarraRisco r={c.risco} largura={larg - 34} altura={3} /></span>
+          </motion.div>
+          {tb && (
+            <button onClick={() => trocar(tb.cart.id)}
+              style={{ display: 'block', width: '100%', marginTop: 10, textAlign: 'left', padding: '14px 16px', color: TXT, minHeight: 48,
+                background: tbAceso ? 'var(--champ-fill)' : 'transparent', border: `1px solid ${tbAceso ? 'var(--champ-borda)' : 'rgba(210,190,140,.22)'}` }}>
+              <span className="eyebrow" style={{ fontSize: 9.5, color: CHAMP }}>Também aparece em</span>
+              <span style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 6 }}>
+                <span className="serif" style={{ fontSize: 22 }}>Carteira {nomeCurto(tb.cart.nome)}</span>
+                <span aria-hidden style={{ color: CHAMP, fontSize: 15 }}>→</span>
+              </span>
+              <span style={{ display: 'block', fontSize: 14, color: TXT2, marginTop: 4 }}>{semMatriz(tb.empresa)}, {fmtInt(tb.n)} processos</span>
+              <span className="mono" style={{ display: 'block', fontSize: 11, color: TXT3, marginTop: 6 }}>grupo {tb.grupo.raiz}</span>
+            </button>
+          )}
+          {legenda && (
+            <div style={{ marginTop: 14, borderTop: `1px solid ${legenda.cor}`, paddingTop: 10, fontSize: 14.5, lineHeight: 1.55, color: TXT2 }}>
+              <div className="eyebrow" style={{ fontSize: 9.5, color: legenda.cor, marginBottom: 6 }}>{legenda.titulo}</div>
+              {legenda.texto}
+            </div>
+          )}
+        </section>
+
+        <section>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            {secao('Teses')}
+            <span style={{ display: 'flex', gap: 10 }}>
+              {(['alto', 'medio', 'baixo'] as RiscoK[]).map(k => (
+                <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, color: TXT3 }}>
+                  <span style={{ width: 6, height: 6, background: COR_RISCO[k], opacity: k === 'alto' ? 0.9 : 0.55 }} />{RISCO_CURTO[k]}
+                </span>
+              ))}
+            </span>
+          </div>
+          {m.depts.map(d => (
+            <div key={d.nome} style={{ marginBottom: 10 }}>
+              <div className="eyebrow" style={{ fontSize: 9.5, color: TXT3, padding: '8px 0 6px', borderBottom: '1px solid rgba(216,200,214,.08)' }}>{d.nome}</div>
+              {d.teses.map((t, i) => (
+                <motion.button key={t.id} {...fade(i, on('teses', t.id) ? 1 : ESMAECIDO)} onClick={() => setTeseAberta(t.id)}
+                  style={{ width: '100%', minHeight: 52, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', columnGap: 12, rowGap: 6, alignItems: 'center',
+                    padding: '10px 4px 10px 10px', background: 'transparent', border: 0, borderBottom: '1px solid rgba(216,200,214,.06)', color: TXT, textAlign: 'left' }}>
+                  <span style={{ fontSize: 15, lineHeight: 1.3 }}>{t.nome}</span>
+                  <span className="serif" style={{ gridRow: '1 / 3', gridColumn: 2, fontSize: 20, fontVariantNumeric: 'tabular-nums' }}>{fmtInt(t.n)}</span>
+                  <BarraRisco r={t.risco} largura={Math.max(4, (t.n / m.maxTese) * Math.min(220, larg - 80))} altura={4} />
+                </motion.button>
+              ))}
+            </div>
+          ))}
+        </section>
+
+        {advsTop.length > 0 && (
+          <section>
+            {secao('Advogados da parte contrária')}
+            {advsTop.map(a => (
+              <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 44, borderBottom: '1px solid rgba(216,200,214,.06)', opacity: opa('advs', a.id) }}>
+                {a.alerta && <span aria-hidden style={{ width: 6, height: 6, borderRadius: '50%', background: ALERTA, flex: 'none' }} />}
+                <span style={{ flex: 1, minWidth: 0, fontSize: 15, color: a.alerta ? '#F0C2B8' : TXT2 }}>{a.nome}</span>
+                <span className="mono" style={{ width: 26, textAlign: 'right', fontSize: 13, color: TXT2 }}>{fmtInt(a.n)}</span>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {m.alertas.length > 0 && (
+          <section>
+            {secao(<>Indícios Rec. CNJ 159 <span style={{ color: ALERTA }}>· {fmtInt(m.alertas.length)}</span></>)}
+            <div style={{ display: 'grid', gap: 8 }}>
+              {m.alertas.map(a => {
+                const cor = a.gravidade === 'alta' ? ALERTA : a.gravidade === 'media' ? CHAMP : 'rgba(216,200,214,.3)'
+                const t = a.teses[0]
+                const abre = !!(t && m.teses.get(t)?.n)
+                return (
+                  <button key={a.id} disabled={!abre} onClick={() => abre && setTeseAberta(t)}
+                    style={{ ...SUP, borderLeft: `2px solid ${cor}`, padding: '10px 14px', minHeight: 48, textAlign: 'left', color: TXT, opacity: opa('alertas', a.id), cursor: abre ? 'pointer' : 'default' }}>
+                    <span className="mono" style={{ display: 'block', fontSize: 11, color: a.gravidade === 'alta' ? ALERTA : TXT3 }}>{a.regra} · {fmtInt(a.procs.size)} proc.</span>
+                    <span style={{ display: 'block', fontSize: 14.5, lineHeight: 1.4, color: TXT2, marginTop: 4 }}>{tituloAlerta(a.titulo, m)}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* processos da tese: tela cheia */}
+        <AnimatePresence>
+          {TeseAberta && (
+            <motion.div key="painel" role="dialog" aria-modal aria-label={TeseAberta.nome} className="escuro"
+              initial={reduz ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={reduz ? { opacity: 0 } : { opacity: 0, y: 24 }} transition={suave('base')}
+              style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'var(--sup-2)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ padding: '10px 14px 14px', borderBottom: '1px solid rgba(216,200,214,.1)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                  <span className="eyebrow" style={{ fontSize: 10, color: TXT3 }}>{TeseAberta.dept}{TeseAberta.tribunal ? ` · ${TeseAberta.tribunal}` : ''} · {c.curto}</span>
+                  <button onClick={() => setTeseAberta(null)} aria-label="Fechar"
+                    style={{ width: 44, height: 44, flex: 'none', background: 'transparent', border: '1px solid var(--linhaE)', color: TXT, fontSize: 20, lineHeight: 1 }}>×</button>
+                </div>
+                <div className="serif" style={{ fontSize: 26, color: TXT, marginTop: 4, lineHeight: 1.1 }}>{TeseAberta.nome}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', marginTop: 8, fontSize: 14, color: TXT2 }}>
+                  <span><b style={{ fontWeight: 500, color: TXT }}>{fmtInt(TeseAberta.n)}</b> processos</span>
+                  <span><b style={{ fontWeight: 500, color: TXT }}>{fmtBRLCurto(TeseAberta.valor)}</b> valor da causa (ref.)</span>
+                </div>
+                <div style={{ marginTop: 10 }}><BarraRisco r={TeseAberta.risco} largura={larg} altura={4} /></div>
+                <div className="mono" style={{ fontSize: 11, color: TXT3, marginTop: 6 }}>{riscoTexto(TeseAberta.risco)}</div>
+              </div>
+              <div style={{ overflowY: 'auto', flex: 1, padding: '4px 14px 24px' }}>
+                {procsTese.map(p => (
+                  <button key={p.id} onClick={() => abrirProcesso(p.cnj)}
+                    style={{ width: '100%', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '4px 12px', alignItems: 'center', padding: '12px 2px', minHeight: 52, background: 'transparent', border: 0, borderBottom: '1px solid rgba(216,200,214,.06)', textAlign: 'left', color: TXT }}>
+                    <span className="mono" style={{ fontSize: 13, color: TXT }}>{p.cnj}</span>
+                    <span style={{ fontSize: 14, color: TXT2, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{fmtBRL(p.valor)}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: TXT2 }}>
+                      <span style={{ width: 7, height: 7, borderRadius: '50%', background: p.risco === 'nao_estimavel' ? 'transparent' : COR_RISCO[p.risco as RiscoK], border: `1.5px solid ${p.risco === 'nao_estimavel' ? 'rgba(216,200,214,.5)' : COR_RISCO[p.risco]}` }} />
+                      {p.risco === 'nao_estimavel' ? 'Não estimável' : `Risco ${RISCO_CURTO[p.risco]}`}
+                    </span>
+                    {p.diverge ? <span style={{ color: CHAMP, fontSize: 12, textAlign: 'right' }}>diverge da avaliação</span> : <span />}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    )
+  }
 
   return (
     <div ref={ref} style={{ position: 'absolute', inset: 0, overflow: 'hidden' }} onPointerLeave={sair}>

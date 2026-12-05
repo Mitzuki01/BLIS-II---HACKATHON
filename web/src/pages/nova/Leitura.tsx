@@ -170,7 +170,9 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
       })
     }
 
-    if (ev.etapa !== 'fim') {
+    // planilha sem autos: "0 documentos lidos, 0 páginas" é ruído no diário
+    const semDocumentos = ev.etapa === 'leitura' && /^0 documento\(s\)/.test(ev.mensagem)
+    if (ev.etapa !== 'fim' && !semDocumentos) {
       seq.current += 1
       const linha: Linha = { id: seq.current, etapa: ev.etapa, texto: mensagemLegivel(ev.etapa, ev.mensagem), cnj: ehTmp(ev.processo) ? null : ev.processo }
       setDiario(d => [linha, ...d].slice(0, 14))
@@ -325,16 +327,14 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
         </div>
         <div style={{ position: 'relative', flex: 1, minHeight: 360 }}>
         <ol style={{ listStyle: 'none', margin: 0, padding: 0, overflow: 'hidden', position: 'absolute', inset: 0, WebkitMaskImage: 'linear-gradient(to bottom, #000 80%, transparent)', maskImage: 'linear-gradient(to bottom, #000 80%, transparent)' }}>
-          <AnimatePresence initial={false}>
-            {diario.map((l, i) => (
-              <motion.li key={l.id} layout initial={{ opacity: 0, y: -14 }} animate={{ opacity: i === 0 ? 1 : Math.max(0.35, 1 - i * 0.06), y: 0 }} exit={{ opacity: 0 }} transition={suave('marco')}
-                style={{ padding: '11px 0', borderBottom: '1px solid var(--linhaE)' }}>
+          {diario.map((l, i) => (
+              <motion.li key={l.id} initial={reduz ? false : { opacity: 0 }} animate={{ opacity: i === 0 ? 1 : Math.max(0.35, 1 - i * 0.06) }} transition={suave('marco')}
+                style={{ position: 'relative', display: 'block', padding: '11px 0', borderBottom: '1px solid var(--linhaE)' }}>
                 <span className="eyebrow" style={{ display: 'block', fontSize: 9.5, color: i === 0 ? 'var(--champ)' : 'var(--gelo-3)', marginBottom: 4 }}>{VERBO[l.etapa] ?? l.etapa}</span>
                 <span style={{ fontSize: 13, lineHeight: 1.45, color: i === 0 ? 'var(--porc)' : 'var(--gelo)', wordBreak: 'break-word' }}>{l.texto}</span>
                 {l.cnj && <span className="mono" style={{ display: 'block', marginTop: 3, fontSize: 11.5, color: 'var(--champ)' }}>{l.cnj}</span>}
               </motion.li>
             ))}
-          </AnimatePresence>
           {!diario.length && estado === 'lendo' && <li style={{ fontSize: 13, color: 'var(--gelo-3)' }}>Aguardando o servidor…</li>}
         </ol>
         </div>

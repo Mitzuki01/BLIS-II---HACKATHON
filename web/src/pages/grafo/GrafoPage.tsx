@@ -3,6 +3,7 @@ import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react
 import { api, type NoGrafo } from '../../lib/api'
 import { useApp } from '../../lib/contexto'
 import { useApi } from '../../lib/useApi'
+import { useMovel } from '../../lib/useMovel'
 import { fmtBRLCurto, fmtInt } from '../../lib/format'
 import { EASE, suave, surgir } from '../../lib/motion'
 import Grafo3D, { type Foco } from './Grafo3D'
@@ -66,7 +67,9 @@ export default function GrafoPage() {
   const [catsOcultas, setCatsOcultas] = useState<Set<string>>(new Set(CATS_OCULTAS_PADRAO))
   const [cena, setCena] = useState<Cena>('geral')
   const [modo, setModo] = useState<'mapa' | '3d'>('mapa')
-  const mapa = modo === 'mapa'
+  const sem3d = useMovel() // no celular o 3D não é utilizável: só o mapa
+  const mapa = modo === 'mapa' || sem3d
+  const movel = useMovel('(max-width: 1023px)') && mapa // celular e tablet: mapa empilhado em lista
   useEffect(() => { setFoco(null); setCena('geral') }, [efetiva])
 
   const nos = dados?.nos ?? []
@@ -153,13 +156,13 @@ export default function GrafoPage() {
   const LARG = 340
 
   return (
-    <div className="moldura" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+    <div className={`moldura gp${movel ? ' gp-movel' : ''}`} style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       {/* mapa da ontologia (padrão) */}
       <AnimatePresence mode="wait">
         {mapa && todo && efetiva && (
           <motion.div key={efetiva} initial={reduz ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduz ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={reduz ? { duration: 0 } : suave('marco')} style={{ position: 'absolute', inset: 0 }}>
-            <MapaOntologia nos={todo.nos} arestas={todo.arestas} alertas={alertas ?? []} cart={`c:${efetiva}`} cena={cena} topo={FAIXA} reduz={reduz} abrirProcesso={abrirProcesso} trocar={trocar} />
+            transition={reduz ? { duration: 0 } : suave('marco')} className="gp-mapa" style={{ position: 'absolute', inset: 0 }}>
+            <MapaOntologia movel={movel} nos={todo.nos} arestas={todo.arestas} alertas={alertas ?? []} cart={`c:${efetiva}`} cena={cena} topo={FAIXA} reduz={reduz} abrirProcesso={abrirProcesso} trocar={trocar} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -172,10 +175,10 @@ export default function GrafoPage() {
       </motion.div>}
 
       {/* vinheta inferior para o rodapé respirar */}
-      <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(0deg, rgba(28,14,27,.6) 0%, rgba(28,14,27,0) 18%)' }} />
+      <div aria-hidden className="gp-vinheta" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(0deg, rgba(28,14,27,.6) 0%, rgba(28,14,27,0) 18%)' }} />
 
       {/* faixa de título, indicadores e cenas: veludo translúcido, não cobre os nós */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: aberto && !mapa ? LARG : 0, height: FAIXA, pointerEvents: 'none', padding: '22px 40px 0', background: 'linear-gradient(180deg, rgba(28,14,27,.94) 0%, rgba(28,14,27,.82) 78%, rgba(28,14,27,0) 100%)', transition: 'right var(--t-lento) var(--ease)', zIndex: 2 }}>
+      <div className="gp-faixa" style={{ position: 'absolute', top: 0, left: 0, right: aberto && !mapa ? LARG : 0, height: FAIXA, pointerEvents: 'none', padding: '22px 40px 0', background: 'linear-gradient(180deg, rgba(28,14,27,.94) 0%, rgba(28,14,27,.82) 78%, rgba(28,14,27,0) 100%)', transition: 'right var(--t-lento) var(--ease)', zIndex: 2 }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
             <motion.div variants={surgir} custom={0} initial="oculto" animate="visivel" style={{ display: 'flex', alignItems: 'center', gap: 14, pointerEvents: 'auto' }}>
@@ -197,12 +200,12 @@ export default function GrafoPage() {
             </motion.div>
             <AnimatePresence mode="wait">
               <motion.h1 key={`${efetiva}-${resumo?.processos}`} variants={surgir} custom={1} initial="oculto" animate="visivel" exit={{ opacity: 0, transition: suave('rapido') }}
-                className="serif" style={{ fontSize: 'clamp(24px, 2.2vw, 32px)', lineHeight: 1.08, letterSpacing: '-.01em', color: 'var(--porc)', margin: '8px 0 0', fontWeight: 400, whiteSpace: 'nowrap' }}>
+                className="serif gp-titulo" style={{ fontSize: 'clamp(24px, 2.2vw, 32px)', lineHeight: 1.08, letterSpacing: '-.01em', color: 'var(--porc)', margin: '8px 0 0', fontWeight: 400, whiteSpace: 'nowrap' }}>
                 {resumo ? <>{fmtInt(resumo.processos)} processos, <em style={{ color: 'var(--gelo)' }}>{fmtInt(resumo.alto)} em risco alto.</em></> : <span style={{ color: 'var(--gelo-3)' }}>Carregando a carteira…</span>}
               </motion.h1>
             </AnimatePresence>
           </div>
-          <div style={{ display: 'flex', gap: 0 }}>
+          <div className="gp-kpis" style={{ display: 'flex', gap: 0 }}>
             {[
               { r: 'Valor da causa (ref.)', v: <Contador valor={resumo?.valor ?? 0} fmt={fmtBRLCurto} /> },
               { r: 'Do valor em risco alto', v: <><Contador valor={pctAlto} />%</> },
@@ -217,7 +220,7 @@ export default function GrafoPage() {
           </div>
         </div>
         {/* cenas da história */}
-        <div role="tablist" aria-label="Destaques" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center', pointerEvents: 'auto' }}>
+        <div role="tablist" aria-label="Destaques" className="gp-cenas" style={{ display: 'flex', gap: 8, marginTop: 16, alignItems: 'center', pointerEvents: 'auto' }}>
           <span className="eyebrow" style={{ color: 'var(--gelo-3)', fontSize: 9.5, marginRight: 6 }}>Destacar</span>
           {CENAS.map(([c, rot], i) => {
             const on = cena === c
@@ -234,7 +237,7 @@ export default function GrafoPage() {
             )
           })}
           <span style={{ flex: 1 }} />
-          <span role="group" aria-label="Modo de visualização" style={{ display: 'inline-flex', border: '1px solid rgba(216,200,214,.14)' }}>
+          <span role="group" aria-label="Modo de visualização" className="gp-modo" style={{ display: 'inline-flex', border: '1px solid rgba(216,200,214,.14)' }}>
             {([['mapa', 'Mapa'], ['3d', 'Grafo 3D']] as const).map(([m, rot]) => (
               <button key={m} aria-pressed={modo === m} onClick={() => { setModo(m); setFoco(null); setCena('geral') }}
                 style={{ background: modo === m ? 'rgba(122,75,107,.38)' : 'transparent', border: 0, color: modo === m ? 'var(--porc)' : 'var(--gelo-3)', padding: '6px 12px', fontSize: 11.5, letterSpacing: '.04em', transition: 'background var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease)' }}>
@@ -246,7 +249,7 @@ export default function GrafoPage() {
       </div>
 
       {/* rodapé esquerdo: ver tudo + selo */}
-      <div style={{ position: 'absolute', left: 48, bottom: 32, display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div className="gp-rodape" style={{ position: 'absolute', left: 48, bottom: 32, display: 'flex', alignItems: 'center', gap: 16 }}>
         <AnimatePresence>
           {foco && !mapa && (
             <motion.button key="ver" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={suave('base')}

@@ -67,12 +67,12 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
     <>
       <motion.div key="veu" onClick={onFechar} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={suave('base')}
         style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(28,14,27,.52)', backdropFilter: 'blur(2px)' }} />
-      <motion.aside key="painel" className="escuro" role="dialog" aria-modal aria-label={`Aprofundamento do processo ${cnj}`}
+      <motion.aside key="painel" className="escuro pp-painel" role="dialog" aria-modal aria-label={`Aprofundamento do processo ${cnj}`}
         initial={reduz ? { opacity: 0 } : { opacity: 0, x: 48 }} animate={{ opacity: 1, x: 0 }} exit={reduz ? { opacity: 0 } : { opacity: 0, x: 48 }} transition={reduz ? { duration: 0.01 } : suave('marco')}
         style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(720px, 100vw)', zIndex: 51, background: 'var(--veludo)', borderLeft: '1px solid var(--hair)', boxShadow: '-24px 0 60px rgba(10,4,10,.4)', display: 'flex', flexDirection: 'column' }}>
         <div ref={rolagem} className="pp-rolagem" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
           {/* ---------- moldura: cabeçalho + resumo ---------- */}
-          <header className="moldura" style={{ padding: '22px 36px 32px' }}>
+          <header className="moldura pp-cab" style={{ padding: '22px 36px 32px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Rotulo cor="var(--champ)">Processo</Rotulo>
               {idx >= 0 && <span className="mono" style={{ fontSize: 11, color: 'var(--gelo-3)', marginLeft: 10 }}>{idx + 1} de {ids.length}</span>}
@@ -90,7 +90,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={cnj} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={suave('base')}>
-                <h2 className="mono" style={{ margin: '18px 0 10px', fontSize: 30, fontWeight: 400, letterSpacing: '.01em', color: 'var(--porc)' }}>{cnj}</h2>
+                <h2 className="mono pp-cnj" style={{ margin: '18px 0 10px', fontSize: 30, fontWeight: 400, letterSpacing: '.01em', color: 'var(--porc)' }}>{cnj}</h2>
                 {p ? (
                   <>
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 0', fontSize: 13.5, color: 'var(--gelo-2)' }}>
@@ -127,7 +127,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
           </header>
 
           {/* ---------- abas ---------- */}
-          <nav role="tablist" style={{ position: 'sticky', top: 0, zIndex: 2, display: 'flex', gap: 28, padding: '0 36px', background: 'rgba(28,14,27,.82)', backdropFilter: 'blur(10px)', borderBottom: '1px solid var(--linha)' }}>
+          <nav role="tablist" className="pp-abas" style={{ position: 'sticky', top: 0, zIndex: 2, display: 'flex', gap: 28, padding: '0 36px', background: 'rgba(28,14,27,.82)', backdropFilter: 'blur(10px)', borderBottom: '1px solid var(--linha)' }}>
             {ABAS.map(a => (
               <button key={a} role="tab" aria-selected={aba === a} className="pp-aba" onClick={() => setAba(a)}>
                 {a}
@@ -138,7 +138,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
             ))}
           </nav>
 
-          <div style={{ padding: '32px 36px 24px', minHeight: 420 }}>
+          <div className="pp-corpo" style={{ padding: '32px 36px 24px', minHeight: 420 }}>
             {!p || risco.carregando ? (
               <div style={{ display: 'grid', gap: 14 }}>
                 <Esqueleto w={180} h={11} /><Esqueleto h={150} /><Esqueleto w="60%" h={14} /><Esqueleto w="85%" h={14} /><Esqueleto h={90} />
@@ -158,7 +158,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
 
           {/* ---------- rodapé: lacunas e avisos ---------- */}
           {(rodape.lacunas.length > 0 || rodape.avisos.length > 0) && (
-            <footer style={{ margin: '0 36px', padding: '18px 0 30px', borderTop: '1px solid var(--linha)', display: 'grid', gap: 8 }}>
+            <footer className="pp-rodape" style={{ margin: '0 36px', padding: '18px 0 30px', borderTop: '1px solid var(--linha)', display: 'grid', gap: 8 }}>
               {rodape.lacunas.map(l => (
                 <div key={l} style={{ display: 'flex', gap: 10, fontSize: 12, color: 'var(--tinta-2)' }}>
                   <span className="eyebrow" style={{ fontSize: 9.5, color: 'var(--rm)', minWidth: 52 }}>Lacuna</span>{l}
@@ -191,7 +191,7 @@ function Resumo({ p, resumoTese }: { p: Processo; resumoTese?: string }) {
         {base && <>{base}. </>}<em style={{ color: 'var(--champ)' }}>{leitura}</em>
       </motion.p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: 36, alignItems: 'end', marginTop: 26 }}>
+      <div className="pp-resumo-grade" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: 36, alignItems: 'end', marginTop: 26 }}>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={suave('marco', 0.12)}>
           {estimavel ? <ArcGauge valor={p.exito_baliza} rotulo="Êxito estimado" cor={corArco} tamanho={170} /> : (
             <div style={{ width: 200 }}>
