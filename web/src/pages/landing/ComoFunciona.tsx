@@ -68,7 +68,7 @@ function Visual({ i }: { i: number }) {
 
 const mono: React.CSSProperties = { fontFamily: 'var(--mono)', fontSize: 12 }
 const Linha = ({ i, children, style }: { i: number; children: React.ReactNode; style?: React.CSSProperties }) => (
-  <motion.div variants={surgir} custom={i} initial="oculto" whileInView="visivel" viewport={{ once: false, amount: 0.2 }} style={style}>{children}</motion.div>
+  <motion.div variants={surgir} custom={i} initial="oculto" whileInView="visivel" viewport={{ once: true, amount: 0.2 }} style={style}>{children}</motion.div>
 )
 
 function VIngestao() {

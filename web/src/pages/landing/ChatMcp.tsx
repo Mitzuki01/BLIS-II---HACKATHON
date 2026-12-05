@@ -42,10 +42,9 @@ export default function ChatMcp() {
   return (
     <div ref={ref} className="lp-chat">
       <div className="barra">
-        <span style={{ display: 'flex', gap: 6 }}>{[0, 1, 2].map(i => <i key={i} style={{ width: 8, height: 8, border: '1px solid var(--gelo-3)', display: 'inline-block' }} />)}</span>
-        <span style={{ fontSize: 13, color: 'var(--gelo-2)', marginLeft: 8 }}>Chat de IA</span>
-        <span className="eyebrow" style={{ marginLeft: 'auto', color: 'var(--gelo-3)', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-          <i style={{ width: 6, height: 6, background: 'var(--rbE)', display: 'inline-block' }} />Conector Baliza · carteira de exemplo
+        <span style={{ fontSize: 13, color: 'var(--gelo-2)' }}>Chat de IA</span>
+        <span className="eyebrow" style={{ marginLeft: 'auto', color: 'var(--gelo-3)', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+          <i style={{ width: 6, height: 6, background: 'var(--rbE)', display: 'inline-block', flex: 'none' }} />Conector Baliza
         </span>
       </div>
       <div className="corpo" aria-live="polite">
