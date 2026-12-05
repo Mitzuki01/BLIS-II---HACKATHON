@@ -18,3 +18,4 @@ data/processado/
 .venv/
 *.egg-info/
 requirements-local.txt
+.claude/
