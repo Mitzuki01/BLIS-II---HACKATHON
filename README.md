@@ -47,3 +47,4 @@ backend/     Spring Boot — CerebroService lê _indice.json; ApiController exp�
 frontend/    React + Vite (build → backend/.../static/)
 docs/        especificação 00–08
 ```
+# BLIS-II---HACKATHON
