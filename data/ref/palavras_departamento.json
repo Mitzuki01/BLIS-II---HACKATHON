@@ -34,8 +34,6 @@
       "planos de saúde",
       "cobrança indevida",
       "dano moral ao consumidor",
-      "busca e apreensão",
-      "alienação fiduciária",
       "revisional",
       "revisão contratual",
       "contrato bancário",
@@ -82,7 +80,9 @@
       "inadimplemento contratual",
       "obrigação de pagar",
       "embargos à execução",
-      "embargos de terceiro"
+      "embargos de terceiro",
+      "busca e apreensão",
+      "alienação fiduciária"
     ],
     "Tributário": [
       "icms",

@@ -385,7 +385,7 @@ def test_planilha_tese_nova_estimada_pelo_departamento():
 
     def linha(n):
         return ProcessoBruto(fonte="planilha", cnj=cnj_valido_ficticio(n), linha_planilha=n,
-                             assuntos=[Assunto(nome="Busca e apreensão de veículo")], valor_causa=30000.0)
+                             assuntos=[Assunto(nome="Revisional de contrato bancário")], valor_causa=30000.0)
 
     eventos: list[EventoJob] = []
     novas: list[Tese] = []
