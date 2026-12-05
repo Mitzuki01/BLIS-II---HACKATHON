@@ -12,13 +12,9 @@ from typing import Optional
 from baliza.contracts import (
     ArestaGrafo, Envelope, FonteRef, Grafo, Match, NoGrafo, Processo, Tese,
 )
-from baliza.services import seed
+from baliza.services import matching, seed
 
 AVISO_FICTICIO = "Dados fictícios. Valor da causa é referência, não perda esperada nem provisão."
-
-# estado mutável de demo (matching/aceite) — C5 move para o grafo
-_MATCHES: dict[tuple[str, str], Match] = {}
-
 
 def _dados():
     return seed.carregar()
@@ -184,37 +180,50 @@ def lacunas(carteira: Optional[str] = None) -> Envelope:
     return _env(out)
 
 
-# ---------------------------------------------------------------- advogados e matching (C5 substitui)
+# ---------------------------------------------------------------- advogados e matching (C5)
+AVISO_MATCHING = "Habilidade = resultado acima do esperado, ajustado pela dificuldade do caso. Sugestão não é aceite."
+
+
+def _oab(oab: str) -> str:
+    return (oab or "").upper().replace("/", "").replace(" ", "")
+
+
 def perfil_advogado(oab: str) -> Envelope:
     advs = {a.oab: a for a in _dados()[2]}
-    a = advs.get(oab.upper().replace("/", "").replace(" ", ""))
+    a = advs.get(_oab(oab))
     if not a:
         return _env(None, avisos=[f"Advogado {oab} não encontrado (seed de advogados ainda não carregada?)."])
-    return _env({"oab": a.oab, "nome": a.nome, "casos": len(a.historico), "departamentos": a.departamentos},
-                avisos=["Ganhabilidade ainda não calculada (C5)."])
+    p = matching.perfil(a).model_dump()
+    p["departamentos"] = a.departamentos
+    p["taxa_bruta"] = round(matching.taxa_bruta(a), 4)
+    p["capacidade"] = a.capacidade
+    return _env(p, avisos=[AVISO_FICTICIO, AVISO_MATCHING])
 
 
 def sugerir_advogados(cnj: str, limite: int = 3) -> Envelope:
-    return _env([], avisos=["Matching ainda não implementado (C5)."])
+    alvo = _digitos(cnj)
+    p = next((x for x in _processos() if _digitos(x.id) == alvo), None)
+    if not p:
+        return _env([], avisos=[f"Processo {cnj} não está em nenhuma carteira carregada."])
+    advs = _dados()[2]
+    if not advs:
+        return _env([], avisos=["Seed de advogados ainda não carregada."])
+    nomes = {t.id: t.nome for t in _dados()[1]}
+    ms = matching.sugerir(p, advs, limite, nomes)
+    return _env([m.model_dump() for m in ms], avisos=[AVISO_FICTICIO, AVISO_MATCHING])
 
 
 def meus_casos(oab: str) -> Envelope:
-    ms = [m.model_dump() for (c, o), m in _MATCHES.items() if o == oab]
-    return _env(ms)
+    matching.gerar_sugestoes_carteira()
+    return _env(matching.meus_casos(_oab(oab), _processos()))
 
 
 def aceitar_caso(cnj: str, oab: str) -> Envelope:
-    m = _MATCHES.get((cnj, oab)) or Match(cnj=cnj, oab=oab, score=0, motivo="aceite direto")
-    m.status = "aceito"
-    _MATCHES[(cnj, oab)] = m
-    return _env(m.model_dump())
+    return _env(matching.aceitar(cnj, _oab(oab)).model_dump())
 
 
 def recusar_caso(cnj: str, oab: str, motivo: str = "") -> Envelope:
-    m = _MATCHES.get((cnj, oab)) or Match(cnj=cnj, oab=oab, score=0, motivo=motivo)
-    m.status = "recusado"
-    _MATCHES[(cnj, oab)] = m
-    return _env(m.model_dump())
+    return _env(matching.recusar(cnj, _oab(oab), motivo).model_dump())
 
 
 # ---------------------------------------------------------------- grafo, rastreio, alertas (C2 substitui)
