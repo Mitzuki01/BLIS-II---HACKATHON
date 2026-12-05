@@ -1,7 +1,13 @@
 """Camada de serviços: o que a plataforma faz. API REST e MCP chamam SÓ estas funções.
 
-C1: implementação em memória sobre a seed. C2/C3 trocam o miolo por Neo4j mantendo as assinaturas.
 Toda função devolve um Envelope (docs/06): {dados, fontes, avisos, lacunas, atualizado_em}.
+
+Backends (decisão C3): carteiras, processos, teses, departamentos e lacunas são lidos SEMPRE do modelo em
+memória = seed + carteiras adicionadas em runtime (services/estado, alimentado por upload e importar_processo),
+inclusive com BALIZA_BACKEND=neo4j. Com neo4j, o grafo (grafo 3D, rastreio entre carteiras, alertas Rec. CNJ 159)
+vem do Neo4j via graph/queries, e o matching é espelhado lá (SUGERIDO_PARA/ACEITO_POR). Toda carteira nova é
+gravada nos dois lugares (services/ingestao → graph/carga.carregar_carteira), então as leituras ficam coerentes
+sem reescrever as consultas tabulares em Cypher.
 """
 from __future__ import annotations
 
@@ -185,7 +191,7 @@ AVISO_MATCHING = "Habilidade = resultado acima do esperado, ajustado pela dificu
 
 
 def _oab(oab: str) -> str:
-    return (oab or "").upper().replace("/", "").replace(" ", "")
+    return matching.norm_oab(oab)
 
 
 def perfil_advogado(oab: str) -> Envelope:
@@ -254,3 +260,27 @@ def alertas_litigancia(carteira: Optional[str] = None) -> Envelope:
     return _env([a.model_dump() for a in als],
                 fontes=[FonteRef(ref="Recomendação CNJ 159/2024, Anexo A (itens 6, 7, 13 e 16)")],
                 avisos=[AVISO_FICTICIO, "Alertas são indícios para revisão, não prova de litigância abusiva."])
+
+
+# ---------------------------------------------------------------- ingestão ao vivo (upload, importação, jobs)
+def status_importacao(job_id: str) -> Envelope:
+    from baliza.services import estado
+
+    j = estado.job(job_id)
+    if not j:
+        return _env(None, avisos=[f"Job {job_id} não encontrado."])
+    return _env(j.resumo(), avisos=[j.erro] if j.erro else [AVISO_FICTICIO])
+
+
+def importar_processo(cnj: str, fonte: str = "datajud") -> Envelope:
+    from baliza.services import ingestao
+
+    j, p = ingestao.importar_processo(cnj, fonte)
+    if p is None:
+        return _env({"job": j.resumo()}, avisos=[f"Não foi possível importar {cnj}: {j.erro}"])
+    resumo = p.model_dump(include={"id", "carteira_id", "tese", "departamento", "tribunal", "comarca", "valor_causa",
+                                   "exito_baliza", "risco_comprador", "nao_estimavel_motivo", "lacunas"})
+    fontes = [FonteRef(ref=c.fonte, trecho=c.trecho) for c in p.campos.values() if c.fonte]
+    return _env({"processo": resumo, "job": j.resumo()}, fontes=fontes, lacunas=p.lacunas,
+                avisos=[f"Processo adicionado à carteira '{ingestao.CARTEIRA_IMPORTADOS}'.",
+                        "Valor da causa é referência, não perda esperada nem provisão."])

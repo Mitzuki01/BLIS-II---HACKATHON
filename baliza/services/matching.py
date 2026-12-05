@@ -23,12 +23,14 @@ cada caso pela dificuldade, para que casos difíceis pesem mais:
     ganhabilidade = Σ dificuldade·resíduo / (Σ dificuldade + k)
 
 Matching ≠ aceite: sugerir nunca marca "aceito"; só aceitar_caso faz isso.
-Estado em memória; se BALIZA_BACKEND=neo4j e baliza.graph.driver existir, espelha no grafo
-(SUGERIDO_PARA / ATUA_EM), sem quebrar se o grafo falhar.
+Estado em memória (fonte da verdade para a API); se BALIZA_BACKEND=neo4j, espelha no grafo conforme
+graph/schema.cypher: (Processo {cnj: 20 dígitos})-[:SUGERIDO_PARA {score, motivo, status}]->(Advogado {oab})
+e, no aceite, também (Processo)-[:ACEITO_POR {em}]->(Advogado). Falha do grafo só gera log.
 """
 from __future__ import annotations
 
 import logging
+import re
 from collections import defaultdict
 from typing import Iterable, Optional
 
@@ -108,31 +110,44 @@ def carga(oab: str) -> int:
     return sum(1 for (_, o), m in _MATCHES.items() if o == oab and m.status == "aceito")
 
 
+def norm_oab(oab: Optional[str]) -> str:
+    """'sp 100.001', 'SP/100001' → 'SP100001' (mesma chave do grafo: alfanumérico, maiúsculo)."""
+    return re.sub(r"[^0-9A-Za-z]", "", oab or "").upper()
+
+
+def cnj20(cnj: str) -> str:
+    d = re.sub(r"\D", "", cnj or "")
+    return d if len(d) == 20 else (cnj or "").strip()
+
+
 def _grafo(cypher: str, **params) -> None:
     """Espelha no Neo4j se configurado; nunca derruba o fluxo em memória."""
     if config.BACKEND != "neo4j":
         return
     try:
-        from baliza.graph import driver as gd  # escrito em paralelo (C2)
-        fn = getattr(gd, "executar", None) or getattr(gd, "run", None) or getattr(gd, "write", None)
-        if fn:
-            fn(cypher, **params)
-        elif hasattr(gd, "get_driver"):
-            with gd.get_driver().session(database=config.NEO4J_DATABASE) as s:
-                s.run(cypher, **params)
+        from baliza.graph.driver import run
+
+        run(cypher, **params)
     except Exception as e:  # pragma: no cover
         log.warning("matching: falha ao espelhar no grafo: %s", e)
 
 
+Q_MATCH = """
+MATCH (p:Processo {cnj: $cnj})
+MERGE (a:Advogado {oab: $oab})
+MERGE (p)-[s:SUGERIDO_PARA]->(a)
+SET s.score = $score, s.motivo = $motivo, s.status = $status
+WITH p, a
+OPTIONAL MATCH (p)-[ac:ACEITO_POR]->(a)
+FOREACH (_ IN CASE WHEN $status <> 'aceito' AND ac IS NOT NULL THEN [1] ELSE [] END | DELETE ac)
+FOREACH (_ IN CASE WHEN $status = 'aceito' THEN [1] ELSE [] END |
+  MERGE (p)-[x:ACEITO_POR]->(a) ON CREATE SET x.em = datetime())
+"""
+
+
 def _gravar(m: Match) -> Match:
     _MATCHES[(m.cnj, m.oab)] = m
-    rel = {"sugerido": "SUGERIDO_PARA", "aceito": "ATUA_EM", "recusado": "RECUSOU"}[m.status]
-    _grafo(
-        "MATCH (a:Advogado {oab:$oab}), (p:Processo {id:$cnj}) "
-        "OPTIONAL MATCH (a)-[r:SUGERIDO_PARA|ATUA_EM|RECUSOU]->(p) DELETE r "
-        f"WITH a, p MERGE (a)-[x:{rel}]->(p) SET x.score=$score, x.motivo=$motivo",
-        oab=m.oab, cnj=m.cnj, score=m.score, motivo=m.motivo,
-    )
+    _grafo(Q_MATCH, cnj=cnj20(m.cnj), oab=norm_oab(m.oab), score=m.score, motivo=m.motivo, status=m.status)
     return m
 
 
@@ -203,13 +218,33 @@ def gerar_sugestoes(processos: list[Processo], advogados: list[Advogado], chave:
     return k
 
 
+def resolver_cnj(cnj: str) -> str:
+    """Acha o id mascarado do processo pelos dígitos (aceita CNJ com ou sem máscara)."""
+    alvo = cnj20(cnj)
+    for (c, _) in _MATCHES:
+        if cnj20(c) == alvo:
+            return c
+    try:
+        from baliza.services import seed
+
+        for c in seed.carregar()[0]:
+            for p in c.processos:
+                if cnj20(p.id) == alvo:
+                    return p.id
+    except Exception:  # pragma: no cover
+        pass
+    return cnj
+
+
 def aceitar(cnj: str, oab: str) -> Match:
+    cnj, oab = resolver_cnj(cnj), norm_oab(oab)
     m = _MATCHES.get((cnj, oab)) or Match(cnj=cnj, oab=oab, score=0, motivo="aceite direto")
     m.status = "aceito"
     return _gravar(m)
 
 
 def recusar(cnj: str, oab: str, motivo: str = "") -> Match:
+    cnj, oab = resolver_cnj(cnj), norm_oab(oab)
     m = _MATCHES.get((cnj, oab)) or Match(cnj=cnj, oab=oab, score=0, motivo=motivo or "recusa direta")
     m.status = "recusado"
     if motivo:
@@ -218,6 +253,7 @@ def recusar(cnj: str, oab: str, motivo: str = "") -> Match:
 
 
 def matches_de(oab: str) -> list[Match]:
+    oab = norm_oab(oab)
     return [m for (_, o), m in _MATCHES.items() if o == oab]
 
 

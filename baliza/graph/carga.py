@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from typing import Optional
 
-from baliza.contracts import Carteira, Pessoa
+from baliza.contracts import Carteira, Pessoa, Tese
 from baliza.graph import chaves as K
 from baliza.graph.driver import aplicar_schema, run
 from baliza.services import seed
@@ -130,18 +130,37 @@ def _linhas_processos(cs: list[Carteira]) -> list[dict]:
     return rows
 
 
+def _linha_carteira(c: Carteira) -> dict:
+    return {
+        "id": c.id, "nome": c.nome, "perfil": c.perfil, "recebida_em": c.recebida_em, "data_corte": c.data_corte,
+        "metodo_versao": c.metodo_versao, "escritorio": c.escritorio_origem.nome if c.escritorio_origem else None,
+        "escritorio_cnpj": c.escritorio_origem.cnpj if c.escritorio_origem else None, "alvo": _empresa_row(c.empresa_alvo),
+    }
+
+
+def _linhas_teses(teses: list[Tese]) -> list[dict]:
+    return [{"id": t.id, "nome": t.nome, "area": t.area, "tribunal": t.tribunal, "resumo": t.resumo, "nova": t.nova}
+            for t in teses]
+
+
+def carregar_carteira(carteira: Carteira, teses_novas: Optional[list[Tese]] = None) -> dict:
+    """Carga incremental de UMA carteira (upload/importação ao vivo). Idempotente (MERGE); não aplica schema."""
+    run(Q_CARTEIRAS, rows=[_linha_carteira(carteira)])
+    if teses_novas:
+        run(Q_TESES, rows=_linhas_teses(teses_novas))
+    linhas = _linhas_processos([carteira])
+    for lote in _lotes(linhas):
+        run(Q_PROCESSOS, rows=lote)
+    return {"carteira": carteira.id, "processos": len(linhas), "teses_novas": len(teses_novas or [])}
+
+
 def carregar(limpar: bool = False) -> dict:
     cs, teses, advs = seed.carregar()
     if limpar:
         run("MATCH (n) DETACH DELETE n")
     aplicar_schema()
-    run(Q_CARTEIRAS, rows=[{
-        "id": c.id, "nome": c.nome, "perfil": c.perfil, "recebida_em": c.recebida_em, "data_corte": c.data_corte,
-        "metodo_versao": c.metodo_versao, "escritorio": c.escritorio_origem.nome if c.escritorio_origem else None,
-        "escritorio_cnpj": c.escritorio_origem.cnpj if c.escritorio_origem else None, "alvo": _empresa_row(c.empresa_alvo),
-    } for c in cs])
-    run(Q_TESES, rows=[{"id": t.id, "nome": t.nome, "area": t.area, "tribunal": t.tribunal, "resumo": t.resumo,
-                        "nova": t.nova} for t in teses])
+    run(Q_CARTEIRAS, rows=[_linha_carteira(c) for c in cs])
+    run(Q_TESES, rows=_linhas_teses(teses))
     linhas = _linhas_processos(cs)
     for lote in _lotes(linhas):
         run(Q_PROCESSOS, rows=lote)
