@@ -285,7 +285,7 @@ def test_pipeline_ponta_a_ponta(tmp_path):
 
     assert p2.tese and novas and novas[0].nova and p2.tese == novas[0].id
     assert p2.risco_comprador == "nao_estimavel" and p2.nao_estimavel_motivo and p2.exito_baliza is None
-    assert "valor_causa" in p2.lacunas
+    assert any(l.startswith("Valor da causa:") for l in p2.lacunas)
     assert p2.avaliacao_advogado == "Remota"
 
     etapas = [e.etapa for e in eventos]
@@ -341,7 +341,7 @@ def test_ia_nao_apaga_conflito_capa_corpo(tmp_path):
     av = [a for a in p.avisos if a.startswith("conflito capa × corpo")]
     assert av and "R$ 50.000,00" in av[0] and "R$ 5.000,00" in av[0]
     assert "IA escolheu R$ 50.000,00" in av[0] and "revisar" in av[0]
-    assert any(l.startswith("valor_causa: conflito") for l in p.lacunas)
+    assert any(l.startswith("Valor da causa: conflito") for l in p.lacunas)
 
 
 def test_ia_corroborada_pelo_extenso_mantem_confianca_e_aviso(tmp_path):
@@ -350,7 +350,7 @@ def test_ia_corroborada_pelo_extenso_mantem_confianca_e_aviso(tmp_path):
     c = p.campos["valor_causa"]
     assert c.valor == 5000.0 and c.confianca >= 0.8
     assert any("confere com o valor por extenso" in a and "R$ 50.000,00" in a for a in p.avisos)
-    assert not any(l.startswith("valor_causa: conflito") for l in p.lacunas)
+    assert not any(l.startswith("Valor da causa: conflito") for l in p.lacunas)
 
 
 def test_avisos_do_pipeline_ficam_no_processo(tmp_path):

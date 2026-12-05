@@ -187,7 +187,8 @@ def explicar_risco(cnj: str) -> Envelope:
     if extra:
         e.dados.update(extra)
         e.fontes.extend(fontes)
-    e.avisos.append("Divergência é pauta de revisão, não prova de erro do outro advogado.")
+    if p["diverge"]:
+        e.avisos.append("Divergência é pauta de revisão, não prova de erro do advogado anterior.")
     return e
 
 
@@ -221,11 +222,11 @@ def jurimetria_tese(tese: str) -> Envelope:
     if not t:
         return _env(None, avisos=[f"Tese {tese} não encontrada."])
     dados, (extra, fontes) = t.model_dump(), _basaltu(t.id)
-    avisos = [AVISO_FICTICIO, "Frequência histórica orienta, não é a estimativa."]
+    avisos = [AVISO_FICTICIO, "Frequência histórica da tese; não é a estimativa de um processo específico."]
     if extra:
         dados.update(extra)
-        avisos.append("jurimetria_real, precedentes e normas: dados reais do Basaltu (TJSP/DataJud e acervo de "
-                      "precedentes e legislação); a 'jurimetria' ao lado é fictícia.")
+        avisos.append("Jurimetria do TJSP, precedentes e leis vêm do Basaltu (dados reais); a jurimetria do Baliza "
+                      "é fictícia.")
     return _env(dados, fontes=fontes, avisos=avisos)
 
 
@@ -242,7 +243,7 @@ def lacunas(carteira: Optional[str] = None) -> Envelope:
             out.append({"processo": p.id, "lacuna": l})
         if p.risco_comprador == "nao_estimavel":
             out.append({"processo": p.id, "lacuna": f"Não estimável: {p.nao_estimavel_motivo or 'motivo não informado'}"})
-        if not p.avaliacao_advogado:
+        if not p.avaliacao_advogado and not any(l.startswith("Sem avaliação") for l in p.lacunas):
             out.append({"processo": p.id, "lacuna": "Sem avaliação do advogado anterior"})
     return _env(out)
 
@@ -259,7 +260,7 @@ def perfil_advogado(oab: str) -> Envelope:
     advs = {a.oab: a for a in _dados()[2]}
     a = advs.get(_oab(oab))
     if not a:
-        return _env(None, avisos=[f"Advogado {oab} não encontrado (seed de advogados ainda não carregada?)."])
+        return _env(None, avisos=[f"Advogado {oab} não encontrado."])
     p = matching.perfil(a).model_dump()
     p["departamentos"] = a.departamentos
     p["taxa_bruta"] = round(matching.taxa_bruta(a), 4)
@@ -274,7 +275,7 @@ def sugerir_advogados(cnj: str, limite: int = 3) -> Envelope:
         return _env([], avisos=[f"Processo {cnj} não está em nenhuma carteira carregada."])
     advs = _dados()[2]
     if not advs:
-        return _env([], avisos=["Seed de advogados ainda não carregada."])
+        return _env([], avisos=["Nenhum advogado interno cadastrado."])
     nomes = {t.id: t.nome for t in _dados()[1]}
     ms = matching.sugerir(p, advs, limite, nomes)
     return _env([m.model_dump() for m in ms], avisos=[AVISO_FICTICIO, AVISO_MATCHING])

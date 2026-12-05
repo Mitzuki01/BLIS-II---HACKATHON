@@ -47,7 +47,9 @@ CYPHER_RASTREIO = ("(:GrupoEconomico {raiz})<-[:DO_GRUPO]-(Empresa) | (Pessoa {c
 FICT_CARTEIRAS = "carteiras, processos, partes, escritórios e valores da causa (seed de demonstração, fictícios)"
 FICT_ADVOGADOS = "advogados internos, histórico de casos e matching (seed de demonstração, fictícios)"
 FICT_JURIMETRIA = "jurimetria e julgados da tese no Baliza (ilustrativos, fictícios)"
-FICT_ESTIMATIVA = "êxito estimado e risco do comprador (heurística do protótipo sobre dados fictícios)"
+FICT_ESTIMATIVA = "êxito e risco para o comprador (estimativa do protótipo sobre dados fictícios)"
+ORIGEM = {"planilha": "planilha do vendedor", "regra": "regra de extração", "llm": "IA", "ocr": "OCR",
+          "texto": "texto do PDF", "api": "API pública"}
 REAL_BASALTU_JURI = "jurimetria_real: sentenças do TJSP por assunto TPU (Basaltu, base CNJ/Painel de Estatística)"
 REAL_BASALTU_FUND = "precedentes (súmulas, temas) e legislação com link oficial (acervo do Basaltu)"
 REAL_REC159 = "texto da Recomendação CNJ 159/2024 (norma real); a aplicação aos processos é sobre dados fictícios"
@@ -94,6 +96,10 @@ def url_doc(ref: str) -> Optional[str]:
     return f"/api/documentos/{m.group(1)}" + (f"#page={m.group(2)}" if m.group(2) else "")
 
 
+def origem(o: Optional[str]) -> Optional[str]:
+    return ORIGEM.get(o or "", o)
+
+
 def fonte_de_campo(nome: str, c, carteira: Optional[str] = None) -> dict:
     ref = c.fonte or ""
     if ref.startswith("planilha"):
@@ -102,7 +108,7 @@ def fonte_de_campo(nome: str, c, carteira: Optional[str] = None) -> dict:
         url = f"/api/processos?carteira={carteira}" if carteira else None
         ref = f"planilha:{carteira}#L{linha}" if carteira else ref
     else:
-        desc, url = f"{nome}: {c.origem}, confiança {round(c.confianca * 100)}%", url_doc(ref)
+        desc, url = f"{nome}: {origem(c.origem)}, confiança {round(c.confianca * 100)}%", url_doc(ref)
     return fonte(ref, desc, url, c.trecho)
 
 
@@ -181,7 +187,7 @@ def totais(ps: list[Processo], mostrados: int) -> dict:
 
 
 def backend_grafo() -> str:
-    return "neo4j" if config.BACKEND == "neo4j" else "grafo em memória (= consultas neo4j)"
+    return "Neo4j" if config.BACKEND == "neo4j" else "grafo em memória (mesmas consultas do Neo4j)"
 
 
 # ---------------------------------------------------------------- saída

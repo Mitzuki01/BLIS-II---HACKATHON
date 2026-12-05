@@ -18,6 +18,12 @@ from baliza.ingest.ocr import Documento, Pagina, ler_documento
 
 CAMPOS_ESSENCIAIS = ["cnj", "valor_causa", "autor", "reu", "vara", "comarca"]
 CAMPOS_IA = ["cnj", "valor_causa", "autor", "reu", "vara", "comarca", "oab"]
+ROTULO = {"cnj": "Número CNJ", "valor_causa": "Valor da causa", "autor": "Autor", "reu": "Réu", "vara": "Vara",
+          "comarca": "Comarca", "oab": "OAB", "departamento": "Departamento"}
+
+
+def _lacuna(campo: str, detalhe: str = "não encontrado nos documentos") -> str:
+    return f"{ROTULO.get(campo, campo)}: {detalhe}"
 
 # TR dos TJs (J=8) → sigla
 _TJ = {
@@ -207,7 +213,8 @@ def processar(
             campos, lac, av = llm.completar(campos, baixos, texto_paginas, ex.falhas, client=bedrock, prioridade=prio)
             avisos.extend(av)
             ev("extracao", f"IA: {', '.join(baixos)}" + (f" · {av[0]}" if av else ""), i, ref)
-        lacunas = [k for k in CAMPOS_ESSENCIAIS if campos.get(k) is None or campos[k].valor is None]
+        faltam = [k for k in CAMPOS_ESSENCIAIS if campos.get(k) is None or campos[k].valor is None]
+        lacunas = [_lacuna(k) for k in faltam]
 
         # conflito entre candidatos detectado pelas regras: a IA não o apaga
         for k, cands in ex.conflitos.items():
@@ -215,8 +222,8 @@ def processar(
             if c is not None:
                 campos[k] = c
             avisos.append(aviso)
-            if revisar and k not in lacunas:
-                lacunas.append(f"{k}: conflito no documento, revisar")
+            if revisar and k not in faltam:
+                lacunas.append(_lacuna(k, "conflito no documento, revisar"))
 
         # classificação
         texto = "\n".join(p.texto for _, p in paginas)
@@ -230,7 +237,7 @@ def processar(
             if teses_novas is not None:
                 teses_novas.append(tese_obj)
         if dep.valor is None:
-            lacunas.append("departamento")
+            lacunas.append(_lacuna("departamento", "não classificado"))
         ev("classificacao", f"departamento={dep.valor} ({dep.confianca:.2f}) · tese={tese_c.valor}"
            + (" (nova)" if tese_obj and tese_obj.nova else ""), i, ref)
 

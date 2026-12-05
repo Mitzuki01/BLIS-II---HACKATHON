@@ -69,7 +69,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 33300.0,
@@ -163,7 +163,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 39600.0,
@@ -267,7 +267,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 11400.0,
@@ -371,7 +371,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 51700.0,
@@ -417,7 +417,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -474,7 +474,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 24800.0,
@@ -513,7 +513,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -570,7 +570,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 39000.0,
@@ -609,7 +609,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -676,7 +676,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 41000.0,
@@ -775,7 +775,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 33000.0,
@@ -821,8 +821,8 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-607858e3#p6 com OCR abaixo de 0,6",
-     "contestação ausente no pacote recebido"
+     "Documento ilegível: doc-607858e3#p6 (OCR com confiança abaixo de 60%)",
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -884,7 +884,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 43800.0,
@@ -990,7 +990,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 54300.0,
@@ -1084,7 +1084,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 42800.0,
@@ -1188,7 +1188,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 38600.0,
@@ -1220,8 +1220,8 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-8f22c4f9#p3 com OCR abaixo de 0,6",
-     "contestação ausente no pacote recebido"
+     "Documento ilegível: doc-8f22c4f9#p3 (OCR com confiança abaixo de 60%)",
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -1278,7 +1278,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 14200.0,
@@ -1382,7 +1382,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 11100.0,
@@ -1481,7 +1481,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 19900.0,
@@ -1582,7 +1582,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 11200.0,
@@ -1614,7 +1614,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -1671,7 +1671,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 24700.0,
@@ -1703,7 +1703,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-86ee6f48#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-86ee6f48#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -1765,7 +1765,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 10600.0,
@@ -1911,9 +1911,7 @@
       "trecho": "Prognóstico do escritório: 58% de perda"
      }
     },
-    "lacunas": [
-     "estimativa: sem jurimetria suficiente para estimar"
-    ],
+    "lacunas": [],
     "avisos": []
    },
    {
@@ -1979,7 +1977,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 29600.0,
@@ -2071,7 +2069,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 57200.0,
@@ -2110,7 +2108,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-7826680a#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-7826680a#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -2177,7 +2175,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 41300.0,
@@ -2278,7 +2276,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 55900.0,
@@ -2382,7 +2380,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; autor alega falta de informação na contratação digital. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 27600.0,
@@ -2414,7 +2412,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -2481,7 +2479,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 19300.0,
@@ -2592,7 +2590,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 37800.0,
@@ -2696,7 +2694,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 12500.0,
@@ -2800,7 +2798,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 14400.0,
@@ -2906,7 +2904,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 29500.0,
@@ -3003,7 +3001,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 30300.0,
@@ -3097,7 +3095,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 11400.0,
@@ -3201,7 +3199,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 39900.0,
@@ -3300,7 +3298,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 18100.0,
@@ -3397,7 +3395,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 20000.0,
@@ -3508,7 +3506,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 13200.0,
@@ -3619,7 +3617,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 31400.0,
@@ -3730,7 +3728,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 29400.0,
@@ -3824,7 +3822,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 16400.0,
@@ -3856,7 +3854,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-81aab671#p3 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-81aab671#p3 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -3918,7 +3916,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 22000.0,
@@ -4012,7 +4010,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 38900.0,
@@ -4106,7 +4104,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 18300.0,
@@ -4200,7 +4198,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; autor juntou comprovante de pagamento anterior à inscrição. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 10700.0,
@@ -4346,9 +4344,7 @@
       "trecho": "Prognóstico do escritório: Possível"
      }
     },
-    "lacunas": [
-     "estimativa: sem jurimetria suficiente para estimar"
-    ],
+    "lacunas": [],
     "avisos": []
    },
    {
@@ -4414,7 +4410,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 19900.0,
@@ -4501,7 +4497,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 19600.0,
@@ -4595,7 +4591,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 22300.0,
@@ -4687,7 +4683,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 23500.0,
@@ -4733,7 +4729,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-894dcd7b#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-894dcd7b#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -4790,7 +4786,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 6800.0,
@@ -4901,7 +4897,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 14600.0,
@@ -4995,7 +4991,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 26900.0,
@@ -5099,7 +5095,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 23500.0,
@@ -5210,7 +5206,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 9600.0,
@@ -5311,7 +5307,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 8300.0,
@@ -5405,7 +5401,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 5100.0,
@@ -5437,7 +5433,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-1b4019eb#p4 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-1b4019eb#p4 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -5494,7 +5490,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 17800.0,
@@ -5588,7 +5584,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; em parte dos casos o produto era presente de data marcada. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 13800.0,
@@ -5682,7 +5678,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 15400.0,
@@ -5776,7 +5772,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 12800.0,
@@ -5877,7 +5873,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 11200.0,
@@ -5909,8 +5905,8 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha",
-     "contestação ausente no pacote recebido"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha",
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -5967,7 +5963,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 24100.0,
@@ -6071,7 +6067,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 5900.0,
@@ -6110,7 +6106,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -6177,7 +6173,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 13200.0,
@@ -6313,8 +6309,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha",
-     "estimativa: sem jurimetria suficiente para estimar"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -6381,7 +6376,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 13200.0,
@@ -6485,7 +6480,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; prazo de 30 dias para reparo vencido. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 13700.0,
@@ -6524,7 +6519,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -6581,7 +6576,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; gravação do atendimento confirma o pedido de cancelamento. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 12500.0,
@@ -6682,7 +6677,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; gravação do atendimento confirma o pedido de cancelamento. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 9700.0,
@@ -6786,7 +6781,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; gravação do atendimento confirma o pedido de cancelamento. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 9600.0,
@@ -6880,7 +6875,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; gravação do atendimento confirma o pedido de cancelamento. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 20300.0,
@@ -6979,7 +6974,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; gravação do atendimento confirma o pedido de cancelamento. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 8800.0,
@@ -7018,7 +7013,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -7080,7 +7075,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; gravação do atendimento confirma o pedido de cancelamento. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 9100.0,
@@ -7112,7 +7107,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -7179,7 +7174,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 190300.0,
@@ -7273,7 +7268,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 308500.0,
@@ -7374,7 +7369,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 341500.0,
@@ -7475,7 +7470,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 226100.0,
@@ -7599,9 +7594,7 @@
       "trecho": "Prognóstico do escritório: Remota"
      }
     },
-    "lacunas": [
-     "estimativa: sem jurimetria suficiente para estimar"
-    ],
+    "lacunas": [],
     "avisos": []
    },
    {
@@ -7657,7 +7650,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 297900.0,
@@ -7802,9 +7795,7 @@
       "trecho": "Prognóstico do escritório: Possível"
      }
     },
-    "lacunas": [
-     "estimativa: sem jurimetria suficiente para estimar"
-    ],
+    "lacunas": [],
     "avisos": []
    },
    {
@@ -7865,7 +7856,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 141100.0,
@@ -7959,7 +7950,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 232500.0,
@@ -8070,7 +8061,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 407300.0,
@@ -8164,7 +8155,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 353900.0,
@@ -8258,7 +8249,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 300000.0,
@@ -8359,7 +8350,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 364100.0,
@@ -8398,7 +8389,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -8465,7 +8456,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 404900.0,
@@ -8566,7 +8557,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 279300.0,
@@ -8701,9 +8692,7 @@
       "trecho": "Prognóstico do escritório: Remota"
      }
     },
-    "lacunas": [
-     "estimativa: sem jurimetria suficiente para estimar"
-    ],
+    "lacunas": [],
     "avisos": []
    },
    {
@@ -8764,7 +8753,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 414900.0,
@@ -8796,7 +8785,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -8853,7 +8842,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 226100.0,
@@ -8945,7 +8934,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 269500.0,
@@ -9049,7 +9038,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 349300.0,
@@ -9150,7 +9139,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 224300.0,
@@ -9189,7 +9178,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -9246,7 +9235,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; testemunhas afirmam que o gerente não admitia nem demitia. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 241300.0,
@@ -9285,7 +9274,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -9347,7 +9336,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 190700.0,
@@ -9393,7 +9382,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -9455,7 +9444,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 199300.0,
@@ -9556,7 +9545,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 148500.0,
@@ -9648,7 +9637,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 161400.0,
@@ -9694,7 +9683,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-3eb3f9d8#p6 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-3eb3f9d8#p6 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -9756,7 +9745,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 105100.0,
@@ -9860,7 +9849,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 97800.0,
@@ -9971,7 +9960,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 166000.0,
@@ -10075,7 +10064,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 91400.0,
@@ -10121,7 +10110,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-cd945640#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-cd945640#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -10183,7 +10172,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; descrição de cargo idêntica nos registros. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 184400.0,
@@ -10277,7 +10266,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 137100.0,
@@ -10376,7 +10365,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 117300.0,
@@ -10415,7 +10404,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -10472,7 +10461,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 75900.0,
@@ -10569,7 +10558,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 113000.0,
@@ -10608,7 +10597,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -10665,7 +10654,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 56000.0,
@@ -10769,7 +10758,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 135900.0,
@@ -10873,7 +10862,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; perícia anterior no mesmo galpão concluiu por insalubridade. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 111400.0,
@@ -10977,7 +10966,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; empresa não tinha ação ajuizada antes da data de corte da modulação. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 58% procedentes, 17% parciais e 25% improcedentes em 186 casos. Pesa contra a empresa: empresa não tinha ação ajuizada antes da data de corte da modulação. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 1368800.0,
@@ -11081,7 +11070,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; empresa não tinha ação ajuizada antes da data de corte da modulação. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 58% procedentes, 17% parciais e 25% improcedentes em 186 casos. Pesa contra a empresa: empresa não tinha ação ajuizada antes da data de corte da modulação. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 1183900.0,
@@ -11182,7 +11171,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; empresa não tinha ação ajuizada antes da data de corte da modulação. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 58% procedentes, 17% parciais e 25% improcedentes em 186 casos. Pesa contra a empresa: empresa não tinha ação ajuizada antes da data de corte da modulação. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 1434900.0,
@@ -11276,7 +11265,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; entendimento do STF favorável ao município. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 52% procedentes, 9% parciais e 39% improcedentes em 143 casos. Pesa contra a empresa: entendimento do STF favorável ao município. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 843700.0,
@@ -11315,7 +11304,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -11372,7 +11361,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; entendimento do STF favorável ao município. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 52% procedentes, 9% parciais e 39% improcedentes em 143 casos. Pesa contra a empresa: entendimento do STF favorável ao município. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 650200.0,
@@ -11483,7 +11472,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; entendimento do STF favorável ao município. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 52% procedentes, 9% parciais e 39% improcedentes em 143 casos. Pesa contra a empresa: entendimento do STF favorável ao município. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 530100.0,
@@ -11584,7 +11573,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante pesa contra a empresa; entendimento do STF favorável ao município. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 52% procedentes, 9% parciais e 39% improcedentes em 143 casos. Pesa contra a empresa: entendimento do STF favorável ao município. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 1243100.0,
@@ -11623,7 +11612,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-7402f096#p3 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-7402f096#p3 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -11680,7 +11669,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 666500.0,
@@ -11774,7 +11763,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 261200.0,
@@ -11878,7 +11867,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 478600.0,
@@ -11917,7 +11906,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -11979,7 +11968,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 286200.0,
@@ -12080,7 +12069,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 624900.0,
@@ -12181,7 +12170,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 152700.0,
@@ -12292,7 +12281,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 614300.0,
@@ -12331,7 +12320,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -12398,7 +12387,7 @@
       "evento": "Acórdão publicado"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 677700.0,
@@ -12543,9 +12532,7 @@
       "trecho": "Prognóstico do escritório: 68% de perda"
      }
     },
-    "lacunas": [
-     "estimativa: sem jurimetria suficiente para estimar"
-    ],
+    "lacunas": [],
     "avisos": []
    },
    {
@@ -12601,7 +12588,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 489000.0,
@@ -12707,7 +12694,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 269300.0,
@@ -12806,7 +12793,7 @@
       "evento": "Sentença publicada"
      }
     ],
-    "justificativa": "O entendimento dominante favorece a empresa; parte dos itens é material de consumo do escritório. Estimativa heurística, método versão 0.1.",
+    "justificativa": "Jurimetria da tese: 33% procedentes, 24% parciais e 43% improcedentes em 251 casos. Pesa contra a empresa: parte dos itens é material de consumo do escritório. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 447700.0,
@@ -12919,7 +12906,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 57800.0,
@@ -12958,7 +12945,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -13010,7 +12997,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 53300.0,
@@ -13111,7 +13098,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 44000.0,
@@ -13205,7 +13192,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 34800.0,
@@ -13244,7 +13231,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-91e7671f#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-91e7671f#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -13296,7 +13283,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 47800.0,
@@ -13383,7 +13370,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 39800.0,
@@ -13477,7 +13464,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 47000.0,
@@ -13573,7 +13560,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 28500.0,
@@ -13667,7 +13654,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 48000.0,
@@ -13699,7 +13686,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -13751,7 +13738,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 52300.0,
@@ -13852,7 +13839,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 59500.0,
@@ -13884,7 +13871,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -13941,7 +13928,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 57300.0,
@@ -13980,7 +13967,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -14037,7 +14024,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 50300.0,
@@ -14076,7 +14063,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-33316f5c#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-33316f5c#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -14128,7 +14115,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 22000.0,
@@ -14224,7 +14211,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 16800.0,
@@ -14311,7 +14298,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 50000.0,
@@ -14400,7 +14387,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 31% parciais e 25% improcedentes em 184 casos. Pesa contra a empresa: extratos mostram atraso de salário acima de 90 dias. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 343000.0,
@@ -14439,7 +14426,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -14491,7 +14478,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 31% parciais e 25% improcedentes em 184 casos. Pesa contra a empresa: extratos mostram atraso de salário acima de 90 dias. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 403000.0,
@@ -14585,7 +14572,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 31% parciais e 25% improcedentes em 184 casos. Pesa contra a empresa: extratos mostram atraso de salário acima de 90 dias. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 876000.0,
@@ -14631,7 +14618,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-d2058de3#p6 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-d2058de3#p6 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -14683,7 +14670,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 30000.0,
@@ -14722,7 +14709,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -14774,7 +14761,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 41300.0,
@@ -14813,7 +14800,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-67bc0356#p3 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-67bc0356#p3 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -14870,7 +14857,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 44% procedentes, 30% parciais e 26% improcedentes em 954 casos. Pesa contra a empresa: prazo de 30 dias para reparo vencido. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 46000.0,
@@ -14957,7 +14944,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 76000.0,
@@ -14996,7 +14983,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -15053,7 +15040,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 27300.0,
@@ -15092,8 +15079,8 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-b33fa2cc#p3 com OCR abaixo de 0,6",
-     "contestação ausente no pacote recebido"
+     "Documento ilegível: doc-b33fa2cc#p3 (OCR com confiança abaixo de 60%)",
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -15150,7 +15137,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 88000.0,
@@ -15182,7 +15169,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -15239,7 +15226,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 132000.0,
@@ -15278,8 +15265,8 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha",
-     "contestação ausente no pacote recebido"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha",
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -15336,7 +15323,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 22800.0,
@@ -15375,7 +15362,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -15432,7 +15419,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 8800.0,
@@ -15514,7 +15501,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 9800.0,
@@ -15546,7 +15533,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-19e04e66#p6 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-19e04e66#p6 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -15603,7 +15590,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 22% procedentes, 41% parciais e 37% improcedentes em 688 casos. Pesa contra a empresa: em parte dos casos o produto era presente de data marcada. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 49000.0,
@@ -15704,7 +15691,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 46% procedentes, 34% parciais e 20% improcedentes em 2214 casos. Pesa contra a empresa: testemunhas afirmam que o gerente não admitia nem demitia. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 179000.0,
@@ -15743,7 +15730,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -15800,7 +15787,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 38% procedentes, 27% parciais e 35% improcedentes em 412 casos. Pesa contra a empresa: autor alega falta de informação na contratação digital. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 30000.0,
@@ -15901,7 +15888,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 23000.0,
@@ -15947,7 +15934,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-7305f72d#p4 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-7305f72d#p4 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -16004,7 +15991,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 9000.0,
@@ -16043,7 +16030,7 @@
      }
     },
     "lacunas": [
-     "documento ilegível: doc-e896d78c#p5 com OCR abaixo de 0,6"
+     "Documento ilegível: doc-e896d78c#p5 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -16095,7 +16082,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 49% procedentes, 28% parciais e 23% improcedentes em 377 casos. Pesa contra a empresa: gravação do atendimento confirma o pedido de cancelamento. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 25800.0,
@@ -16134,7 +16121,7 @@
      }
     },
     "lacunas": [
-     "contestação ausente no pacote recebido"
+     "Contestação ausente no pacote recebido"
     ],
     "avisos": []
    },
@@ -16191,7 +16178,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 206000.0,
@@ -16230,7 +16217,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -16282,7 +16269,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 29% procedentes, 21% parciais e 50% improcedentes em 840 casos. Pesa contra a empresa: descrição de cargo idêntica nos registros. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 214000.0,
@@ -16314,8 +16301,8 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha",
-     "documento ilegível: doc-62b83c5f#p6 com OCR abaixo de 0,6"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha",
+     "Documento ilegível: doc-62b83c5f#p6 (OCR com confiança abaixo de 60%)"
     ],
     "avisos": []
    },
@@ -16367,7 +16354,7 @@
       "evento": "Citação da empresa"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 52800.0,
@@ -16406,7 +16393,7 @@
      }
     },
     "lacunas": [
-     "avaliacao_advogado: coluna de prognóstico vazia na planilha"
+     "Sem avaliação do advogado anterior: coluna de prognóstico vazia na planilha"
     ],
     "avisos": []
    },
@@ -16463,7 +16450,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 31% procedentes, 18% parciais e 51% improcedentes em 1306 casos. Pesa contra a empresa: autor juntou comprovante de pagamento anterior à inscrição. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 45300.0,
@@ -16557,7 +16544,7 @@
       "evento": "Contestação juntada"
      }
     ],
-    "justificativa": "Estimativa heurística a partir da jurimetria da tese, método versão 0.2.",
+    "justificativa": "Jurimetria da tese: 41% procedentes, 19% parciais e 40% improcedentes em 1012 casos. Pesa contra a empresa: perícia anterior no mesmo galpão concluiu por insalubridade. Dados fictícios (demonstração).",
     "campos": {
      "valor_causa": {
       "valor": 64000.0,
