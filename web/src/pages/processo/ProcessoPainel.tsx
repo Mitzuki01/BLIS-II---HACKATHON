@@ -61,9 +61,9 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
     <>
       <motion.div key="veu" onClick={onFechar} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={suave('base')}
         style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(28,14,27,.52)', backdropFilter: 'blur(2px)' }} />
-      <motion.aside key="painel" role="dialog" aria-modal aria-label={`Aprofundamento do processo ${cnj}`}
-        initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={reduz ? { duration: 0.01 } : mola}
-        style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(720px, 100vw)', zIndex: 51, background: 'var(--porc)', boxShadow: '-24px 0 60px rgba(28,14,27,.28)', display: 'flex', flexDirection: 'column' }}>
+      <motion.aside key="painel" className="escuro" role="dialog" aria-modal aria-label={`Aprofundamento do processo ${cnj}`}
+        initial={reduz ? { opacity: 0 } : { opacity: 0, x: 48 }} animate={{ opacity: 1, x: 0 }} exit={reduz ? { opacity: 0 } : { opacity: 0, x: 48 }} transition={reduz ? { duration: 0.01 } : suave('marco')}
+        style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(720px, 100vw)', zIndex: 51, background: 'var(--veludo)', borderLeft: '1px solid var(--hair)', boxShadow: '-24px 0 60px rgba(10,4,10,.4)', display: 'flex', flexDirection: 'column' }}>
         <div ref={rolagem} className="pp-rolagem" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
           {/* ---------- moldura: cabeçalho + em 10 segundos ---------- */}
           <header className="moldura" style={{ padding: '22px 36px 32px' }}>
@@ -121,7 +121,7 @@ export default function ProcessoPainel({ cnj, onFechar }: { cnj: string; onFecha
           </header>
 
           {/* ---------- abas ---------- */}
-          <nav role="tablist" style={{ position: 'sticky', top: 0, zIndex: 2, display: 'flex', gap: 28, padding: '0 36px', background: 'rgba(244,241,243,.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid var(--linha)' }}>
+          <nav role="tablist" style={{ position: 'sticky', top: 0, zIndex: 2, display: 'flex', gap: 28, padding: '0 36px', background: 'rgba(28,14,27,.82)', backdropFilter: 'blur(10px)', borderBottom: '1px solid var(--linha)' }}>
             {ABAS.map(a => (
               <button key={a} role="tab" aria-selected={aba === a} className="pp-aba" onClick={() => setAba(a)}>
                 {a}

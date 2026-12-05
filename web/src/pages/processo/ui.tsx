@@ -27,7 +27,7 @@ export function SeloFicticio({ escuro = false }: { escuro?: boolean }) {
   return (
     <span className="eyebrow" style={{
       fontSize: 9.5, padding: '3px 7px', whiteSpace: 'nowrap',
-      color: escuro ? 'var(--gelo-2)' : 'var(--tinta-3)', border: `1px dashed ${escuro ? 'var(--linhaE)' : 'rgba(59,31,61,.25)'}`,
+      color: escuro ? 'var(--gelo-2)' : 'var(--tinta-3)', border: `1px dashed ${escuro ? 'var(--linhaE)' : 'var(--hair-2)'}`,
     }}>Dados fictícios</span>
   )
 }
@@ -60,7 +60,7 @@ export function Vazio({ titulo, texto }: { titulo: ReactNode; texto: ReactNode }
 }
 
 /** Barra fina que cresce até a fração (0..1) */
-export function BarraFina({ frac, cor, trilho = 'rgba(59,31,61,.08)', h = 4, atraso = 0 }: { frac: number; cor: string; trilho?: string; h?: number; atraso?: number }) {
+export function BarraFina({ frac, cor, trilho = 'var(--trilho)', h = 4, atraso = 0 }: { frac: number; cor: string; trilho?: string; h?: number; atraso?: number }) {
   return (
     <div style={{ height: h, background: trilho, position: 'relative', overflow: 'hidden' }}>
       <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: Math.max(0, Math.min(1, frac)) }} transition={{ duration: 0.8, ease: EASE, delay: atraso }}

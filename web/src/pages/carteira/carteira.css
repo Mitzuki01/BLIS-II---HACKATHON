@@ -1,21 +1,21 @@
 /* Carteira · mesa clara + coluna aubergine (evolução do Resultado 1B) */
 .ct { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: 100%; min-height: 0; }
-.ct-centro { background: var(--porc); overflow: auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.ct-centro { background: transparent; overflow: auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .ct-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .ct-eyebrow { color: var(--ameixa); display: flex; gap: 14px; align-items: center; }
 .ct-eyebrow .sep { width: 18px; height: 1px; background: var(--linha); }
-.ct-fic { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ameixa); border: 1px dashed rgba(122, 75, 107, .5); padding: 3px 7px; }
+.ct-fic { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ameixa); border: 1px dashed var(--hair-2); padding: 3px 7px; }
 .ct-titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.02; letter-spacing: -.01em; margin: 12px 0 0; color: var(--a900); max-width: 24ch; }
 .ct-titulo em { color: var(--vinho); font-style: italic; }
 
-.ct-baixar { display: inline-flex; align-items: center; gap: 10px; background: var(--a900); color: var(--porc); border: 1px solid var(--a900); padding: 11px 18px; font-size: 13px; letter-spacing: .01em; white-space: nowrap; transition: background var(--t-rapido) var(--ease), transform var(--t-rapido) var(--ease); }
-.ct-baixar:hover { background: var(--vinho); transform: translateY(-2px); }
+.ct-baixar { display: inline-flex; align-items: center; gap: 10px; background: var(--champ-fill); color: var(--champ); border: 1px solid var(--champ-borda); padding: 11px 18px; font-size: 13px; letter-spacing: .01em; white-space: nowrap; transition: background var(--t-rapido) var(--ease), transform var(--t-rapido) var(--ease); }
+.ct-baixar:hover { background: var(--champ-fill-2); border-color: var(--champ); transform: translateY(-2px); }
 .ct-baixar svg { transition: transform var(--t-base) var(--ease); }
 .ct-baixar:hover svg { transform: translateY(2px); }
 
 .ct-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linha); border: 1px solid var(--linha); }
 .ct-kpi { position: relative; background: var(--branco); border: 0; text-align: left; padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 10px; color: var(--tinta); transition: background var(--t-rapido) var(--ease); }
-.ct-kpi:hover { background: #FBF9FA; }
+.ct-kpi:hover { background: var(--sup-2); }
 .ct-kpi .eyebrow { color: var(--ameixa); font-size: 10px; }
 .ct-kpi .v { font-family: var(--serif); font-size: 46px; line-height: .9; color: var(--a900); }
 .ct-kpi.alto .v { color: var(--ra); }
@@ -27,13 +27,13 @@
 .ct-filtros { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ct-chip { position: relative; border: 1px solid var(--linha); background: var(--branco); color: var(--a900); font-size: 12.5px; padding: 7px 12px; transition: border-color var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease); }
 .ct-chip:hover { border-color: var(--ameixa); }
-.ct-chip .fundo { position: absolute; inset: -1px; background: var(--a900); z-index: 0; }
+.ct-chip .fundo { position: absolute; inset: -1px; background: var(--sup-3); box-shadow: inset 0 -1.5px 0 var(--champ); z-index: 0; }
 .ct-chip .rot { position: relative; z-index: 1; }
 .ct-chip .q { opacity: .55; margin-left: 6px; font-family: var(--mono); font-size: 11px; }
-.ct-chip.on { color: var(--porc); border-color: var(--a900); }
+.ct-chip.on { color: var(--porc); border-color: var(--hair-2); }
 .ct-chip-sep { width: 1px; height: 22px; background: var(--linha); margin: 0 6px; }
 .ct-busca { margin-left: auto; display: flex; align-items: center; gap: 8px; border: 1px solid var(--linha); background: var(--branco); padding: 0 12px; color: var(--ameixa); width: 300px; transition: border-color var(--t-rapido) var(--ease), width var(--t-base) var(--ease); }
-.ct-busca:focus-within { border-color: var(--a900); width: 340px; }
+.ct-busca:focus-within { border-color: var(--champ-borda); width: 340px; }
 .ct-busca input { border: 0; outline: 0; flex: 1; padding: 9px 0; font: inherit; font-size: 13px; color: var(--a900); background: transparent; }
 
 .ct-tab-wrap { background: var(--branco); border: 1px solid var(--linha); }

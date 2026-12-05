@@ -9,7 +9,7 @@ export interface TeseResumo {
 
 export const RISCOS = [
   { k: 'alto', rot: 'alto', cor: 'var(--ra)' }, { k: 'medio', rot: 'médio', cor: 'var(--rm)' },
-  { k: 'baixo', rot: 'baixo', cor: 'var(--rb)' }, { k: 'nao_estimavel', rot: 'não estimável', cor: 'rgba(59,31,61,.16)' },
+  { k: 'baixo', rot: 'baixo', cor: 'var(--rb)' }, { k: 'nao_estimavel', rot: 'não estimável', cor: 'var(--trilho)' },
 ] as const
 export const SENTIDOS = [
   { k: 'procedente', rot: 'Procedente', cor: 'var(--vinho)' }, { k: 'parcial', rot: 'Parcial', cor: 'var(--ameixa)' },

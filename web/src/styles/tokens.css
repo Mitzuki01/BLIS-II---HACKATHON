@@ -17,10 +17,45 @@
   --sombra: 0 12px 34px rgba(28, 14, 27, .22);
   --veludo: radial-gradient(120% 80% at 15% 0%, rgba(122, 75, 107, .28), transparent 60%),
             radial-gradient(90% 70% at 100% 100%, rgba(90, 26, 60, .35), transparent 65%), var(--a950);
+  /* escala de superfícies no escuro (derivadas da aubergine profunda; sobem por luz, não por contraste) */
+  --sup-0: #1C0E1B;  /* fundo */
+  --sup-1: #231322;  /* veludo: cartões, tabelas, campos */
+  --sup-2: #2B1A2A;  /* elevado: painel, menu, cartão em foco */
+  --sup-3: #342333;  /* hover / selecionado */
+  /* texto no escuro: porcelana com opacidade (AA medido sobre --sup-2) */
+  --tx-1: rgba(244, 241, 243, .92);
+  --tx-2: rgba(232, 222, 230, .68);
+  --tx-3: rgba(216, 200, 214, .64);
+  /* bordas hairline */
+  --hair: rgba(216, 200, 214, .10); --hair-2: rgba(216, 200, 214, .18);
+  /* champanhe contido: contorno + fill sutil (acento, nunca bloco chapado) */
+  --champ-fill: rgba(210, 190, 140, .10); --champ-fill-2: rgba(210, 190, 140, .18); --champ-borda: rgba(210, 190, 140, .5);
+  --trilho: rgba(59, 31, 61, .12);
+  --veludo-sup: radial-gradient(120% 90% at 0% 0%, rgba(122, 75, 107, .10), transparent 60%), var(--sup-1);
 }
+/* Escopo escuro: dentro de /app, os tokens "de mesa clara" passam a falar escuro.
+   As telas continuam usando --tinta/--branco/--linha, e tudo vira veludo sem corte seco. */
+.escuro {
+  --branco: var(--sup-1); --linha: var(--hair);
+  --tinta: var(--tx-1); --tinta-2: var(--tx-2); --tinta-3: var(--tx-3);
+  --a900: var(--tx-1); --ameixa: var(--tx-2); --vinho: var(--champ);
+  --rb: var(--rbE); --rm: var(--rmE); --ra: var(--raE);
+  --trilho: rgba(216, 200, 214, .14);
+  --sombra: 0 18px 48px rgba(10, 4, 10, .35);
+  color: var(--tx-1); color-scheme: dark;
+}
+.escuro ::selection { background: rgba(210, 190, 140, .35); color: var(--porc); }
+/* botão primário da marca no escuro: contorno champanhe + fill sutil */
+.btn-champ { background: var(--champ-fill); color: var(--champ); border: 1px solid var(--champ-borda);
+  transition: background var(--t-rapido) var(--ease), border-color var(--t-rapido) var(--ease), color var(--t-rapido) var(--ease), transform var(--t-rapido) var(--ease); }
+.btn-champ:hover:not(:disabled) { background: var(--champ-fill-2); border-color: var(--champ); color: #E3D3AA; }
+:focus-visible { outline: 1.5px solid var(--champ); outline-offset: 3px; }
+/* entrada suave de superfície (fade + leve translate) */
+@keyframes sup-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.sup-entra { animation: sup-entra var(--t-marco) var(--ease) both; }
 * { box-sizing: border-box; border-radius: 0; }
 html, body, #root { height: 100%; margin: 0; }
-body { font-family: var(--sans); color: var(--tinta); background: var(--porc); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); color: var(--tinta); background: var(--a950); -webkit-font-smoothing: antialiased; }
 button { font: inherit; cursor: pointer; }
 a { color: inherit; }
 .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }

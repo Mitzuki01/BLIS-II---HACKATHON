@@ -212,7 +212,7 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
               style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
               <motion.div variants={surgir} className="nv-cartao" style={{ padding: 'clamp(26px, 3vw, 40px)' }}>
                 <p className="eyebrow" style={{ margin: 0, color: 'var(--ameixa)' }}>Carteira pronta · {tempo}</p>
-                <p className="serif" style={{ fontSize: 'clamp(44px, 5vw, 68px)', lineHeight: 1, margin: '14px 0 6px', color: 'var(--a950)' }}>
+                <p className="serif" style={{ fontSize: 'clamp(44px, 5vw, 68px)', lineHeight: 1, margin: '14px 0 6px', color: 'var(--tinta)' }}>
                   <Conta valor={pontos.length} /> <em style={{ fontSize: '.5em', color: 'var(--vinho)' }}>{pontos.length === 1 ? 'processo lido' : 'processos lidos'}</em>
                 </p>
                 <p style={{ margin: '0 0 28px', fontSize: 13.5, color: 'var(--tinta-2)' }}>{fimMsg}</p>
@@ -223,7 +223,7 @@ export default function Leitura({ jobId, carteira, inicio, nome, perfil, exemplo
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: r === 'nao_estimavel' ? 'transparent' : corRisco(r), border: `1.5px solid ${corRisco(r)}` }} />
                         {RISCO_ROTULO[r]}
                       </span>
-                      <span className="serif" style={{ display: 'block', fontSize: 38, lineHeight: 1.1, marginTop: 6, color: 'var(--a950)' }}><Conta valor={contagem[r]} /></span>
+                      <span className="serif" style={{ display: 'block', fontSize: 38, lineHeight: 1.1, marginTop: 6, color: 'var(--tinta)' }}><Conta valor={contagem[r]} /></span>
                     </motion.div>
                   ))}
                 </div>

@@ -14,7 +14,7 @@ const rolarPara = (id: string) => document.getElementById(id)?.scrollIntoView({ 
 
 export default function LandingPage() {
   return (
-    <div className="lp">
+    <div className="lp escuro">
       <Cabecalho />
       <Hero />
       <FaixaNumeros />
@@ -225,7 +225,7 @@ const JURI = [
   { tema: 'Negativação indevida', n: 92462, p: [26, 37, 37] },
   { tema: 'Tarifa de cadastro', n: 11031, p: [10, 35, 54] },
 ]
-const CORES_J = ['var(--a900)', 'var(--ameixa)', 'var(--gelo)']
+const CORES_J = ['rgba(210, 190, 140, .78)', 'rgba(216, 200, 214, .34)', 'rgba(216, 200, 214, .12)']
 const ROT_J = ['Procedente', 'Parcial', 'Improcedente']
 
 function Jurimetria() {
@@ -237,7 +237,7 @@ function Jurimetria() {
         <div className="cartao">
           {JURI.map((j, i) => <LinhaJuri key={j.tema} j={j} i={i} />)}
           <div className="pe">
-            <div className="lp-leg">{ROT_J.map((r, k) => <span key={r}><i style={{ background: CORES_J[k], border: k === 2 ? '1px solid var(--linha)' : undefined }} />{r}</span>)}</div>
+            <div className="lp-leg">{ROT_J.map((r, k) => <span key={r}><i style={{ background: CORES_J[k], border: k === 2 ? '1px solid var(--hair-2)' : undefined }} />{r}</span>)}</div>
             <span className="lp-selo claro mono" style={{ fontSize: 11 }}>fonte: Basaltu · tjsp_sentence_analyze</span>
           </div>
         </div>
@@ -261,7 +261,7 @@ function LinhaJuri({ j, i }: { j: typeof JURI[number]; i: number }) {
         {j.p.map((v, k) => (
           <motion.div key={k} initial={reduzir ? false : { width: 0 }} animate={{ width: visto || reduzir ? `${v}%` : 0 }}
             transition={{ duration: T.camera, ease: EASE, delay: 0.15 + i * 0.12 + k * 0.08 }}
-            style={{ background: CORES_J[k], color: k === 2 ? 'var(--a900)' : 'var(--porc)' }}>
+            style={{ background: CORES_J[k], color: k === 0 ? 'var(--a950)' : 'var(--porc)' }}>
             {v}%
           </motion.div>
         ))}

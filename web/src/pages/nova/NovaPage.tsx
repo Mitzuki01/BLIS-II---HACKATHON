@@ -84,7 +84,7 @@ function PassoPerfil({ perfil, setPerfil, nome, setNome, seguir }: {
   return (
     <motion.div variants={{ visivel: { transition: { staggerChildren: 0.05 } } }} initial="oculto" animate="visivel">
       <motion.p variants={surgir} className="eyebrow" style={{ color: 'var(--ameixa)', margin: 0 }}>01 · Perfil da análise</motion.p>
-      <motion.h1 variants={surgir} className="serif" style={{ fontSize: 'clamp(40px, 5vw, 60px)', lineHeight: 1.02, margin: '18px 0 12px', letterSpacing: '-.01em', color: 'var(--a950)' }}>
+      <motion.h1 variants={surgir} className="serif" style={{ fontSize: 'clamp(40px, 5vw, 60px)', lineHeight: 1.02, margin: '18px 0 12px', letterSpacing: '-.01em', color: 'var(--tinta)' }}>
         Qual carteira <em style={{ color: 'var(--vinho)' }}>vamos ler?</em>
       </motion.h1>
       <motion.p variants={surgir} style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--tinta-2)', margin: '0 0 36px', maxWidth: 520 }}>
@@ -100,7 +100,7 @@ function PassoPerfil({ perfil, setPerfil, nome, setNome, seguir }: {
               <button key={p.valor} type="button" role="radio" aria-checked={sel} className="nv-perfil" onClick={() => setPerfil(p.valor)}
                 style={{ borderColor: sel ? 'var(--vinho)' : undefined }}>
                 {sel && <motion.span layoutId="nv-perfil-sel" transition={mola} aria-hidden
-                  style={{ position: 'absolute', inset: -1, border: '1.5px solid var(--vinho)', background: 'rgba(90,26,60,.035)', pointerEvents: 'none' }} />}
+                  style={{ position: 'absolute', inset: -1, border: '1.5px solid var(--vinho)', background: 'var(--champ-fill)', pointerEvents: 'none' }} />}
                 <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', color: 'var(--vinho)' }}>
                   {p.valor === 'aquisicao' ? <IcDeal /> : <IcMigracao />}
                   <span aria-hidden style={{ width: 18, height: 18, borderRadius: '50%', border: `1.5px solid ${sel ? 'var(--vinho)' : 'var(--linha)'}`, display: 'grid', placeItems: 'center', transition: 'border-color var(--t-rapido) var(--ease)' }}>
@@ -108,7 +108,7 @@ function PassoPerfil({ perfil, setPerfil, nome, setNome, seguir }: {
                       style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--vinho)' }} />}</AnimatePresence>
                   </span>
                 </span>
-                <span style={{ fontSize: 17, fontWeight: 600, color: 'var(--a950)', position: 'relative' }}>{p.rotulo}</span>
+                <span style={{ fontSize: 17, fontWeight: 600, color: 'var(--tinta)', position: 'relative' }}>{p.rotulo}</span>
                 <span style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--ameixa)', position: 'relative' }}>{p.apoio}</span>
               </button>
             )
@@ -163,7 +163,7 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
           {PERFIL_ROTULO[perfil]} · <strong style={{ fontWeight: 600, color: 'var(--tinta)' }}>{nome}</strong> · <button className="nv-texto" onClick={voltar}>alterar</button>
         </span>
       </motion.div>
-      <motion.h1 variants={surgir} className="serif" style={{ fontSize: 'clamp(38px, 4.6vw, 56px)', lineHeight: 1.04, margin: '18px 0 12px', letterSpacing: '-.01em', color: 'var(--a950)' }}>
+      <motion.h1 variants={surgir} className="serif" style={{ fontSize: 'clamp(38px, 4.6vw, 56px)', lineHeight: 1.04, margin: '18px 0 12px', letterSpacing: '-.01em', color: 'var(--tinta)' }}>
         Envie a carteira <em style={{ color: 'var(--vinho)' }}>como ela chegou.</em>
       </motion.h1>
       <motion.p variants={surgir} style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--tinta-2)', margin: '0 0 30px', maxWidth: 560 }}>
@@ -176,7 +176,7 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
           onClick={() => input.current?.click()} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current?.click() } }}
           onDragEnter={onEnter} onDragOver={e => e.preventDefault()} onDragLeave={onLeave} onDrop={onDrop}>
           <motion.span animate={{ y: arrastando ? -4 : 0 }} transition={mola} style={{ color: 'var(--vinho)' }}><IcArquivo /></motion.span>
-          <span style={{ fontSize: 17, fontWeight: 500, color: 'var(--a950)' }}>
+          <span style={{ fontSize: 17, fontWeight: 500, color: 'var(--tinta)' }}>
             {arrastando ? 'Pode soltar' : files.length ? 'Acrescentar mais arquivos' : 'Arraste os arquivos da carteira ou clique para escolher'}
           </span>
           <span className="mono" style={{ fontSize: 11.5, letterSpacing: '.12em', color: 'var(--ameixa)' }}>XLSX · XLS · CSV · ZIP · PDF</span>
@@ -200,7 +200,7 @@ function PassoEnvio({ perfil, nome, files, setFiles, voltar, ler, erroEnvio, env
                 <span className="mono" style={{ fontSize: 11, letterSpacing: '.12em', color: 'var(--vinho)', border: '1px solid var(--linha)', padding: '4px 0', textAlign: 'center' }}>
                   {extensao(f.name).slice(1).toUpperCase()}
                 </span>
-                <span style={{ fontSize: 14.5, color: 'var(--a950)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: 14.5, color: 'var(--tinta)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {f.name}
                   {f.name === 'carteira-exemplo.csv' && <span className="eyebrow" style={{ marginLeft: 10, fontSize: 10, color: 'var(--rm)' }}>Dados fictícios</span>}
                 </span>

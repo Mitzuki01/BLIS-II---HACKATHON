@@ -7,7 +7,7 @@ export function ArcGauge({ valor, rotulo, cor = 'var(--champ)', escuro = true, t
 }) {
   const r = 70, c = Math.PI * r
   const frac = valor == null ? 0 : Math.max(0, Math.min(100, valor)) / 100
-  const trilho = escuro ? 'rgba(216,200,214,.16)' : 'rgba(59,31,61,.12)'
+  const trilho = escuro ? 'rgba(216,200,214,.16)' : 'var(--trilho)'
   return (
     <div style={{ width: tamanho, textAlign: 'center' }}>
       <svg viewBox="0 0 160 90" width={tamanho} height={tamanho * 0.5625} aria-label={rotulo}>
