@@ -1,0 +1,2748 @@
+[
+ {
+  "oab": "SP100001",
+  "nome": "Ana Lima",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Trabalhista",
+   "Tributário"
+  ],
+  "capacidade": 30,
+  "token": "demo-sp100001",
+  "historico": [
+   {
+    "cnj": "1694339-31.2019.8.26.0805",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 58,
+    "resultado": "perdido",
+    "encerrado_em": "2020-10-25"
+   },
+   {
+    "cnj": "4045873-32.2020.5.02.0273",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 40,
+    "resultado": "ganho",
+    "encerrado_em": "2021-04-22"
+   },
+   {
+    "cnj": "2804560-14.2020.4.03.0996",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 36,
+    "resultado": "perdido",
+    "encerrado_em": "2021-08-06"
+   },
+   {
+    "cnj": "6121836-13.2020.5.02.0984",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 23,
+    "resultado": "parcial",
+    "encerrado_em": "2021-09-28"
+   },
+   {
+    "cnj": "5335228-42.2020.5.02.0826",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 50,
+    "resultado": "perdido",
+    "encerrado_em": "2022-04-19"
+   },
+   {
+    "cnj": "7434163-67.2020.8.26.0793",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "ganho",
+    "encerrado_em": "2022-05-24"
+   },
+   {
+    "cnj": "5996729-34.2021.5.02.0786",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 29,
+    "resultado": "perdido",
+    "encerrado_em": "2022-08-17"
+   },
+   {
+    "cnj": "8058574-98.2019.5.02.0205",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 36,
+    "resultado": "ganho",
+    "encerrado_em": "2022-11-21"
+   },
+   {
+    "cnj": "0336853-73.2022.5.02.0327",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 68,
+    "resultado": "ganho",
+    "encerrado_em": "2023-01-10"
+   },
+   {
+    "cnj": "7304687-94.2019.4.03.0207",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 25,
+    "resultado": "perdido",
+    "encerrado_em": "2023-02-22"
+   },
+   {
+    "cnj": "2486380-36.2022.4.03.0581",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 40,
+    "resultado": "perdido",
+    "encerrado_em": "2023-07-05"
+   },
+   {
+    "cnj": "1258332-11.2021.5.02.0561",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 53,
+    "resultado": "ganho",
+    "encerrado_em": "2023-07-06"
+   },
+   {
+    "cnj": "4417374-84.2021.5.02.0451",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 40,
+    "resultado": "perdido",
+    "encerrado_em": "2023-08-02"
+   },
+   {
+    "cnj": "8236746-09.2019.5.02.0158",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 43,
+    "resultado": "ganho",
+    "encerrado_em": "2023-10-18"
+   },
+   {
+    "cnj": "5632942-21.2021.5.02.0458",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2023-11-03"
+   },
+   {
+    "cnj": "5428920-62.2020.5.02.0061",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 32,
+    "resultado": "parcial",
+    "encerrado_em": "2023-12-06"
+   },
+   {
+    "cnj": "5554846-20.2022.5.02.0211",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 74,
+    "resultado": "ganho",
+    "encerrado_em": "2024-01-04"
+   },
+   {
+    "cnj": "8019325-34.2023.5.02.0001",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 23,
+    "resultado": "ganho",
+    "encerrado_em": "2024-01-17"
+   },
+   {
+    "cnj": "5338794-28.2023.5.02.0944",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 43,
+    "resultado": "ganho",
+    "encerrado_em": "2024-03-20"
+   },
+   {
+    "cnj": "8248002-28.2021.8.26.0879",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "perdido",
+    "encerrado_em": "2024-05-09"
+   },
+   {
+    "cnj": "6494563-70.2022.5.02.0839",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 55,
+    "resultado": "parcial",
+    "encerrado_em": "2024-09-02"
+   },
+   {
+    "cnj": "2945354-55.2020.5.02.0503",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 39,
+    "resultado": "ganho",
+    "encerrado_em": "2024-09-10"
+   },
+   {
+    "cnj": "0207431-54.2021.4.03.0806",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 30,
+    "resultado": "perdido",
+    "encerrado_em": "2024-09-15"
+   },
+   {
+    "cnj": "5900248-65.2023.5.02.0971",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 44,
+    "resultado": "ganho",
+    "encerrado_em": "2024-12-23"
+   },
+   {
+    "cnj": "7972839-23.2024.8.26.0943",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "perdido",
+    "encerrado_em": "2025-01-24"
+   },
+   {
+    "cnj": "6739742-31.2021.8.26.0040",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 58,
+    "resultado": "ganho",
+    "encerrado_em": "2025-03-20"
+   },
+   {
+    "cnj": "6516649-34.2024.5.02.0364",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 38,
+    "resultado": "perdido",
+    "encerrado_em": "2025-04-19"
+   },
+   {
+    "cnj": "9880944-32.2023.5.02.0835",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 43,
+    "resultado": "ganho",
+    "encerrado_em": "2025-04-22"
+   },
+   {
+    "cnj": "8146761-17.2021.8.26.0586",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 49,
+    "resultado": "perdido",
+    "encerrado_em": "2025-05-13"
+   },
+   {
+    "cnj": "1812520-40.2024.5.02.0738",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2025-06-09"
+   },
+   {
+    "cnj": "1124275-97.2023.4.03.0090",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 48,
+    "resultado": "perdido",
+    "encerrado_em": "2025-06-24"
+   },
+   {
+    "cnj": "5556085-78.2024.5.02.0764",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 70,
+    "resultado": "ganho",
+    "encerrado_em": "2025-08-05"
+   },
+   {
+    "cnj": "8670758-16.2024.4.03.0820",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 21,
+    "resultado": "perdido",
+    "encerrado_em": "2025-09-19"
+   },
+   {
+    "cnj": "1622401-40.2021.5.02.0088",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-05"
+   },
+   {
+    "cnj": "1937919-84.2024.5.02.0316",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 37,
+    "resultado": "ganho",
+    "encerrado_em": "2026-02-16"
+   },
+   {
+    "cnj": "9128920-87.2024.5.02.0397",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 58,
+    "resultado": "ganho",
+    "encerrado_em": "2026-02-21"
+   },
+   {
+    "cnj": "0030164-23.2024.5.02.0972",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 27,
+    "resultado": "ganho",
+    "encerrado_em": "2026-03-06"
+   },
+   {
+    "cnj": "8272544-51.2024.5.02.0903",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2026-03-14"
+   },
+   {
+    "cnj": "9698162-18.2019.5.02.0667",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 57,
+    "resultado": "ganho",
+    "encerrado_em": "2026-08-26"
+   },
+   {
+    "cnj": "5646558-17.2024.5.02.0310",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 24,
+    "resultado": "perdido",
+    "encerrado_em": "2026-10-04"
+   },
+   {
+    "cnj": "7990356-27.2024.5.02.0307",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 50,
+    "resultado": "perdido",
+    "encerrado_em": "2026-10-08"
+   },
+   {
+    "cnj": "0519980-91.2021.5.02.0442",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 74,
+    "resultado": "ganho",
+    "encerrado_em": "2026-10-16"
+   },
+   {
+    "cnj": "5323133-39.2024.5.02.0179",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 32,
+    "resultado": "perdido",
+    "encerrado_em": "2026-11-16"
+   },
+   {
+    "cnj": "4450405-28.2023.5.02.0677",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 75,
+    "resultado": "ganho",
+    "encerrado_em": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "oab": "SP100002",
+  "nome": "Bruno Sato",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Consumidor"
+  ],
+  "capacidade": 25,
+  "token": "demo-sp100002",
+  "historico": [
+   {
+    "cnj": "0848244-53.2019.8.26.0941",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 71,
+    "resultado": "ganho",
+    "encerrado_em": "2021-01-15"
+   },
+   {
+    "cnj": "0626855-78.2020.8.26.0385",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 65,
+    "resultado": "ganho",
+    "encerrado_em": "2021-06-23"
+   },
+   {
+    "cnj": "4589037-15.2021.8.26.0215",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2022-01-15"
+   },
+   {
+    "cnj": "6865100-57.2020.8.26.0584",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 42,
+    "resultado": "ganho",
+    "encerrado_em": "2022-04-11"
+   },
+   {
+    "cnj": "6485496-36.2021.8.26.0051",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 62,
+    "resultado": "ganho",
+    "encerrado_em": "2022-05-01"
+   },
+   {
+    "cnj": "8728992-37.2019.8.26.0611",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 60,
+    "resultado": "ganho",
+    "encerrado_em": "2022-05-15"
+   },
+   {
+    "cnj": "5641904-52.2021.8.26.0284",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 64,
+    "resultado": "ganho",
+    "encerrado_em": "2022-08-03"
+   },
+   {
+    "cnj": "4339458-50.2021.8.26.0743",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 53,
+    "resultado": "ganho",
+    "encerrado_em": "2022-08-05"
+   },
+   {
+    "cnj": "3468371-47.2020.8.26.0276",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2022-11-08"
+   },
+   {
+    "cnj": "2201268-36.2022.8.26.0217",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "perdido",
+    "encerrado_em": "2023-04-08"
+   },
+   {
+    "cnj": "9736039-39.2022.8.26.0967",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 42,
+    "resultado": "perdido",
+    "encerrado_em": "2023-11-19"
+   },
+   {
+    "cnj": "1355792-03.2020.8.26.0500",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 60,
+    "resultado": "perdido",
+    "encerrado_em": "2023-12-06"
+   },
+   {
+    "cnj": "6278534-87.2023.8.26.0575",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "ganho",
+    "encerrado_em": "2024-01-17"
+   },
+   {
+    "cnj": "7276471-49.2020.8.26.0649",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2024-02-05"
+   },
+   {
+    "cnj": "6434910-55.2021.8.26.0516",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 65,
+    "resultado": "ganho",
+    "encerrado_em": "2024-03-04"
+   },
+   {
+    "cnj": "8678747-17.2021.8.26.0784",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 64,
+    "resultado": "ganho",
+    "encerrado_em": "2024-04-05"
+   },
+   {
+    "cnj": "3730636-76.2023.8.26.0703",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2024-06-24"
+   },
+   {
+    "cnj": "6514173-98.2021.8.26.0755",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2024-07-13"
+   },
+   {
+    "cnj": "2667116-27.2023.8.26.0068",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 70,
+    "resultado": "ganho",
+    "encerrado_em": "2025-01-17"
+   },
+   {
+    "cnj": "7454357-88.2019.5.02.0390",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 25,
+    "resultado": "perdido",
+    "encerrado_em": "2025-02-14"
+   },
+   {
+    "cnj": "6403347-93.2020.8.26.0543",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "ganho",
+    "encerrado_em": "2025-02-28"
+   },
+   {
+    "cnj": "7962170-98.2023.8.26.0601",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2025-03-28"
+   },
+   {
+    "cnj": "3546545-88.2024.8.26.0936",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 53,
+    "resultado": "ganho",
+    "encerrado_em": "2025-04-15"
+   },
+   {
+    "cnj": "5069154-09.2022.8.26.0694",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 72,
+    "resultado": "ganho",
+    "encerrado_em": "2025-04-15"
+   },
+   {
+    "cnj": "0156105-32.2024.5.02.0309",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 26,
+    "resultado": "parcial",
+    "encerrado_em": "2025-04-23"
+   },
+   {
+    "cnj": "1782810-77.2024.5.02.0510",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 47,
+    "resultado": "ganho",
+    "encerrado_em": "2025-05-04"
+   },
+   {
+    "cnj": "4371459-32.2021.8.26.0600",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 44,
+    "resultado": "perdido",
+    "encerrado_em": "2025-06-12"
+   },
+   {
+    "cnj": "6027230-96.2024.8.26.0769",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 58,
+    "resultado": "ganho",
+    "encerrado_em": "2025-06-16"
+   },
+   {
+    "cnj": "2905825-21.2024.8.26.0616",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 65,
+    "resultado": "ganho",
+    "encerrado_em": "2025-08-05"
+   },
+   {
+    "cnj": "2078242-47.2021.8.26.0698",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2025-09-13"
+   },
+   {
+    "cnj": "2914830-02.2020.8.26.0198",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 54,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-01"
+   },
+   {
+    "cnj": "2301223-67.2023.5.02.0429",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 35,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-20"
+   },
+   {
+    "cnj": "2347628-86.2023.8.26.0739",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "ganho",
+    "encerrado_em": "2025-11-11"
+   },
+   {
+    "cnj": "4620086-28.2023.8.26.0434",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 69,
+    "resultado": "ganho",
+    "encerrado_em": "2025-12-23"
+   },
+   {
+    "cnj": "8955387-34.2022.8.26.0205",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-02"
+   },
+   {
+    "cnj": "0804642-04.2023.5.02.0678",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-20"
+   },
+   {
+    "cnj": "0069187-80.2021.8.26.0642",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 64,
+    "resultado": "perdido",
+    "encerrado_em": "2026-04-01"
+   },
+   {
+    "cnj": "6874569-81.2021.5.02.0303",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 28,
+    "resultado": "parcial",
+    "encerrado_em": "2026-04-12"
+   },
+   {
+    "cnj": "1498203-12.2020.8.26.0228",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 58,
+    "resultado": "parcial",
+    "encerrado_em": "2026-06-21"
+   },
+   {
+    "cnj": "2851903-09.2024.8.26.0861",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "ganho",
+    "encerrado_em": "2026-09-10"
+   }
+  ]
+ },
+ {
+  "oab": "SP100003",
+  "nome": "Carla Mendes",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Desportivo",
+   "Trabalhista"
+  ],
+  "capacidade": 37,
+  "token": "demo-sp100003",
+  "historico": [
+   {
+    "cnj": "2860722-46.2019.5.02.0337",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 29,
+    "resultado": "perdido",
+    "encerrado_em": "2020-03-22"
+   },
+   {
+    "cnj": "4170430-44.2019.5.02.0494",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 41,
+    "resultado": "parcial",
+    "encerrado_em": "2023-11-24"
+   },
+   {
+    "cnj": "6352485-75.2019.5.02.0413",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 33,
+    "resultado": "perdido",
+    "encerrado_em": "2024-04-18"
+   },
+   {
+    "cnj": "5669585-83.2020.5.02.0111",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 26,
+    "resultado": "perdido",
+    "encerrado_em": "2024-04-23"
+   },
+   {
+    "cnj": "1674516-34.2021.5.02.0833",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 32,
+    "resultado": "perdido",
+    "encerrado_em": "2024-08-02"
+   },
+   {
+    "cnj": "0915468-92.2022.5.02.0012",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 36,
+    "resultado": "parcial",
+    "encerrado_em": "2024-09-20"
+   },
+   {
+    "cnj": "7147014-12.2021.5.02.0757",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 31,
+    "resultado": "ganho",
+    "encerrado_em": "2024-11-11"
+   },
+   {
+    "cnj": "2192033-68.2023.5.02.0495",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 44,
+    "resultado": "parcial",
+    "encerrado_em": "2024-11-27"
+   },
+   {
+    "cnj": "9281598-29.2019.5.02.0958",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 61,
+    "resultado": "perdido",
+    "encerrado_em": "2024-12-02"
+   },
+   {
+    "cnj": "2913369-04.2023.5.02.0749",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 58,
+    "resultado": "parcial",
+    "encerrado_em": "2024-12-19"
+   },
+   {
+    "cnj": "5958244-59.2024.5.02.0850",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 36,
+    "resultado": "ganho",
+    "encerrado_em": "2025-01-11"
+   },
+   {
+    "cnj": "0983924-74.2024.5.02.0966",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 51,
+    "resultado": "parcial",
+    "encerrado_em": "2025-02-05"
+   },
+   {
+    "cnj": "6917893-41.2024.5.02.0037",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 31,
+    "resultado": "perdido",
+    "encerrado_em": "2025-02-13"
+   },
+   {
+    "cnj": "7597491-61.2021.5.02.0825",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 73,
+    "resultado": "parcial",
+    "encerrado_em": "2025-06-10"
+   },
+   {
+    "cnj": "9887085-83.2024.5.02.0980",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 68,
+    "resultado": "ganho",
+    "encerrado_em": "2025-08-15"
+   },
+   {
+    "cnj": "7351153-19.2023.5.02.0186",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 51,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-22"
+   },
+   {
+    "cnj": "5675743-16.2024.5.02.0532",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 35,
+    "resultado": "parcial",
+    "encerrado_em": "2025-11-28"
+   },
+   {
+    "cnj": "6251563-79.2023.5.02.0835",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 36,
+    "resultado": "ganho",
+    "encerrado_em": "2025-12-03"
+   },
+   {
+    "cnj": "4293158-74.2019.5.02.0660",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 54,
+    "resultado": "ganho",
+    "encerrado_em": "2025-12-04"
+   },
+   {
+    "cnj": "4389136-40.2022.5.02.0671",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 53,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-03"
+   },
+   {
+    "cnj": "3287017-26.2024.5.02.0193",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 49,
+    "resultado": "parcial",
+    "encerrado_em": "2026-02-09"
+   },
+   {
+    "cnj": "8362707-25.2022.5.02.0458",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2026-02-28"
+   },
+   {
+    "cnj": "8248485-43.2022.5.02.0329",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 45,
+    "resultado": "ganho",
+    "encerrado_em": "2026-03-03"
+   },
+   {
+    "cnj": "6471233-52.2022.5.02.0707",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 36,
+    "resultado": "ganho",
+    "encerrado_em": "2026-05-27"
+   },
+   {
+    "cnj": "0910587-51.2024.5.02.0837",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 37,
+    "resultado": "ganho",
+    "encerrado_em": "2026-06-12"
+   },
+   {
+    "cnj": "1783792-59.2023.5.02.0047",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 41,
+    "resultado": "perdido",
+    "encerrado_em": "2026-06-23"
+   },
+   {
+    "cnj": "3934346-12.2020.5.02.0003",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 27,
+    "resultado": "ganho",
+    "encerrado_em": "2026-08-11"
+   },
+   {
+    "cnj": "7024029-47.2024.5.02.0624",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 70,
+    "resultado": "ganho",
+    "encerrado_em": "2026-09-13"
+   },
+   {
+    "cnj": "6095072-56.2023.5.02.0734",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 29,
+    "resultado": "perdido",
+    "encerrado_em": "2026-10-16"
+   },
+   {
+    "cnj": "5110306-85.2019.5.02.0912",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 39,
+    "resultado": "ganho",
+    "encerrado_em": "2026-10-20"
+   },
+   {
+    "cnj": "8289691-85.2019.5.02.0153",
+    "tese": "rescisao-atleta",
+    "departamento": "Desportivo",
+    "tribunal": "TRT-2",
+    "exito_esperado": 26,
+    "resultado": "ganho",
+    "encerrado_em": "2026-10-22"
+   },
+   {
+    "cnj": "5266550-33.2024.5.02.0729",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "oab": "SP100004",
+  "nome": "Diego Ramos",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Tributário"
+  ],
+  "capacidade": 26,
+  "token": "demo-sp100004",
+  "historico": [
+   {
+    "cnj": "0853213-36.2020.8.26.0793",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 38,
+    "resultado": "perdido",
+    "encerrado_em": "2021-03-11"
+   },
+   {
+    "cnj": "4278462-03.2020.8.26.0006",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 41,
+    "resultado": "ganho",
+    "encerrado_em": "2022-10-28"
+   },
+   {
+    "cnj": "4203717-46.2021.4.03.0150",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 20,
+    "resultado": "ganho",
+    "encerrado_em": "2023-05-22"
+   },
+   {
+    "cnj": "6017693-55.2021.4.03.0834",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 44,
+    "resultado": "parcial",
+    "encerrado_em": "2023-09-02"
+   },
+   {
+    "cnj": "5384430-09.2023.8.26.0391",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 36,
+    "resultado": "parcial",
+    "encerrado_em": "2024-01-22"
+   },
+   {
+    "cnj": "6389944-84.2019.4.03.0149",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 45,
+    "resultado": "ganho",
+    "encerrado_em": "2024-02-01"
+   },
+   {
+    "cnj": "8900295-35.2021.8.26.0487",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 55,
+    "resultado": "ganho",
+    "encerrado_em": "2024-05-07"
+   },
+   {
+    "cnj": "5055826-97.2023.8.26.0622",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 65,
+    "resultado": "ganho",
+    "encerrado_em": "2024-05-26"
+   },
+   {
+    "cnj": "6169673-98.2022.4.03.0774",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 26,
+    "resultado": "perdido",
+    "encerrado_em": "2024-11-23"
+   },
+   {
+    "cnj": "5565261-07.2024.8.26.0039",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 65,
+    "resultado": "ganho",
+    "encerrado_em": "2025-01-15"
+   },
+   {
+    "cnj": "3576486-15.2019.8.26.0886",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 69,
+    "resultado": "ganho",
+    "encerrado_em": "2025-02-07"
+   },
+   {
+    "cnj": "5805040-89.2024.8.26.0457",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 58,
+    "resultado": "parcial",
+    "encerrado_em": "2025-02-22"
+   },
+   {
+    "cnj": "5408663-67.2024.4.03.0728",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 39,
+    "resultado": "perdido",
+    "encerrado_em": "2025-09-18"
+   },
+   {
+    "cnj": "1428192-86.2023.8.26.0313",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 44,
+    "resultado": "ganho",
+    "encerrado_em": "2025-09-18"
+   },
+   {
+    "cnj": "4745084-65.2022.8.26.0026",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "perdido",
+    "encerrado_em": "2025-09-24"
+   },
+   {
+    "cnj": "0763647-68.2024.8.26.0718",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 60,
+    "resultado": "ganho",
+    "encerrado_em": "2025-12-19"
+   },
+   {
+    "cnj": "9416558-28.2024.4.03.0399",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 32,
+    "resultado": "parcial",
+    "encerrado_em": "2025-12-21"
+   },
+   {
+    "cnj": "7302078-22.2020.8.26.0663",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "parcial",
+    "encerrado_em": "2025-12-24"
+   },
+   {
+    "cnj": "9312526-80.2024.8.26.0145",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 60,
+    "resultado": "parcial",
+    "encerrado_em": "2026-01-18"
+   },
+   {
+    "cnj": "2808419-32.2021.8.26.0995",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 49,
+    "resultado": "ganho",
+    "encerrado_em": "2026-02-04"
+   },
+   {
+    "cnj": "3819260-61.2021.8.26.0933",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "ganho",
+    "encerrado_em": "2026-02-19"
+   },
+   {
+    "cnj": "8734325-70.2021.8.26.0070",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 39,
+    "resultado": "perdido",
+    "encerrado_em": "2026-04-06"
+   },
+   {
+    "cnj": "7529865-05.2020.4.03.0182",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 36,
+    "resultado": "perdido",
+    "encerrado_em": "2026-04-10"
+   },
+   {
+    "cnj": "5793065-73.2023.4.03.0944",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 37,
+    "resultado": "ganho",
+    "encerrado_em": "2026-05-22"
+   },
+   {
+    "cnj": "5862009-72.2023.8.26.0227",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "ganho",
+    "encerrado_em": "2026-07-03"
+   },
+   {
+    "cnj": "0283384-04.2024.8.26.0399",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2026-07-11"
+   },
+   {
+    "cnj": "0517060-57.2022.8.26.0486",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2026-07-27"
+   },
+   {
+    "cnj": "9607926-44.2024.8.26.0564",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2026-08-26"
+   },
+   {
+    "cnj": "0217521-54.2024.4.03.0762",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 30,
+    "resultado": "ganho",
+    "encerrado_em": "2026-09-02"
+   },
+   {
+    "cnj": "6328337-66.2020.4.03.0042",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2026-09-04"
+   },
+   {
+    "cnj": "2417187-37.2024.8.26.0306",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "ganho",
+    "encerrado_em": "2026-09-10"
+   },
+   {
+    "cnj": "8167228-88.2021.8.26.0045",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "parcial",
+    "encerrado_em": "2026-09-15"
+   },
+   {
+    "cnj": "8957403-60.2022.4.03.0293",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 22,
+    "resultado": "ganho",
+    "encerrado_em": "2026-11-24"
+   },
+   {
+    "cnj": "0788192-66.2024.4.03.0949",
+    "tese": "icms-pis-cofins",
+    "departamento": "Tributário",
+    "tribunal": "TRF-3",
+    "exito_esperado": 26,
+    "resultado": "perdido",
+    "encerrado_em": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "oab": "SP100005",
+  "nome": "Elisa Couto",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Consumidor"
+  ],
+  "capacidade": 28,
+  "token": "demo-sp100005",
+  "historico": [
+   {
+    "cnj": "9122293-22.2020.8.26.0419",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2021-05-20"
+   },
+   {
+    "cnj": "6077093-31.2020.8.26.0617",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "perdido",
+    "encerrado_em": "2022-03-06"
+   },
+   {
+    "cnj": "2394313-28.2020.8.26.0814",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "perdido",
+    "encerrado_em": "2022-07-20"
+   },
+   {
+    "cnj": "3246368-63.2019.8.26.0326",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 30,
+    "resultado": "perdido",
+    "encerrado_em": "2022-10-03"
+   },
+   {
+    "cnj": "9517592-12.2021.8.26.0873",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 31,
+    "resultado": "ganho",
+    "encerrado_em": "2023-02-06"
+   },
+   {
+    "cnj": "6802429-05.2020.8.26.0614",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 49,
+    "resultado": "ganho",
+    "encerrado_em": "2023-03-17"
+   },
+   {
+    "cnj": "8599208-73.2021.8.26.0146",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "perdido",
+    "encerrado_em": "2023-07-21"
+   },
+   {
+    "cnj": "4130134-91.2022.8.26.0805",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2024-01-11"
+   },
+   {
+    "cnj": "6198094-76.2022.8.26.0240",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 53,
+    "resultado": "ganho",
+    "encerrado_em": "2024-02-09"
+   },
+   {
+    "cnj": "2778405-82.2019.8.26.0236",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 66,
+    "resultado": "perdido",
+    "encerrado_em": "2024-03-15"
+   },
+   {
+    "cnj": "8600720-47.2023.8.26.0041",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2024-03-21"
+   },
+   {
+    "cnj": "9054280-04.2019.8.26.0484",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 38,
+    "resultado": "parcial",
+    "encerrado_em": "2024-05-18"
+   },
+   {
+    "cnj": "1901508-14.2020.8.26.0494",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 64,
+    "resultado": "ganho",
+    "encerrado_em": "2024-06-24"
+   },
+   {
+    "cnj": "4882156-49.2022.8.26.0138",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2024-10-24"
+   },
+   {
+    "cnj": "6893745-24.2023.8.26.0023",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 63,
+    "resultado": "parcial",
+    "encerrado_em": "2024-11-27"
+   },
+   {
+    "cnj": "1282826-83.2020.8.26.0745",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 44,
+    "resultado": "perdido",
+    "encerrado_em": "2025-04-09"
+   },
+   {
+    "cnj": "5562704-57.2022.8.26.0899",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 33,
+    "resultado": "perdido",
+    "encerrado_em": "2025-06-05"
+   },
+   {
+    "cnj": "5788682-59.2020.8.26.0499",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 50,
+    "resultado": "perdido",
+    "encerrado_em": "2025-07-12"
+   },
+   {
+    "cnj": "0779092-28.2021.8.26.0041",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 44,
+    "resultado": "ganho",
+    "encerrado_em": "2025-08-15"
+   },
+   {
+    "cnj": "4007755-53.2022.8.26.0869",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 40,
+    "resultado": "ganho",
+    "encerrado_em": "2025-09-01"
+   },
+   {
+    "cnj": "2948934-49.2021.8.26.0662",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 40,
+    "resultado": "ganho",
+    "encerrado_em": "2025-09-04"
+   },
+   {
+    "cnj": "7486337-58.2024.8.26.0164",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 71,
+    "resultado": "perdido",
+    "encerrado_em": "2025-09-05"
+   },
+   {
+    "cnj": "1976836-85.2024.8.26.0533",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 41,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-17"
+   },
+   {
+    "cnj": "0020137-25.2024.8.26.0919",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-18"
+   },
+   {
+    "cnj": "1305897-12.2022.8.26.0530",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 60,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-21"
+   },
+   {
+    "cnj": "1227163-30.2023.8.26.0298",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 28,
+    "resultado": "perdido",
+    "encerrado_em": "2025-11-18"
+   },
+   {
+    "cnj": "8111842-33.2024.8.26.0962",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "perdido",
+    "encerrado_em": "2025-12-24"
+   },
+   {
+    "cnj": "8915916-14.2023.8.26.0516",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 25,
+    "resultado": "perdido",
+    "encerrado_em": "2026-01-26"
+   },
+   {
+    "cnj": "9762503-24.2023.8.26.0593",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 28,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-27"
+   },
+   {
+    "cnj": "7536382-50.2024.8.26.0622",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 51,
+    "resultado": "perdido",
+    "encerrado_em": "2026-02-07"
+   },
+   {
+    "cnj": "6345334-55.2023.8.26.0395",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2026-02-08"
+   },
+   {
+    "cnj": "9665704-71.2022.8.26.0101",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 49,
+    "resultado": "ganho",
+    "encerrado_em": "2026-06-19"
+   },
+   {
+    "cnj": "0728774-22.2022.8.26.0715",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 62,
+    "resultado": "parcial",
+    "encerrado_em": "2026-06-28"
+   },
+   {
+    "cnj": "1788170-58.2024.8.26.0159",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 34,
+    "resultado": "perdido",
+    "encerrado_em": "2026-07-12"
+   },
+   {
+    "cnj": "6134490-81.2021.8.26.0627",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "perdido",
+    "encerrado_em": "2026-07-19"
+   },
+   {
+    "cnj": "2813904-25.2023.8.26.0742",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 39,
+    "resultado": "perdido",
+    "encerrado_em": "2026-09-09"
+   },
+   {
+    "cnj": "5550758-09.2020.8.26.0366",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2026-10-16"
+   },
+   {
+    "cnj": "2509221-90.2023.8.26.0621",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 26,
+    "resultado": "ganho",
+    "encerrado_em": "2026-11-14"
+   },
+   {
+    "cnj": "9707825-33.2024.8.26.0558",
+    "tese": "atraso-entrega",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 72,
+    "resultado": "ganho",
+    "encerrado_em": "2026-12-09"
+   },
+   {
+    "cnj": "2556764-81.2024.8.26.0580",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 41,
+    "resultado": "ganho",
+    "encerrado_em": "2026-12-19"
+   }
+  ]
+ },
+ {
+  "oab": "SP100006",
+  "nome": "Fábio Nunes",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Trabalhista"
+  ],
+  "capacidade": 30,
+  "token": "demo-sp100006",
+  "historico": [
+   {
+    "cnj": "8265545-70.2020.5.02.0629",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 53,
+    "resultado": "perdido",
+    "encerrado_em": "2021-02-03"
+   },
+   {
+    "cnj": "7099713-31.2020.5.02.0490",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 57,
+    "resultado": "perdido",
+    "encerrado_em": "2021-09-26"
+   },
+   {
+    "cnj": "3401859-12.2020.5.02.0855",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 68,
+    "resultado": "ganho",
+    "encerrado_em": "2023-04-08"
+   },
+   {
+    "cnj": "1786186-81.2021.5.02.0573",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 62,
+    "resultado": "ganho",
+    "encerrado_em": "2023-07-17"
+   },
+   {
+    "cnj": "2509001-67.2022.5.02.0485",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 29,
+    "resultado": "perdido",
+    "encerrado_em": "2024-03-26"
+   },
+   {
+    "cnj": "3263592-29.2021.5.02.0466",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 59,
+    "resultado": "parcial",
+    "encerrado_em": "2024-05-08"
+   },
+   {
+    "cnj": "7561978-12.2021.5.02.0185",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 28,
+    "resultado": "perdido",
+    "encerrado_em": "2024-07-09"
+   },
+   {
+    "cnj": "9354350-93.2020.5.02.0495",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 64,
+    "resultado": "ganho",
+    "encerrado_em": "2024-09-26"
+   },
+   {
+    "cnj": "4357056-39.2021.5.02.0192",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 28,
+    "resultado": "perdido",
+    "encerrado_em": "2024-10-28"
+   },
+   {
+    "cnj": "8958742-23.2022.5.02.0738",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2024-11-17"
+   },
+   {
+    "cnj": "4413952-23.2023.5.02.0228",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 37,
+    "resultado": "ganho",
+    "encerrado_em": "2025-02-03"
+   },
+   {
+    "cnj": "4773014-85.2024.5.02.0744",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 41,
+    "resultado": "ganho",
+    "encerrado_em": "2025-02-18"
+   },
+   {
+    "cnj": "4528995-29.2024.5.02.0824",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 39,
+    "resultado": "perdido",
+    "encerrado_em": "2025-02-24"
+   },
+   {
+    "cnj": "0088763-11.2024.5.02.0824",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 51,
+    "resultado": "ganho",
+    "encerrado_em": "2025-03-13"
+   },
+   {
+    "cnj": "3190482-85.2023.5.02.0511",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 55,
+    "resultado": "ganho",
+    "encerrado_em": "2025-03-24"
+   },
+   {
+    "cnj": "8565572-81.2023.5.02.0529",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 60,
+    "resultado": "parcial",
+    "encerrado_em": "2025-04-02"
+   },
+   {
+    "cnj": "5777341-74.2022.5.02.0793",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 40,
+    "resultado": "ganho",
+    "encerrado_em": "2025-05-19"
+   },
+   {
+    "cnj": "8367973-62.2022.5.02.0435",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 38,
+    "resultado": "ganho",
+    "encerrado_em": "2025-06-06"
+   },
+   {
+    "cnj": "0004820-45.2024.5.02.0162",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 55,
+    "resultado": "ganho",
+    "encerrado_em": "2025-06-08"
+   },
+   {
+    "cnj": "5678045-63.2020.5.02.0821",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 55,
+    "resultado": "ganho",
+    "encerrado_em": "2025-07-26"
+   },
+   {
+    "cnj": "8575400-51.2023.5.02.0287",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 72,
+    "resultado": "perdido",
+    "encerrado_em": "2025-08-06"
+   },
+   {
+    "cnj": "6802339-83.2022.5.02.0601",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 37,
+    "resultado": "ganho",
+    "encerrado_em": "2025-11-13"
+   },
+   {
+    "cnj": "3857588-24.2024.5.02.0820",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 49,
+    "resultado": "ganho",
+    "encerrado_em": "2025-11-23"
+   },
+   {
+    "cnj": "2932664-62.2021.5.02.0469",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2025-11-25"
+   },
+   {
+    "cnj": "0198307-13.2022.5.02.0691",
+    "tese": "horas-extras-confianca",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 51,
+    "resultado": "perdido",
+    "encerrado_em": "2025-12-01"
+   },
+   {
+    "cnj": "7492619-59.2024.5.02.0802",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2025-12-08"
+   },
+   {
+    "cnj": "4418275-87.2023.5.02.0255",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 55,
+    "resultado": "perdido",
+    "encerrado_em": "2026-01-23"
+   },
+   {
+    "cnj": "2994494-64.2024.5.02.0488",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 54,
+    "resultado": "parcial",
+    "encerrado_em": "2026-02-18"
+   },
+   {
+    "cnj": "8741023-15.2024.5.02.0294",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2026-07-20"
+   },
+   {
+    "cnj": "5291818-58.2019.5.02.0505",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 46,
+    "resultado": "perdido",
+    "encerrado_em": "2026-08-12"
+   },
+   {
+    "cnj": "0179691-55.2020.5.02.0207",
+    "tese": "insalubridade",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2026-08-15"
+   },
+   {
+    "cnj": "9024522-18.2019.5.02.0833",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2026-09-09"
+   },
+   {
+    "cnj": "4081448-76.2022.5.02.0776",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 69,
+    "resultado": "ganho",
+    "encerrado_em": "2026-10-16"
+   },
+   {
+    "cnj": "0458869-42.2024.5.02.0494",
+    "tese": "equiparacao",
+    "departamento": "Trabalhista",
+    "tribunal": "TRT-2",
+    "exito_esperado": 56,
+    "resultado": "perdido",
+    "encerrado_em": "2026-10-28"
+   }
+  ]
+ },
+ {
+  "oab": "SP100007",
+  "nome": "Gabriela Torres",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Consumidor",
+   "Cível"
+  ],
+  "capacidade": 22,
+  "token": "demo-sp100007",
+  "historico": [
+   {
+    "cnj": "3828862-37.2019.8.26.0322",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "parcial",
+    "encerrado_em": "2020-03-11"
+   },
+   {
+    "cnj": "2605072-51.2019.8.26.0087",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 57,
+    "resultado": "perdido",
+    "encerrado_em": "2020-05-20"
+   },
+   {
+    "cnj": "5986803-48.2020.8.26.0882",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 64,
+    "resultado": "ganho",
+    "encerrado_em": "2021-01-22"
+   },
+   {
+    "cnj": "0247042-37.2019.8.26.0506",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 30,
+    "resultado": "perdido",
+    "encerrado_em": "2021-02-05"
+   },
+   {
+    "cnj": "7284024-28.2020.8.26.0333",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 49,
+    "resultado": "perdido",
+    "encerrado_em": "2021-04-21"
+   },
+   {
+    "cnj": "6583745-84.2020.8.26.0074",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 24,
+    "resultado": "perdido",
+    "encerrado_em": "2021-05-25"
+   },
+   {
+    "cnj": "4767671-92.2021.8.26.0454",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 65,
+    "resultado": "perdido",
+    "encerrado_em": "2023-04-24"
+   },
+   {
+    "cnj": "8977470-21.2020.8.26.0009",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "perdido",
+    "encerrado_em": "2023-05-16"
+   },
+   {
+    "cnj": "0442330-41.2019.8.26.0790",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2023-09-02"
+   },
+   {
+    "cnj": "4733097-24.2023.8.26.0276",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 36,
+    "resultado": "ganho",
+    "encerrado_em": "2024-03-04"
+   },
+   {
+    "cnj": "5660437-66.2022.8.26.0432",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 36,
+    "resultado": "perdido",
+    "encerrado_em": "2024-03-21"
+   },
+   {
+    "cnj": "6907782-71.2019.8.26.0904",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 35,
+    "resultado": "ganho",
+    "encerrado_em": "2024-06-07"
+   },
+   {
+    "cnj": "4078363-97.2023.8.26.0010",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 22,
+    "resultado": "perdido",
+    "encerrado_em": "2024-07-26"
+   },
+   {
+    "cnj": "3810583-75.2021.8.26.0825",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "parcial",
+    "encerrado_em": "2024-08-18"
+   },
+   {
+    "cnj": "4561140-38.2022.8.26.0292",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 37,
+    "resultado": "ganho",
+    "encerrado_em": "2024-09-25"
+   },
+   {
+    "cnj": "9033495-24.2023.8.26.0179",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 37,
+    "resultado": "perdido",
+    "encerrado_em": "2024-10-19"
+   },
+   {
+    "cnj": "4176896-71.2021.8.26.0395",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 38,
+    "resultado": "ganho",
+    "encerrado_em": "2025-01-04"
+   },
+   {
+    "cnj": "7221507-16.2022.8.26.0818",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 66,
+    "resultado": "ganho",
+    "encerrado_em": "2025-01-25"
+   },
+   {
+    "cnj": "0177098-03.2022.8.26.0001",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "ganho",
+    "encerrado_em": "2025-03-10"
+   },
+   {
+    "cnj": "1576393-02.2024.8.26.0534",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "ganho",
+    "encerrado_em": "2025-04-15"
+   },
+   {
+    "cnj": "1148635-92.2021.8.26.0187",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "parcial",
+    "encerrado_em": "2025-04-28"
+   },
+   {
+    "cnj": "0707763-84.2022.8.26.0763",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 42,
+    "resultado": "ganho",
+    "encerrado_em": "2025-06-06"
+   },
+   {
+    "cnj": "0532461-52.2022.8.26.0339",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 33,
+    "resultado": "parcial",
+    "encerrado_em": "2025-08-23"
+   },
+   {
+    "cnj": "2266852-50.2022.8.26.0993",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 72,
+    "resultado": "perdido",
+    "encerrado_em": "2025-09-15"
+   },
+   {
+    "cnj": "7547312-97.2021.8.26.0763",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 38,
+    "resultado": "ganho",
+    "encerrado_em": "2025-11-04"
+   },
+   {
+    "cnj": "1343264-71.2024.8.26.0216",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 39,
+    "resultado": "ganho",
+    "encerrado_em": "2025-11-09"
+   },
+   {
+    "cnj": "3334030-59.2021.8.26.0370",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 50,
+    "resultado": "parcial",
+    "encerrado_em": "2025-11-10"
+   },
+   {
+    "cnj": "1660522-34.2023.8.26.0708",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 57,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-13"
+   },
+   {
+    "cnj": "0332782-79.2023.8.26.0422",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 44,
+    "resultado": "ganho",
+    "encerrado_em": "2026-05-12"
+   },
+   {
+    "cnj": "8254324-51.2022.8.26.0193",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 30,
+    "resultado": "ganho",
+    "encerrado_em": "2026-05-23"
+   },
+   {
+    "cnj": "9462090-40.2023.8.26.0446",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 73,
+    "resultado": "ganho",
+    "encerrado_em": "2026-08-21"
+   },
+   {
+    "cnj": "7498244-25.2021.8.26.0911",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 63,
+    "resultado": "ganho",
+    "encerrado_em": "2026-08-25"
+   },
+   {
+    "cnj": "6945584-97.2021.8.26.0172",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 47,
+    "resultado": "perdido",
+    "encerrado_em": "2026-09-15"
+   },
+   {
+    "cnj": "4550788-47.2021.8.26.0909",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "ganho",
+    "encerrado_em": "2026-11-13"
+   },
+   {
+    "cnj": "2600334-35.2024.8.26.0381",
+    "tese": "cobranca-cancelamento",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 51,
+    "resultado": "parcial",
+    "encerrado_em": "2026-12-20"
+   },
+   {
+    "cnj": "6538472-85.2020.8.26.0849",
+    "tese": "vicio-produto",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "ganho",
+    "encerrado_em": "2026-12-21"
+   }
+  ]
+ },
+ {
+  "oab": "SP100008",
+  "nome": "Heitor Campos",
+  "escritorio": "Escritório comprador (fictício)",
+  "departamentos": [
+   "Tributário",
+   "Consumidor"
+  ],
+  "capacidade": 32,
+  "token": "demo-sp100008",
+  "historico": [
+   {
+    "cnj": "5314008-87.2019.8.26.0572",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 48,
+    "resultado": "perdido",
+    "encerrado_em": "2021-08-08"
+   },
+   {
+    "cnj": "1796088-08.2020.8.26.0498",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2022-01-07"
+   },
+   {
+    "cnj": "6591478-54.2020.8.26.0995",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 49,
+    "resultado": "parcial",
+    "encerrado_em": "2022-01-22"
+   },
+   {
+    "cnj": "1629391-78.2021.8.26.0104",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 41,
+    "resultado": "ganho",
+    "encerrado_em": "2022-04-17"
+   },
+   {
+    "cnj": "3604129-04.2021.8.26.0877",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 51,
+    "resultado": "parcial",
+    "encerrado_em": "2022-05-08"
+   },
+   {
+    "cnj": "4173552-34.2020.8.26.0584",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 62,
+    "resultado": "parcial",
+    "encerrado_em": "2022-09-22"
+   },
+   {
+    "cnj": "3026552-39.2022.8.26.0564",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 54,
+    "resultado": "perdido",
+    "encerrado_em": "2023-03-26"
+   },
+   {
+    "cnj": "9571187-88.2020.8.26.0410",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "perdido",
+    "encerrado_em": "2023-05-03"
+   },
+   {
+    "cnj": "2322105-57.2019.8.26.0272",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "ganho",
+    "encerrado_em": "2023-06-05"
+   },
+   {
+    "cnj": "1018381-30.2022.8.26.0370",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 68,
+    "resultado": "ganho",
+    "encerrado_em": "2023-08-26"
+   },
+   {
+    "cnj": "1189068-75.2021.8.26.0014",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 61,
+    "resultado": "ganho",
+    "encerrado_em": "2023-10-23"
+   },
+   {
+    "cnj": "9378880-77.2019.8.26.0302",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 50,
+    "resultado": "ganho",
+    "encerrado_em": "2023-12-15"
+   },
+   {
+    "cnj": "6337912-50.2022.8.26.0367",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 52,
+    "resultado": "perdido",
+    "encerrado_em": "2024-01-23"
+   },
+   {
+    "cnj": "4861753-58.2023.8.26.0806",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 58,
+    "resultado": "parcial",
+    "encerrado_em": "2024-04-14"
+   },
+   {
+    "cnj": "7224070-30.2021.8.26.0846",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2024-07-25"
+   },
+   {
+    "cnj": "5430464-32.2023.8.26.0750",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "perdido",
+    "encerrado_em": "2024-09-12"
+   },
+   {
+    "cnj": "8347490-10.2022.8.26.0785",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 30,
+    "resultado": "perdido",
+    "encerrado_em": "2024-09-22"
+   },
+   {
+    "cnj": "8095564-54.2019.8.26.0178",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 51,
+    "resultado": "ganho",
+    "encerrado_em": "2025-06-26"
+   },
+   {
+    "cnj": "8488563-57.2023.8.26.0389",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 42,
+    "resultado": "perdido",
+    "encerrado_em": "2025-08-01"
+   },
+   {
+    "cnj": "5380355-47.2023.8.26.0739",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 51,
+    "resultado": "perdido",
+    "encerrado_em": "2025-10-08"
+   },
+   {
+    "cnj": "5911018-48.2020.8.26.0925",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2025-10-15"
+   },
+   {
+    "cnj": "5039763-63.2024.8.26.0039",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 60,
+    "resultado": "perdido",
+    "encerrado_em": "2025-10-21"
+   },
+   {
+    "cnj": "1853281-77.2021.8.26.0099",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 45,
+    "resultado": "perdido",
+    "encerrado_em": "2025-11-11"
+   },
+   {
+    "cnj": "4459647-44.2022.8.26.0542",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 57,
+    "resultado": "perdido",
+    "encerrado_em": "2025-12-02"
+   },
+   {
+    "cnj": "9058518-04.2021.8.26.0579",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 68,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-11"
+   },
+   {
+    "cnj": "5610128-77.2019.8.26.0357",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 67,
+    "resultado": "ganho",
+    "encerrado_em": "2026-01-25"
+   },
+   {
+    "cnj": "8911008-15.2023.8.26.0159",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2026-03-03"
+   },
+   {
+    "cnj": "9231474-12.2023.8.26.0949",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 55,
+    "resultado": "parcial",
+    "encerrado_em": "2026-04-13"
+   },
+   {
+    "cnj": "0191838-61.2019.8.26.0650",
+    "tese": "negativacao",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 71,
+    "resultado": "ganho",
+    "encerrado_em": "2026-04-24"
+   },
+   {
+    "cnj": "0581547-36.2022.8.26.0292",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 56,
+    "resultado": "ganho",
+    "encerrado_em": "2026-07-01"
+   },
+   {
+    "cnj": "9333553-60.2024.8.26.0585",
+    "tese": "tarifa-cadastro",
+    "departamento": "Consumidor",
+    "tribunal": "TJSP",
+    "exito_esperado": 43,
+    "resultado": "perdido",
+    "encerrado_em": "2026-09-17"
+   },
+   {
+    "cnj": "1002861-74.2024.8.26.0365",
+    "tese": "iss-software",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 36,
+    "resultado": "perdido",
+    "encerrado_em": "2026-11-02"
+   },
+   {
+    "cnj": "8821819-07.2024.8.26.0639",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 46,
+    "resultado": "ganho",
+    "encerrado_em": "2026-11-16"
+   },
+   {
+    "cnj": "9673134-81.2024.8.26.0367",
+    "tese": "credito-icms-uso",
+    "departamento": "Tributário",
+    "tribunal": "TJSP",
+    "exito_esperado": 59,
+    "resultado": "ganho",
+    "encerrado_em": "2026-12-04"
+   }
+  ]
+ }
+]

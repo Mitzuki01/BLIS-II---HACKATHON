@@ -1,0 +1,500 @@
+[
+ {
+  "id": "tarifa-cadastro",
+  "nome": "Tarifa de cadastro",
+  "area": "Consumidor",
+  "tribunal": "TJSP",
+  "resumo": "Cliente pede devolução em dobro de tarifa de cadastro cobrada na abertura do crediário e danos morais.",
+  "jurimetria": {
+   "casos": 412,
+   "procedente": 38,
+   "parcial": 27,
+   "improcedente": 35,
+   "meses": 19,
+   "condenacao": "R$ 4,8 mil",
+   "camaras": "12ª e 23ª de Direito Privado"
+  },
+  "julgados": [
+   {
+    "orgao": "TJSP · 2025 · câmara de direito privado",
+    "sentido": "contra",
+    "texto": "Cobrança sem contraprestação identificável afasta a validade da tarifa.",
+    "peso": "Alto · mesma tese, fatos próximos"
+   },
+   {
+    "orgao": "STJ · tema repetitivo",
+    "sentido": "favor",
+    "texto": "Tarifa expressamente pactuada no início do relacionamento é válida.",
+    "peso": "Alto · precedente vinculante"
+   },
+   {
+    "orgao": "TJSP · 2024 · câmara de direito privado",
+    "sentido": "contra",
+    "texto": "Sem prova da contratação, presume-se a falta de informação ao consumidor.",
+    "peso": "Médio · tese próxima"
+   }
+  ],
+  "pro": [
+   "Contrato assinado com a tarifa expressa em cláusula própria.",
+   "Precedente vinculante do STJ alinhado à defesa."
+  ],
+  "contra": [
+   "Autor alega falta de informação na contratação digital.",
+   "A câmara preventa julgou contra a empresa em 4 dos 5 casos recentes."
+  ],
+  "falta": [
+   "Comprovante de aceite eletrônico do contrato."
+  ],
+  "nova": false
+ },
+ {
+  "id": "negativacao",
+  "nome": "Negativação indevida",
+  "area": "Consumidor",
+  "tribunal": "TJSP",
+  "resumo": "Cliente alega inscrição indevida em cadastro de inadimplentes após quitação e pede danos morais.",
+  "jurimetria": {
+   "casos": 1306,
+   "procedente": 31,
+   "parcial": 18,
+   "improcedente": 51,
+   "meses": 14,
+   "condenacao": "R$ 7,5 mil",
+   "camaras": "20ª e 38ª de Direito Privado"
+  },
+  "julgados": [
+   {
+    "orgao": "STJ · súmula",
+    "sentido": "favor",
+    "texto": "Havendo inscrição anterior legítima, não cabe indenização por dano moral.",
+    "peso": "Alto · súmula aplicável"
+   },
+   {
+    "orgao": "TJSP · 2025 · câmara de direito privado",
+    "sentido": "contra",
+    "texto": "Manutenção da inscrição após a quitação gera dano moral presumido.",
+    "peso": "Alto · mesmos fatos"
+   },
+   {
+    "orgao": "TJSP · 2023 · câmara de direito privado",
+    "sentido": "favor",
+    "texto": "Baixa dentro de cinco dias úteis da quitação afasta o ilícito.",
+    "peso": "Médio · depende da data da baixa"
+   }
+  ],
+  "pro": [
+   "Há inscrições anteriores do autor em outros credores.",
+   "Baixa feita em quatro dias úteis, segundo o sistema."
+  ],
+  "contra": [
+   "Autor juntou comprovante de pagamento anterior à inscrição."
+  ],
+  "falta": [
+   "Extrato do sistema com a data da baixa."
+  ],
+  "nova": false
+ },
+ {
+  "id": "atraso-entrega",
+  "nome": "Atraso na entrega",
+  "area": "Consumidor",
+  "tribunal": "TJSP",
+  "resumo": "Compra entregue com atraso; cliente pede restituição do frete e danos morais.",
+  "jurimetria": {
+   "casos": 688,
+   "procedente": 22,
+   "parcial": 41,
+   "improcedente": 37,
+   "meses": 11,
+   "condenacao": "R$ 3,2 mil",
+   "camaras": "Juizado Especial Cível e 30ª de Direito Privado"
+  },
+  "julgados": [
+   {
+    "orgao": "TJSP · 2025 · colégio recursal",
+    "sentido": "favor",
+    "texto": "Atraso de poucos dias, sem prova de prejuízo, é mero aborrecimento.",
+    "peso": "Alto · mesma tese"
+   },
+   {
+    "orgao": "TJSP · 2024 · câmara de direito privado",
+    "sentido": "contra",
+    "texto": "Atraso que frustra a finalidade da compra gera dano moral.",
+    "peso": "Médio · depende do produto"
+   }
+  ],
+  "pro": [
+   "Atraso inferior a dez dias na maior parte dos casos."
+  ],
+  "contra": [
+   "Em parte dos casos o produto era presente de data marcada."
+  ],
+  "falta": [
+   "Rastreio da transportadora."
+  ],
+  "nova": false
+ },
+ {
+  "id": "vicio-produto",
+  "nome": "Vício do produto",
+  "area": "Consumidor",
+  "tribunal": "TJSP",
+  "resumo": "Produto com defeito não reparado em 30 dias; cliente pede troca, devolução do valor e danos morais.",
+  "jurimetria": {
+   "casos": 954,
+   "procedente": 44,
+   "parcial": 30,
+   "improcedente": 26,
+   "meses": 13,
+   "condenacao": "R$ 2,9 mil",
+   "camaras": "Juizado Especial Cível"
+  },
+  "julgados": [
+   {
+    "orgao": "TJSP · 2025 · colégio recursal",
+    "sentido": "contra",
+    "texto": "Vencido o prazo legal de reparo, o consumidor escolhe a solução.",
+    "peso": "Alto · regra legal direta"
+   },
+   {
+    "orgao": "TJSP · 2024 · colégio recursal",
+    "sentido": "favor",
+    "texto": "Defeito por mau uso, provado em laudo, afasta a responsabilidade.",
+    "peso": "Médio · depende de laudo"
+   }
+  ],
+  "pro": [
+   "Laudo da assistência aponta mau uso em parte dos casos."
+  ],
+  "contra": [
+   "Prazo de 30 dias para reparo vencido."
+  ],
+  "falta": [
+   "Laudo técnico da assistência autorizada."
+  ],
+  "nova": false
+ },
+ {
+  "id": "cobranca-cancelamento",
+  "nome": "Cobrança após cancelamento",
+  "area": "Consumidor",
+  "tribunal": "TJSP",
+  "resumo": "Cliente cancelou o plano e continuou sendo cobrado; pede devolução em dobro e danos morais.",
+  "jurimetria": {
+   "casos": 377,
+   "procedente": 49,
+   "parcial": 28,
+   "improcedente": 23,
+   "meses": 12,
+   "condenacao": "R$ 5,1 mil",
+   "camaras": "25ª e 36ª de Direito Privado"
+  },
+  "julgados": [
+   {
+    "orgao": "STJ · tema repetitivo",
+    "sentido": "contra",
+    "texto": "Cobrança indevida por serviço não prestado admite devolução em dobro.",
+    "peso": "Alto · precedente vinculante"
+   }
+  ],
+  "pro": [
+   "Protocolo de cancelamento registrado com data posterior à cobrança em parte dos casos."
+  ],
+  "contra": [
+   "Gravação do atendimento confirma o pedido de cancelamento."
+  ],
+  "falta": [
+   "Gravações do atendimento."
+  ],
+  "nova": false
+ },
+ {
+  "id": "horas-extras-confianca",
+  "nome": "Horas extras de cargo de confiança",
+  "area": "Trabalhista",
+  "tribunal": "TRT-2",
+  "resumo": "Ex-gerente de loja pede horas extras alegando que não tinha poder de gestão real.",
+  "jurimetria": {
+   "casos": 2214,
+   "procedente": 46,
+   "parcial": 34,
+   "improcedente": 20,
+   "meses": 16,
+   "condenacao": "R$ 96 mil",
+   "camaras": "3ª, 6ª e 11ª Turmas do TRT-2"
+  },
+  "julgados": [
+   {
+    "orgao": "TST · 2025 · turma",
+    "sentido": "contra",
+    "texto": "Sem poder de mando e gestão, o gerente tem direito às horas extras.",
+    "peso": "Alto · mesma tese"
+   },
+   {
+    "orgao": "TRT-2 · 2024 · turma",
+    "sentido": "favor",
+    "texto": "Gratificação de função superior a 40% e poder de admitir afastam as horas extras.",
+    "peso": "Médio · depende de prova"
+   },
+   {
+    "orgao": "TRT-2 · 2025 · turma",
+    "sentido": "contra",
+    "texto": "Controle de ponto pela empresa descaracteriza o cargo de confiança.",
+    "peso": "Alto · fato comum na carteira"
+   }
+  ],
+  "pro": [
+   "Gratificação de função de 40% paga em folha."
+  ],
+  "contra": [
+   "Testemunhas afirmam que o gerente não admitia nem demitia.",
+   "A empresa controlava o ponto dos gerentes."
+  ],
+  "falta": [
+   "Fichas de registro com a descrição do cargo.",
+   "Atas de admissão assinadas pelo gerente."
+  ],
+  "nova": false
+ },
+ {
+  "id": "equiparacao",
+  "nome": "Equiparação salarial",
+  "area": "Trabalhista",
+  "tribunal": "TRT-2",
+  "resumo": "Empregado pede diferença salarial em relação a colega da mesma função.",
+  "jurimetria": {
+   "casos": 840,
+   "procedente": 29,
+   "parcial": 21,
+   "improcedente": 50,
+   "meses": 18,
+   "condenacao": "R$ 41 mil",
+   "camaras": "4ª e 9ª Turmas do TRT-2"
+  },
+  "julgados": [
+   {
+    "orgao": "TST · súmula",
+    "sentido": "favor",
+    "texto": "Diferença de tempo na função superior a dois anos afasta a equiparação.",
+    "peso": "Alto · regra aplicável"
+   },
+   {
+    "orgao": "TRT-2 · 2025 · turma",
+    "sentido": "contra",
+    "texto": "Mesmas tarefas, provadas por testemunha, garantem a equiparação.",
+    "peso": "Médio"
+   }
+  ],
+  "pro": [
+   "Paradigma com mais de dois anos na função em parte dos casos."
+  ],
+  "contra": [
+   "Descrição de cargo idêntica nos registros."
+  ],
+  "falta": [
+   "Plano de cargos e salários homologado."
+  ],
+  "nova": false
+ },
+ {
+  "id": "insalubridade",
+  "nome": "Adicional de insalubridade",
+  "area": "Trabalhista",
+  "tribunal": "TRT-2",
+  "resumo": "Operador de centro de distribuição pede adicional de insalubridade por ruído e frio.",
+  "jurimetria": {
+   "casos": 1012,
+   "procedente": 41,
+   "parcial": 19,
+   "improcedente": 40,
+   "meses": 20,
+   "condenacao": "R$ 28 mil",
+   "camaras": "2ª e 8ª Turmas do TRT-2"
+  },
+  "julgados": [
+   {
+    "orgao": "TST · orientação jurisprudencial",
+    "sentido": "favor",
+    "texto": "EPI eficiente, com certificado e entrega provada, afasta o adicional.",
+    "peso": "Alto"
+   },
+   {
+    "orgao": "TRT-2 · 2024 · turma",
+    "sentido": "contra",
+    "texto": "O laudo pericial prevalece sobre a ficha de EPI sem prova de uso.",
+    "peso": "Alto · depende da perícia"
+   }
+  ],
+  "pro": [
+   "Fichas de entrega de EPI assinadas."
+  ],
+  "contra": [
+   "Perícia anterior no mesmo galpão concluiu por insalubridade."
+  ],
+  "falta": [
+   "Certificado de aprovação dos protetores auriculares."
+  ],
+  "nova": false
+ },
+ {
+  "id": "icms-pis-cofins",
+  "nome": "ICMS na base do PIS e da Cofins",
+  "area": "Tributário",
+  "tribunal": "TRF-3",
+  "resumo": "Fazenda cobra PIS e Cofins de períodos em que a empresa excluiu o ICMS destacado sem decisão própria.",
+  "jurimetria": {
+   "casos": 186,
+   "procedente": 58,
+   "parcial": 17,
+   "improcedente": 25,
+   "meses": 31,
+   "condenacao": "R$ 1,1 mi",
+   "camaras": "3ª e 6ª Turmas do TRF-3"
+  },
+  "julgados": [
+   {
+    "orgao": "STF · repercussão geral",
+    "sentido": "favor",
+    "texto": "O ICMS não compõe a base de cálculo do PIS e da Cofins.",
+    "peso": "Alto · tese de fundo favorável"
+   },
+   {
+    "orgao": "STF · embargos de declaração",
+    "sentido": "contra",
+    "texto": "A modulação limita o direito para quem não tinha ação ajuizada até a data de corte.",
+    "peso": "Alto · decide o caso"
+   }
+  ],
+  "pro": [
+   "Tese de fundo favorável ao contribuinte."
+  ],
+  "contra": [
+   "Empresa não tinha ação ajuizada antes da data de corte da modulação.",
+   "Valor alto e correção pela Selic."
+  ],
+  "falta": [
+   "Petição inicial de eventual ação anterior."
+  ],
+  "nova": false
+ },
+ {
+  "id": "iss-software",
+  "nome": "ISS sobre licença de software",
+  "area": "Tributário",
+  "tribunal": "TJSP",
+  "resumo": "Município cobra ISS sobre licenciamento de software usado nas lojas; a empresa recolheu ICMS.",
+  "jurimetria": {
+   "casos": 143,
+   "procedente": 52,
+   "parcial": 9,
+   "improcedente": 39,
+   "meses": 27,
+   "condenacao": "R$ 640 mil",
+   "camaras": "14ª e 15ª de Direito Público"
+  },
+  "julgados": [
+   {
+    "orgao": "STF · 2021 · plenário",
+    "sentido": "contra",
+    "texto": "Licenciamento de software, padronizado ou por encomenda, sujeita-se ao ISS.",
+    "peso": "Alto · decide a tese"
+   },
+   {
+    "orgao": "TJSP · 2024 · câmara de direito público",
+    "sentido": "favor",
+    "texto": "Recolhimento de ICMS anterior à virada de entendimento afasta a multa.",
+    "peso": "Médio · reduz o valor"
+   }
+  ],
+  "pro": [
+   "Possível afastamento da multa pela modulação."
+  ],
+  "contra": [
+   "Entendimento do STF favorável ao município."
+  ],
+  "falta": [
+   "Guias de ICMS do período."
+  ],
+  "nova": false
+ },
+ {
+  "id": "credito-icms-uso",
+  "nome": "Crédito de ICMS em bens de uso",
+  "area": "Tributário",
+  "tribunal": "TJSP",
+  "resumo": "Estado glosou créditos de ICMS de bens usados no centro de distribuição e lavrou auto de infração.",
+  "jurimetria": {
+   "casos": 251,
+   "procedente": 33,
+   "parcial": 24,
+   "improcedente": 43,
+   "meses": 29,
+   "condenacao": "R$ 210 mil",
+   "camaras": "5ª e 9ª de Direito Público"
+  },
+  "julgados": [
+   {
+    "orgao": "STJ · 2023 · turma",
+    "sentido": "favor",
+    "texto": "Bens essenciais à atividade-fim geram crédito de ICMS.",
+    "peso": "Médio · depende da prova da essencialidade"
+   },
+   {
+    "orgao": "TJSP · 2025 · câmara de direito público",
+    "sentido": "contra",
+    "texto": "Material de uso e consumo só gera crédito a partir do prazo da lei complementar.",
+    "peso": "Alto"
+   }
+  ],
+  "pro": [
+   "Laudo descreve as esteiras como essenciais à operação."
+  ],
+  "contra": [
+   "Parte dos itens é material de consumo do escritório."
+  ],
+  "falta": [
+   "Laudo técnico de essencialidade assinado."
+  ],
+  "nova": false
+ },
+ {
+  "id": "rescisao-atleta",
+  "nome": "Rescisão de contrato de atleta profissional",
+  "area": "Desportivo",
+  "tribunal": "TRT-2",
+  "resumo": "Atleta pede rescisão indireta por salários e direito de imagem atrasados e a cláusula compensatória.",
+  "jurimetria": {
+   "casos": 184,
+   "procedente": 44,
+   "parcial": 31,
+   "improcedente": 25,
+   "meses": 14,
+   "condenacao": "R$ 210 mil",
+   "camaras": "3ª e 8ª Turmas do TRT-2"
+  },
+  "julgados": [
+   {
+    "orgao": "TST · 2025 · turma",
+    "sentido": "contra",
+    "texto": "Atraso de salário por três meses autoriza a rescisão indireta do contrato desportivo.",
+    "peso": "Alto · mesma tese"
+   },
+   {
+    "orgao": "TRT-2 · 2024 · turma",
+    "sentido": "favor",
+    "texto": "Direito de imagem pago por contrato civil autônomo não integra a remuneração.",
+    "peso": "Médio · depende de prova"
+   }
+  ],
+  "pro": [
+   "Contrato de imagem separado e registrado."
+  ],
+  "contra": [
+   "Extratos mostram atraso de salário acima de 90 dias."
+  ],
+  "falta": [
+   "Contrato especial de trabalho desportivo registrado na federação."
+  ],
+  "nova": false
+ }
+]
